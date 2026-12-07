@@ -3,7 +3,7 @@
 > **A Comprehensive Technical Case Study on Engineering 60 FPS Interactive Film Scrubbing for the Web**  
 > **Estate:** House of Hulda (Naggar Ridge · Elevation 2,180m · Bortle Class 1)  
 > **Benchmark Standard:** Apple Product Pages / Awwwards Site of the Year / Active Theory  
-> **Author:** FounderOS & Antigravity Autonomous Engineering Core (2026)
+> **Author:** FounderOS (2026)
 
 ---
 
@@ -348,7 +348,7 @@ Display Refresh Cadence          Locked 60 FPS             Locked 60 FPS
 
 ## 10. Phase 9: The Turnkey "One-Prompt" Reproduction Template
 
-To reproduce this entire 60 FPS cinematic 3D scrub architecture for any future product or luxury brand, feed the following prompt into Antigravity or any frontier AI engineering agent:
+To reproduce this entire 60 FPS cinematic 3D scrub architecture for any future product or luxury brand, feed the following prompt into any frontier AI engineering agent:
 
 ```markdown
 PROMPT: Build an Apple-tier 60 FPS Cinematic Interactive Film Scrub Experience
