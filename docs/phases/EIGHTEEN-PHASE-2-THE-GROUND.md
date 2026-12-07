@@ -41,7 +41,7 @@ aspect ratio, and light enough to load on a phone in Manali.
 - **The old engine dies in this phase, not earlier.** WHY: it holds the only working reduced-motion
   implementation in the repo — read it before deleting it, and port what `PosterFilm` needs.
 
-## Antigravity dispatch
+## Builder brief
 Delegable:
 - The ffmpeg extraction + responsive-variant build script → `scripts/build-film-frames.mjs`
   (mechanical, verifiable by output dimensions and byte counts).

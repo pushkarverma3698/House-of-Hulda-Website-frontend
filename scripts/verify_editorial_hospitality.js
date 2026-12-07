@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 
-const ARTIFACTS_DIR = '/Users/pushkarverma/.gemini/antigravity/brain/776aad73-2b8a-4025-b35b-418b0c062470';
+const ARTIFACTS_DIR = 'shots';
 
 async function verify() {
   console.log('🚀 Starting Playwright verification with system Chrome on http://localhost:3000 ...');
