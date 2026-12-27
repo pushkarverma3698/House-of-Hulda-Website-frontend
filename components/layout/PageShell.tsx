@@ -7,7 +7,7 @@ const NAV = [
   { href: "/the-house", label: "The House" },
   { href: "/cafe", label: "Café" },
   { href: "/naggar", label: "Naggar" },
-  { href: "/blog", label: "Journal" },
+  { href: "/blog", label: "Stories" },
 ];
 
 /**
@@ -34,7 +34,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
           <div className="max-w-[34ch]">
             <div className="font-display text-[26px] font-semibold leading-none text-parchment">House of Hulda</div>
             <div className="mt-[12px] text-[11px] uppercase tracking-[0.2em] text-cream/55">
-              Naggar · Manali · Himachal Pradesh · 2,000m
+              Naggar · Manali · Himachal Pradesh · 2,180m
             </div>
             <p className="mt-[16px] text-[14px] font-light leading-[1.7] text-cream/70">
               A hand-built kathkuni home in stone and deodar — rooms, an attic café and a table for

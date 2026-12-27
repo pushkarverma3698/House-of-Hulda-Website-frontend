@@ -33,7 +33,7 @@ export function PhotoBand({
         <figure className="relative m-0 aspect-[4/5] overflow-hidden rounded-[14px] bg-sand shadow-[0_30px_80px_-30px_rgba(46,33,23,0.4)]">
           <Image src={src} alt={alt} fill sizes="(max-width:768px) 100vw, 560px" className="object-cover" />
           {caption && (
-            <figcaption className="absolute bottom-[14px] left-[16px] right-[16px] text-[10px] uppercase tracking-[0.2em] text-[rgba(251,247,239,0.92)] [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]">
+            <figcaption className="absolute bottom-[14px] left-[16px] right-[16px] text-[11px] uppercase tracking-[0.2em] text-[rgba(251,247,239,0.92)] [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]">
               {caption}
             </figcaption>
           )}

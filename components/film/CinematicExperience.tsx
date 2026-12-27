@@ -14,92 +14,37 @@ import { CelestialPlanetarium } from '@/components/sky/CelestialPlanetarium'
 import { DateDial } from '@/components/astro/DateDial'
 import type { CelestialGod } from '@/content/eighteen'
 import { whatsappLink } from '@/lib/site-config'
-import { useState, useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import ScrollTrigger from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { useEffect, useState } from 'react'
+import { formatSceneTime, nextSunrise } from '@/lib/astro/sun'
 
 const HeritageSandbox = dynamic(
   () => import('@/components/canvas/HeritageSandbox').then((mod) => mod.HeritageSandbox),
   { ssr: false }
 )
 
-const WebGLGallery = dynamic(
-  () => import('@/components/canvas/WebGLGallery').then((mod) => mod.WebGLGallery),
+const HouseGallery = dynamic(
+  () => import('@/components/film/HouseGallery').then((mod) => mod.HouseGallery),
   { ssr: false }
 )
 
-/** A phone on its side. Mirrors the media query in globals.css. */
-const SHORT_SCREEN = '(max-height: 480px) and (orientation: landscape)'
+/** Shown until the visitor's own clock is known. */
+const SUNRISE = 6 * 60 + 14
 
 export function CinematicExperience() {
   const [selectedStar, setSelectedStar] = useState<CelestialGod | null>(null)
   const [isSandboxOpen, setIsSandboxOpen] = useState(false)
   const [isGalleryOpen, setIsGalleryOpen] = useState(false)
 
-  const containerRef = useRef<HTMLElement>(null)
-
-  // Each beat rises in, holds still long enough to be read, and lifts away.
-  // Opacity and transform only: both stay on the compositor. (These used to
-  // animate a 16px blur, which repaints the text on every scrolled frame.)
+  // The morning in the last scene is the next one at the house.
+  const [sunrise, setSunrise] = useState(SUNRISE)
   useEffect(() => {
-    const scroller = document.getElementById('scroll-wrapper') || window
-    const mm = gsap.matchMedia(containerRef)
-    // Rebuilt when the phone is turned: on a short screen the big panels stop
-    // pinning and scroll past at their natural height instead.
-    mm.add({ motion: '(prefers-reduced-motion: no-preference)', short: SHORT_SCREEN }, (context) => {
-      const { motion, short } = context.conditions as { motion: boolean; short: boolean }
-      if (!motion) return
-      const sections = gsap.utils.toArray<HTMLElement>('.cine-section')
-      sections.forEach((section, i) => {
-        const copy = section.querySelector('.story-scrim')
-        if (!copy) return
-        const lines = Array.from(copy.children)
-        const tall = section.dataset.tall !== undefined || (short && section.dataset.flow !== undefined)
-
-        if (i > 0) {
-          gsap.fromTo(
-            lines,
-            { autoAlpha: 0, y: 44 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              ease: 'power2.out',
-              stagger: 0.08,
-              scrollTrigger: { trigger: section, scroller, start: 'top 72%', end: tall ? 'top 30%' : 'top 8%', scrub: 0.45 },
-            }
-          )
-        }
-        // The last beat is the destination. It arrives and stays.
-        if (i < sections.length - 1) {
-          gsap.fromTo(
-            lines,
-            { autoAlpha: 1, y: 0 },
-            {
-              autoAlpha: 0,
-              y: -52,
-              ease: 'power1.in',
-              stagger: 0.04,
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: section,
-                scroller,
-                start: tall ? 'bottom 80%' : 'bottom 118%',
-                end: tall ? 'bottom 40%' : 'bottom 78%',
-                scrub: 0.45,
-              },
-            }
-          )
-        }
-      })
-    })
-    return () => mm.revert()
+    const [h, m] = formatSceneTime(nextSunrise()).split(':').map(Number)
+    setSunrise(h * 60 + m)
   }, [])
+  const sunriseText = `${String(Math.floor(sunrise / 60)).padStart(2, '0')}:${String(sunrise % 60).padStart(2, '0')}`
 
   return (
-    <main ref={containerRef} className="relative bg-transparent text-cream font-body selection:bg-amber selection:text-ink">
-      
+    <main className="relative bg-transparent text-cream font-body">
       <FilmStage />
 
       <Navigation />
@@ -110,198 +55,169 @@ export function CinematicExperience() {
 
       <div className="cine-overlay" aria-hidden="true" />
 
-      {/* Master Cinematic Narrative Track */}
-      <div className="relative z-10 pointer-events-none flex flex-col">
+      {/* The story. Each beat is drawn by lib/film/story.ts on the film's own
+          clock: data-length is how many screens of scroll it lasts, data-place
+          is which part of the picture is darkened for it, and data-clock is the
+          time of day in minutes. */}
+      <div className="story">
+        <div className="story-stage">
+          <div className="grade" data-place="low" aria-hidden="true" />
+          <div className="grade" data-place="high" aria-hidden="true" />
+          <div className="grade" data-place="night" aria-hidden="true" />
+          <div className="grade" data-place="full" aria-hidden="true" />
+          <div className="grade" data-place="dawn" aria-hidden="true" />
 
-        {/* L-01: The Valley Opening */}
-        <section className="cine-section relative h-[165vh]">
-          <div className="sticky top-0 h-[100dvh] flex flex-col justify-center items-start px-6 sm:px-12 md:px-24 pr-16 md:pr-24 pb-24 md:pb-0">
-            <div className="story-scrim relative z-10 max-w-2xl pointer-events-auto">
-              <div className="hero-lines space-y-4 md:space-y-6">
-              <p className="hud-mono text-amber tracking-[0.25em] text-xs md:text-sm font-medium uppercase flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-amber animate-rec shadow-[0_0_8px_rgba(245,158,11,0.6)]" />
-                HOUSE OF HULDA
-              </p>
-              <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal uppercase leading-[1.02] tracking-tight text-cream drop-shadow-lg">
-                THE ROAD STOPS<br />AT RUMSU.
-              </h1>
-              <p className="text-cream/90 font-serif italic text-lg sm:text-xl md:text-2xl drop-shadow-md">
-                Naggar · Himachal Pradesh
-              </p>
-              <p className="hud-mono text-amber-300/90 text-xs sm:text-sm tracking-widest uppercase [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">
-                2,180 m
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/book"
-                  className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-amber-500 hover:bg-amber-400 text-ink font-semibold hud-mono text-xs tracking-widest uppercase transition-all duration-300 shadow-[0_0_24px_rgba(245,158,11,0.4)] hover:shadow-[0_0_32px_rgba(245,158,11,0.7)] hover:scale-105 active:scale-95"
-                >
-                  Reserve
-                  <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-                </Link>
+          <section className="beat" data-place="low" data-length="1.35" data-clock="940">
+            <div className="beat-fit">
+              <div className="beat-copy hero-lines">
+                <p className="eyebrow">Naggar, Himachal Pradesh</p>
+                <h1 className="display-1">
+                  The road stops
+                  <br />
+                  at Rumsu.
+                </h1>
+                <p className="lede">A century-old house of stone and deodar, 2,180 metres up.</p>
+                <div className="beat-actions">
+                  <Link href="/book" scroll={false} className="btn btn-lamp">
+                    Reserve your stay
+                  </Link>
+                  <Link href="/stay" className="btn-text">
+                    See the rooms
+                  </Link>
+                </div>
               </div>
-            </div>
-            </div>
-          </div>
-        </section>
-
-        {/* L-02: The Architecture */}
-        <section className="cine-section relative h-[165vh]">
-          <div className="sticky top-0 h-[100dvh] flex flex-col justify-center px-6 sm:px-12 md:px-24 pr-16 md:pr-24 pb-24 md:pb-0">
-            <div className="story-scrim relative z-10 space-y-4 md:space-y-6 max-w-lg pointer-events-auto">
-              <p className="hud-mono text-amber tracking-widest text-[11px] md:text-xs">
-                L-02 · 16:15 · THE APPROACH
+              <p className="scroll-cue" aria-hidden="true">
+                <span>Scroll</span>
+                <i />
               </p>
-              <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-normal leading-tight text-cream drop-shadow-md">
-                Built like a fortress.<br /><span className="italic text-amber-200/90">Smells like pine.</span>
-              </h2>
-              <p className="text-cream/90 text-sm sm:text-base leading-relaxed drop-shadow-md">
-                Kath-kuni architecture doesn&apos;t use nails. It weaves solid deodar cedar and metamorphic slate into a joint that flexes with the mountain.
-              </p>
-              <div>
-                <button 
-                  onClick={() => setIsSandboxOpen(true)}
-                  className="group px-6 py-3 rounded-full bg-[#0a0f17]/75 hover:bg-[#0a0f17]/90 border border-amber-200/30 hover:border-amber-400/80 text-amber-300 text-xs hud-mono tracking-widest transition-all uppercase pointer-events-auto shadow-2xl hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0f17]"
-                >
-                  Inspect Architecture
-                  <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 ml-2">→</span>
-                </button>
-              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* L-03: The Hearth */}
-        <section className="cine-section relative h-[165vh]">
-          <div className="sticky top-0 h-[100dvh] flex flex-col justify-center items-end text-right px-6 sm:px-12 md:px-24 pl-16 md:pl-24 pb-24 md:pb-0">
-            <div className="story-scrim relative z-10 space-y-4 md:space-y-6 max-w-lg pointer-events-auto">
-              <p className="hud-mono text-amber tracking-widest text-[11px] md:text-xs">
-                L-03 · 18:30 · THE HEARTH
-              </p>
-              <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-normal leading-tight text-cream drop-shadow-md">
-                Cold outside.<br /><span className="italic text-amber-300">Warm inside.</span>
-              </h2>
-              <p className="text-cream/90 text-sm sm:text-base leading-relaxed drop-shadow-md">
-                The woodstove is always running. Dinner is slow-cooked, and the stories outlast the embers.
-              </p>
-              <div>
-                <button 
-                  onClick={() => setIsGalleryOpen(true)}
-                  className="group px-6 py-3 rounded-full bg-[#0a0f17]/75 hover:bg-[#0a0f17]/90 border border-amber-200/30 hover:border-amber-400/80 text-amber-300 text-xs hud-mono tracking-widest transition-all uppercase pointer-events-auto shadow-2xl hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0f17]"
-                >
-                  View The Hearth
-                  <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 ml-2">→</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* L-04: the footage has ended on the house. The light goes, the lamps come on. */}
-        <section data-beat="night" className="cine-section relative h-[175vh]">
-          <div className="sticky top-0 h-[100dvh] flex flex-col justify-start items-center text-center px-6 pt-[17dvh]">
-            <div className="story-scrim relative z-10 space-y-4 md:space-y-6 max-w-2xl">
-              <p className="hud-mono text-amber tracking-widest text-[11px] md:text-xs">
-                L-04 · 20:10 · NIGHTFALL
-              </p>
-              <h2 className="font-display text-[2.5rem] sm:text-6xl md:text-7xl font-normal leading-[1.05] text-cream text-balance">
-                Somewhere above the noise,<br /><span className="italic text-amber-200/90">a light is on.</span>
-              </h2>
-            </div>
-          </div>
-        </section>
-
-        {/* L-07: The Eighteen Gods Celestial Planetarium */}
-        <section data-flow className="cine-section relative h-[165vh]">
-          <div className="sticky top-0 h-[100dvh] flex flex-col justify-center px-4 sm:px-8 md:px-12 max-w-6xl mx-auto w-full pt-6 pb-20 md:py-0">
-            <div className="story-scrim relative z-10 w-full pointer-events-auto">
-              <CelestialPlanetarium onSelectGod={setSelectedStar} />
-            </div>
-          </div>
-        </section>
-
-        {/* L-08: Ephemeris & Date Selector */}
-        <section data-tall className="cine-section relative py-[24vh]">
-          <div className="px-3 sm:px-8 md:px-16 max-w-6xl mx-auto w-full">
-            <div className="story-scrim pointer-events-auto">
-              <DateDial />
-            </div>
-          </div>
-        </section>
-
-        {/* L-09: The Valley Commons */}
-        <section data-flow className="cine-section relative h-[165vh]">
-          <div className="sticky top-0 h-[100dvh] flex flex-col justify-center px-4 sm:px-8 md:px-16 max-w-6xl mx-auto w-full pb-24 md:pb-0">
-            <div className="story-scrim relative z-10 space-y-4 md:space-y-6 pointer-events-auto">
-              <p className="hud-mono text-amber tracking-widest text-[11px] md:text-xs">
-                L-09 · 02:27 · THE VALLEY COMMONS
-              </p>
-              <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-normal text-cream">
-                Crafted in the Valley.
-              </h2>
-              <Marketplace />
-            </div>
-          </div>
-        </section>
-
-        {/* L-10: First Light & Booking */}
-        <section id="the-invitation" data-beat="dawn" className="cine-section relative h-[165vh]">
-          <div className="sticky top-0 h-[100dvh] flex flex-col justify-center items-center px-6 text-center pb-24 md:pb-0">
-            <div className="story-scrim story-scrim-deep relative z-10 space-y-10 md:space-y-12 max-w-2xl pointer-events-auto flex flex-col items-center">
-              
-              <div className="space-y-6 md:space-y-8">
-                <p className="hud-mono text-amber tracking-eyebrow text-[11px] md:text-xs">
-                  L-10 <span className="opacity-50 font-sans font-light mx-1.5">/</span> 06:05 <span className="opacity-50 font-sans font-light mx-1.5">/</span> FIRST LIGHT
+          <section className="beat" data-place="low" data-length="1.75" data-clock="975">
+            <div className="beat-fit">
+              <div className="beat-copy">
+                <p data-line className="eyebrow">
+                  <time>16:15</time>The approach
                 </p>
-                
-                <h2 className="font-display text-5xl sm:text-7xl md:text-[5.5rem] font-normal text-cream leading-[0.9] drop-shadow-xl">
-                  <span className="italic block mb-1 md:mb-3 text-cream/90">Sunrise</span>
-                  <span>at 06:14.</span>
+                <h2 data-line className="display-2">
+                  Built like a fortress.
+                  <br />
+                  <em>Smells like pine.</em>
                 </h2>
-                
-                <p className="text-cream text-sm sm:text-base md:text-lg leading-relaxed font-body max-w-sm md:max-w-md text-balance mx-auto">
-                  The shadow of the ridge slides down the orchard. The fire is still burning. Your morning coffee is ready.
+                <p data-line className="lede">
+                  Kath-kuni architecture doesn&apos;t use nails. It weaves solid deodar cedar and slate into a joint
+                  that flexes with the mountain.
                 </p>
+                <div data-line className="beat-actions">
+                  <button type="button" onClick={() => setIsSandboxOpen(true)} className="btn btn-line">
+                    See how it holds
+                  </button>
+                </div>
               </div>
-
-              {/* Elegant divider */}
-              <div className="w-8 h-px bg-cream/20"></div>
-
-              <div className="space-y-8 flex flex-col items-center w-full">
-                <Link
-                  href="/book"
-                  scroll={false}
-                  className="group px-12 py-[18px] rounded-full bg-cream/95 hover:bg-white text-ink font-body text-[11px] font-bold uppercase tracking-eyebrow transition-all duration-500 ease-exhale shadow-[0_10px_40px_rgba(0,0,0,0.6)] hover:shadow-[0_10px_50px_rgba(255,255,255,0.15)] hover:scale-[1.03] active:scale-95 flex items-center justify-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-                >
-                  Reserve The Stay
-                  <svg className="w-[15px] h-[15px] transition-transform duration-500 ease-exhale group-hover:translate-x-1.5 text-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={2} d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                
-                <a
-                  href={whatsappLink("Hello House of Hulda! I have a few questions before reserving a stay.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-body text-[10px] tracking-label text-cream/80 hover:text-amber transition-colors duration-300 flex flex-col items-center gap-2 group uppercase"
-                >
-                  <span>Inquire with our host</span>
-                  <div className="h-px w-4 group-hover:w-full bg-amber/30 group-hover:bg-amber transition-all duration-500 ease-exhale"></div>
-                </a>
-              </div>
-              
             </div>
-          </div>
-        </section>
+          </section>
 
+          <section className="beat" data-place="high" data-length="1.75" data-clock="1110">
+            <div className="beat-fit">
+              <div className="beat-copy">
+                <p data-line className="eyebrow">
+                  <time>18:30</time>The hearth
+                </p>
+                <h2 data-line className="display-2">
+                  Cold outside.
+                  <br />
+                  <em>Warm inside.</em>
+                </h2>
+                <p data-line className="lede">
+                  The woodstove is always running. Dinner is slow-cooked, and the stories outlast the embers.
+                </p>
+                <div data-line className="beat-actions">
+                  <button type="button" onClick={() => setIsGalleryOpen(true)} className="btn btn-line">
+                    Step inside
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* The footage has ended on the house. The light goes, the lamps come on. */}
+          <section className="beat" data-cue="night" data-place="night" data-align="center" data-length="1.75" data-clock="1210">
+            <div className="beat-fit">
+              <div className="beat-copy">
+                <p data-line className="eyebrow">
+                  <time>20:10</time>Nightfall
+                </p>
+                <h2 data-line className="display-2">
+                  Somewhere above the noise,
+                  <br />
+                  <em>a light is on.</em>
+                </h2>
+              </div>
+            </div>
+          </section>
+
+          <section className="beat" data-scene="panel" data-place="full" data-length="1.4" data-clock="1300">
+            <div className="beat-fit">
+              <div className="beat-copy beat-wide">
+                <CelestialPlanetarium onSelectGod={setSelectedStar} />
+              </div>
+            </div>
+          </section>
+
+          <section className="beat" data-scene="panel" data-place="full" data-length="1.4" data-clock="1390">
+            <div className="beat-fit">
+              <div className="beat-copy beat-wide">
+                <DateDial />
+              </div>
+            </div>
+          </section>
+
+          <section className="beat" data-scene="panel" data-place="full" data-length="1.4" data-clock="1587">
+            <div className="beat-fit">
+              <div className="beat-copy beat-wide">
+                <Marketplace />
+              </div>
+            </div>
+          </section>
+
+          <section id="the-invitation" className="beat" data-cue="dawn" data-place="low" data-grade="dawn" data-align="center" data-clock={1440 + sunrise}>
+            <div className="beat-fit">
+              <div className="beat-copy">
+                <p data-line className="eyebrow">
+                  First light
+                </p>
+                <h2 data-line className="display-1">
+                  <em>Sunrise</em>
+                  <br />
+                  at {sunriseText}.
+                </h2>
+                <p data-line className="lede">
+                  The shadow of the ridge slides down the orchard. The fire is still burning. Your morning coffee is
+                  ready.
+                </p>
+                <div data-line className="beat-actions">
+                  <Link href="/book" scroll={false} className="btn btn-lamp">
+                    Reserve your stay
+                  </Link>
+                  <a
+                    href={whatsappLink('Hello House of Hulda! I have a few questions before reserving a stay.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-text"
+                  >
+                    Ask our host
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
 
-      {selectedStar && (
-        <StarCard star={selectedStar} onClose={() => setSelectedStar(null)} />
-      )}
+      {selectedStar && <StarCard star={selectedStar} onClose={() => setSelectedStar(null)} />}
 
-      <HeritageSandbox isOpen={isSandboxOpen} onClose={() => setIsSandboxOpen(false)} />
-      <WebGLGallery isOpen={isGalleryOpen} onClose={() => setIsGalleryOpen(false)} />
+      {isSandboxOpen && <HeritageSandbox onClose={() => setIsSandboxOpen(false)} />}
+      {isGalleryOpen && <HouseGallery onClose={() => setIsGalleryOpen(false)} />}
     </main>
   )
 }

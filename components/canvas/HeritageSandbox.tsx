@@ -1,9 +1,10 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { Suspense, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { PresentationControls, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
+import { CloseButton, Dialog } from '@/components/ui/Dialog';
 
 function KathKuniModel() {
   const [woodTex, stoneTex] = useTexture([
@@ -99,112 +100,58 @@ function DynamicLighting() {
 
   return (
     <>
-      <ambientLight intensity={0.4} />
-      <directionalLight position={[-4, 8, 4]} intensity={1.2} color="#fff6e8" />
-      <pointLight ref={lightRef} intensity={1.8} distance={15} color="#ffaa44" />
+      <ambientLight intensity={1.1} />
+      <directionalLight position={[-4, 8, 4]} intensity={3.2} color="#fff6e8" />
+      <pointLight ref={lightRef} intensity={30} distance={18} color="#ffaa44" />
     </>
   );
 }
 
-interface HeritageSandboxProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
+const FACTS = [
+  ['No mortar', 'Courses of dressed stone and hand-hewn cedar are laid dry, so the wall can move with an earthquake and settle again.'],
+  ['Deodar', 'The cedar is full of resin. It keeps out rot and damp without paint or sealant.'],
+];
 
-export function HeritageSandbox({ isOpen, onClose }: HeritageSandboxProps) {
-  useEffect(() => {
-    if (!isOpen) return;
-    window.dispatchEvent(new CustomEvent('app-modal-open'));
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.dispatchEvent(new CustomEvent('app-modal-close'));
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
-
+export function HeritageSandbox({ onClose }: { onClose: () => void }) {
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Kath-Kuni 3D Heritage Explorer"
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-[#070a0f]/95 text-cream backdrop-blur-2xl animate-in fade-in duration-500 select-none"
-    >
-      {/* Top Architectural Header */}
-      <header className="relative z-10 flex items-center justify-between px-6 md:px-10 py-5 border-b border-white/10 bg-black/40 backdrop-blur-md">
-        <div>
-          <span className="hud-mono text-amber-400 tracking-widest text-[10px] uppercase flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-            Tactile Heritage Explorer · 3D Sandbox
-          </span>
-          <h2 className="font-display text-xl sm:text-2xl text-cream mt-0.5">
-            Kath-Kuni Architectural Joint
-          </h2>
+    <Dialog label="How a kath-kuni wall holds" kind="full" onClosed={onClose}>
+      {(close) => (
+        <div className="flex h-full flex-col bg-[radial-gradient(90%_60%_at_50%_40%,#3a2b1c_0%,#14110e_60%,#0a0c0d_100%)] md:flex-row">
+          <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 pt-4 md:px-[clamp(3rem,6.5vw,7rem)] md:pt-7">
+            <p className="text-[15px] font-medium text-cream">Drag to turn it</p>
+            <CloseButton onClick={close} />
+          </div>
+          <div className="relative min-h-0 flex-1 cursor-grab touch-none active:cursor-grabbing md:order-2">
+            <Canvas camera={{ position: [0, 1.5, 7.6], fov: 42 }} dpr={[1, 2]} gl={{ antialias: true }}>
+              <Suspense fallback={null}>
+                <PresentationControls
+                  global
+                  snap
+                  rotation={[0.3, -0.4, 0]}
+                  polar={[-Math.PI / 4, Math.PI / 4]}
+                  azimuth={[-Math.PI, Math.PI]}
+                >
+                  <KathKuniModel />
+                </PresentationControls>
+              </Suspense>
+              <DynamicLighting />
+            </Canvas>
+          </div>
+          <div className="shrink-0 px-6 pb-[calc(1.75rem_+_env(safe-area-inset-bottom))] md:order-1 md:flex md:w-[44%] md:flex-col md:justify-center md:pb-0 md:pl-[clamp(3rem,6.5vw,7rem)]">
+            <h2 className="display-3">
+              Wood, stone, <em>no nails.</em>
+            </h2>
+            <dl className="mt-5 space-y-4 md:mt-8 md:max-w-[38ch] md:space-y-6">
+              {FACTS.map(([term, text]) => (
+                <div key={term}>
+                  <dt className="font-semibold text-amber-200">{term}</dt>
+                  <dd className="mt-1 text-[15px] leading-relaxed text-cream/80 md:text-[1.0625rem]">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
-
-        <button
-          onClick={onClose}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 hover:border-amber-400 hover:bg-amber-400/10 text-cream/80 hover:text-white transition-all text-xs font-mono group"
-          aria-label="Close Sandbox"
-        >
-          <span>✕</span>
-          <span className="hidden sm:inline-block text-[9px] text-amber-300/80 bg-white/5 px-1.5 py-0.5 rounded border border-white/10 group-hover:border-amber-400/40">ESC</span>
-        </button>
-      </header>
-
-      {/* 3D Viewport with Presentation Controls (Drag & Orbit) & Ambient Studio Spotlight */}
-      <div className="relative flex-1 cursor-grab active:cursor-grabbing overflow-hidden bg-[radial-gradient(circle_at_center,_rgba(45,34,22,0.65)_0%,_#06080d_75%)]">
-        <Canvas
-          camera={{ position: [0, 1.5, 6.5], fov: 42 }}
-          gl={{ antialias: true, powerPreference: 'high-performance' }}
-          style={{ width: '100%', height: '100%' }}
-        >
-          <PresentationControls
-            global
-            snap={true}
-            rotation={[0.3, -0.4, 0]}
-            polar={[-Math.PI / 4, Math.PI / 4]}
-            azimuth={[-Math.PI, Math.PI]}
-          >
-            <KathKuniModel />
-          </PresentationControls>
-          <DynamicLighting />
-        </Canvas>
-
-        {/* Orbit Instruction Hint */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none hud-mono text-[10px] text-cream/60 tracking-widest uppercase bg-black/60 px-5 py-2.5 rounded-full border border-white/15 backdrop-blur-md flex items-center gap-2 shadow-lg">
-          <span className="text-amber-400">✦</span> <span className="whitespace-nowrap">Drag to rotate<span className="hidden md:inline"> · Move cursor for mountain sunlight</span></span> <span className="text-amber-400">✦</span>
-        </div>
-      </div>
-
-      {/* Technical Spec Telemetry Grid with Frosted Card Plates */}
-      <footer className="relative z-10 flex overflow-x-auto snap-x md:grid md:grid-cols-3 gap-4 px-6 md:px-10 py-5 border-t border-white/10 bg-black/60 backdrop-blur-xl">
-        <div className="shrink-0 w-[80%] snap-center md:w-auto p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-amber-400/30 transition-all space-y-1.5 shadow-sm">
-          <p className="hud-mono text-[9px] text-amber-400 uppercase tracking-widest">Engineering Principle</p>
-          <p className="font-display text-sm text-cream font-medium">Mortarless Elastic Flexibility</p>
-          <p className="text-xs text-cream/70 leading-relaxed font-light">
-            Alternating courses of dressed mountain schist and hand-hewn cedar beams tighten with frost and dissipate earthquake tremors harmlessly.
-          </p>
-        </div>
-        <div className="shrink-0 w-[80%] snap-center md:w-auto p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-amber-400/30 transition-all space-y-1.5 shadow-sm">
-          <p className="hud-mono text-[9px] text-amber-400 uppercase tracking-widest">Woodcraft & Material</p>
-          <p className="font-display text-sm text-cream font-medium">Aged Mountain Deodar (Cedrus deodara)</p>
-          <p className="text-xs text-cream/70 leading-relaxed font-light">
-            High natural resin content shields against decay, rot, and high-altitude moisture without chemical paints or sealants.
-          </p>
-        </div>
-        <div className="shrink-0 w-[80%] snap-center md:w-auto p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-amber-400/30 transition-all space-y-1.5 shadow-sm">
-          <p className="hud-mono text-[9px] text-amber-400 uppercase tracking-widest">Heritage Lineage</p>
-          <p className="font-display text-sm text-cream font-medium">500+ Years in Naggar Valley</p>
-          <p className="text-xs text-cream/70 leading-relaxed font-light">
-            House of Hulda preserves this ancient joinery across every floor, ceiling joist, and cantilevered attic café balcony.
-          </p>
-        </div>
-      </footer>
-    </div>
+      )}
+    </Dialog>
   );
 }

@@ -1,211 +1,119 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useEffect, useRef, memo } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useDialog } from '@/lib/use-dialog'
 
-export const Navigation = memo(function Navigation({
-  onOpenBooking,
-}: {
-  onOpenBooking?: () => void
-}) {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [hidden, setHidden] = useState(false)
-  const lastYRef = useRef(0)
+const LINKS = [
+  { href: '/stay', label: 'Stay' },
+  { href: '/the-house', label: 'The House' },
+  { href: '/cafe', label: 'Café' },
+  { href: '/naggar', label: 'Naggar' },
+  { href: '/blog', label: 'Stories' },
+]
 
-  /**
-   * Yield while reading, return on the way back up.
-   *
-   * The header is fixed over a film whose copy moves through the whole
-   * viewport, so there is no position for it that the story text never reaches.
-   * Measured across the scroll, it was covering the eyebrow of act after act —
-   * including "SCROLL TO DESCEND INTO THE VALLEY", the one instruction a
-   * first-time visitor needs, and "L-04 · 17:50 · GOLDEN HOUR". Getting out of
-   * the way while the viewer is moving forward is the only thing that fixes
-   * that for every act at once, and it is the behaviour people already expect.
-   */
+export function Navigation() {
+  const [open, setOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  useDialog(menuRef, open, () => setOpen(false))
   useEffect(() => {
-    const scrollContainer = document.getElementById('scroll-wrapper') || window
-    
-    lastYRef.current = scrollContainer === window ? window.scrollY : (scrollContainer as HTMLElement).scrollTop
-    let ticking = false
-    const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(() => {
-        const y = scrollContainer === window ? window.scrollY : (scrollContainer as HTMLElement).scrollTop
-        const dy = y - lastYRef.current
-        // Ignore sub-pixel jitter and the rubber-band at the very top; only a
-        // deliberate 12px of travel changes the state.
-        if (Math.abs(dy) > 12) {
-          setHidden(y > 220 && dy > 0)
-          lastYRef.current = y
-        }
-        ticking = false
-      })
+    const menu = menuRef.current
+    if (!open || !menu) return
+    // The film must not scroll away underneath.
+    const hold = (e: Event) => e.preventDefault()
+    menu.addEventListener('wheel', hold, { passive: false })
+    menu.addEventListener('touchmove', hold, { passive: false })
+    return () => {
+      menu.removeEventListener('wheel', hold)
+      menu.removeEventListener('touchmove', hold)
     }
-    scrollContainer.addEventListener('scroll', onScroll, { passive: true })
-    return () => scrollContainer.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // Never leave the menu open behind a hidden header.
-  useEffect(() => {
-    if (hidden && menuOpen) setMenuOpen(false)
-  }, [hidden, menuOpen])
+  }, [open])
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 flex items-center justify-between px-6 md:px-12 py-5 pointer-events-none transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        hidden ? '-translate-y-full' : 'translate-y-0'
-      }`}
-    >
-      {/* Header scrim. Protects typography legibility over bright snowline frames without harsh banding */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-36 -z-10 pointer-events-none bg-gradient-to-b from-black/85 via-black/35 to-transparent backdrop-blur-[2px]"
-      />
-      {/* Brand Stamp */}
-      <div className="flex items-center gap-3 pointer-events-auto">
+    <>
+      <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between px-6 pt-4 pointer-events-none md:px-[clamp(3rem,6.5vw,7rem)] md:pt-7">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-[#0a0f12]/70 via-[#0a0f12]/30 to-transparent motion-reduce:from-[#0a0f12] motion-reduce:from-40% motion-reduce:via-[#0a0f12]/80 motion-reduce:via-60% md:h-36"
+        />
         <Link
           href="/"
-          className="flex min-h-11 items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10 hover:border-amber-400/50 transition-all shadow-lg group"
+          className="pointer-events-auto flex min-h-11 items-center whitespace-nowrap font-display text-[1.45rem] leading-none tracking-[-0.01em] text-cream transition-colors hover:text-amber-200 md:text-[1.7rem]"
         >
-          <span className="font-display italic font-light text-xl text-cream group-hover:text-amber-300 transition-colors">
-            H
-          </span>
-          <span className="hud-mono text-xs tracking-widest text-cream/90 uppercase group-hover:text-cream">
+          House of Hulda
+        </Link>
+
+        <nav aria-label="Main" className="pointer-events-auto hidden items-center gap-6 whitespace-nowrap md:flex lg:gap-10">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="py-3 text-[15px] font-medium text-cream/85 underline decoration-transparent decoration-1 underline-offset-8 transition-colors duration-300 hover:text-cream hover:decoration-amber-300"
+            >
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/book" scroll={false} className="btn btn-line !min-h-11 !px-6">
+            Reserve
+          </Link>
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open menu"
+          aria-expanded={open}
+          className="pointer-events-auto -mr-2.5 flex h-11 w-11 flex-col items-center justify-center gap-[7px] md:hidden"
+        >
+          <span className="h-[1.5px] w-6 bg-cream" />
+          <span className="h-[1.5px] w-6 bg-cream" />
+        </button>
+      </header>
+
+      <div
+        ref={menuRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        className={`fixed inset-0 z-[70] flex flex-col bg-[#0a0f12]/95 px-6 pb-[calc(1.75rem_+_env(safe-area-inset-bottom))] pt-4 transition-[opacity,visibility] duration-500 ease-exhale md:hidden ${
+          open ? 'visible opacity-100' : 'invisible opacity-0'
+        }`}
+      >
+        <div className="flex items-center justify-between">
+          <span className="flex min-h-11 items-center font-display text-[1.45rem] leading-none tracking-[-0.01em] text-cream">
             House of Hulda
           </span>
-        </Link>
-        <span className="hidden sm:inline-block hud-mono text-[10px] text-cream/40 tracking-wider">
-          RUMSU · 2,180M
-        </span>
-      </div>
-
-      {/* Film-safe minimal nav */}
-      <nav className="flex items-center gap-2 md:gap-3 pointer-events-auto">
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10 shadow-lg">
-          <Link
-            href="/stay"
-            className="px-3 py-1 hud-mono text-xs tracking-wider text-cream/80 hover:text-amber-300 hover:drop-shadow-[0_0_8px_rgba(245,158,11,0.5)] transition-all"
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            data-close
+            aria-label="Close menu"
+            className="relative -mr-2.5 h-11 w-11"
           >
-            Stay
-          </Link>
-          <span className="text-cream/20 text-xs">/</span>
-          <Link
-            href="/the-house"
-            className="px-3 py-1 hud-mono text-xs tracking-wider text-cream/80 hover:text-amber-300 hover:drop-shadow-[0_0_8px_rgba(245,158,11,0.5)] transition-all"
-          >
-            The House
-          </Link>
-          <span className="text-cream/20 text-xs">/</span>
-          <Link
-            href="/cafe"
-            className="px-3 py-1 hud-mono text-xs tracking-wider text-cream/80 hover:text-amber-300 hover:drop-shadow-[0_0_8px_rgba(245,158,11,0.5)] transition-all"
-          >
-            Café
-          </Link>
-          <span className="text-cream/20 text-xs">/</span>
-          <Link
-            href="/naggar"
-            className="px-3 py-1 hud-mono text-xs tracking-wider text-cream/80 hover:text-amber-300 hover:drop-shadow-[0_0_8px_rgba(245,158,11,0.5)] transition-all"
-          >
-            Naggar
-          </Link>
-          <span className="text-cream/20 text-xs">/</span>
-          <Link
-            href="/blog"
-            className="px-3 py-1 hud-mono text-xs tracking-wider text-cream/80 hover:text-amber-300 hover:drop-shadow-[0_0_8px_rgba(245,158,11,0.5)] transition-all"
-          >
-            Stories
-          </Link>
+            <span className="absolute left-2.5 top-1/2 h-[1.5px] w-6 rotate-45 bg-cream" />
+            <span className="absolute left-2.5 top-1/2 h-[1.5px] w-6 -rotate-45 bg-cream" />
+          </button>
         </div>
-
-        {/* Primary Reserve CTA */}
-        <Link
-          href="/book"
-          scroll={false}
-          className="inline-flex items-center min-h-11 px-5 py-2 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 hover:bg-amber-400/30 hover:border-amber-400/80 hud-mono tracking-widest transition-all backdrop-blur-md shadow-[0_0_20px_rgba(245,158,11,0.2)] hover:shadow-[0_0_25px_rgba(245,158,11,0.4)] active:scale-95 cursor-pointer"
-        >
-          Reserve
-        </Link>
-
-        {/* Mobile Menu Trigger */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation menu"
-          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-cream/90 hover:border-amber-400/40 transition-colors"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {menuOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
-      </nav>
-
-      {/* Mobile Drawer Menu */}
-      {menuOpen && (
-        <div className="absolute top-20 right-6 w-64 bg-black/95 backdrop-blur-2xl border border-amber-500/20 rounded-2xl p-5 flex flex-col gap-3 shadow-[0_20px_50px_rgba(0,0,0,0.8)] pointer-events-auto md:hidden animate-in fade-in zoom-in-95 duration-200">
-          <div className="pb-2 border-b border-white/10 flex items-center justify-between">
-            <span className="hud-mono text-[9px] text-amber-400 tracking-widest uppercase">The Estate</span>
-            <span className="hud-mono text-[9px] text-cream/40">2,180M</span>
-          </div>
-          <Link
-            href="/stay"
-            onClick={() => setMenuOpen(false)}
-            className="hud-mono text-xs tracking-wider text-cream/80 hover:text-amber-300 py-1.5 flex items-center justify-between group transition-colors"
-          >
-            <span>The Stay</span>
-            <span className="text-amber-400/40 group-hover:text-amber-400 group-hover:translate-x-1 transition-all">→</span>
-          </Link>
-          <Link
-            href="/the-house"
-            onClick={() => setMenuOpen(false)}
-            className="hud-mono text-xs tracking-wider text-cream/80 hover:text-amber-300 py-1.5 flex items-center justify-between group transition-colors"
-          >
-            <span>The House</span>
-            <span className="text-amber-400/40 group-hover:text-amber-400 group-hover:translate-x-1 transition-all">→</span>
-          </Link>
-          <Link
-            href="/cafe"
-            onClick={() => setMenuOpen(false)}
-            className="hud-mono text-xs tracking-wider text-cream/80 hover:text-amber-300 py-1.5 flex items-center justify-between group transition-colors"
-          >
-            <span>The Attic Café</span>
-            <span className="text-amber-400/40 group-hover:text-amber-400 group-hover:translate-x-1 transition-all">→</span>
-          </Link>
-          <Link
-            href="/naggar"
-            onClick={() => setMenuOpen(false)}
-            className="hud-mono text-xs tracking-wider text-cream/80 hover:text-amber-300 py-1.5 flex items-center justify-between group transition-colors"
-          >
-            <span>Explore Naggar</span>
-            <span className="text-amber-400/40 group-hover:text-amber-400 group-hover:translate-x-1 transition-all">→</span>
-          </Link>
-          <Link
-            href="/blog"
-            onClick={() => setMenuOpen(false)}
-            className="hud-mono text-xs tracking-wider text-cream/80 hover:text-amber-300 py-1.5 flex items-center justify-between group transition-colors"
-          >
-            <span>Himalayan Journal</span>
-            <span className="text-amber-400/40 group-hover:text-amber-400 group-hover:translate-x-1 transition-all">→</span>
-          </Link>
-          <div className="pt-3 mt-1 border-t border-white/10">
+        <nav aria-label="Menu" className="my-auto flex flex-col">
+          {LINKS.map((l, i) => (
             <Link
-              href="/book"
-              onClick={() => setMenuOpen(false)}
-              className="w-full py-2.5 rounded-xl bg-amber-400/15 border border-amber-400/50 text-amber-300 hover:bg-amber-400 hover:text-black hud-mono text-[10px] uppercase font-bold tracking-widest flex items-center justify-center gap-2 transition-all shadow-md"
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              style={{ transitionDelay: open ? `${80 + i * 50}ms` : '0ms' }}
+              className={`py-[min(0.55rem,1.2dvh)] font-display text-[min(3.1rem,8.5dvh)] leading-none tracking-[-0.025em] text-cream transition-[opacity,transform] duration-700 ease-exhale active:text-amber-200 ${
+                open ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+              }`}
             >
-              <span>Reserve Room</span>
-              <span>→</span>
+              {l.label}
             </Link>
-          </div>
-        </div>
-      )}
-    </header>
+          ))}
+        </nav>
+        <Link href="/book" scroll={false} onClick={() => setOpen(false)} className="btn btn-lamp w-full">
+          Reserve your stay
+        </Link>
+      </div>
+    </>
   )
-})
-Navigation.displayName = 'Navigation'
+}
