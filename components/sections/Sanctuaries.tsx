@@ -84,7 +84,7 @@ export function Sanctuaries() {
                   <div className="h-[clamp(280px,42vh,420px)]">
                     <Placeholder label={r.caption} src={r.src} alt={r.alt} tone="warm" />
                   </div>
-                  <div className="mt-[14px] text-[10.5px] uppercase tracking-[0.2em] text-cream/60">
+                  <div className="mt-[14px] text-[11px] uppercase tracking-[0.2em] text-cream/60">
                     {r.caption}
                   </div>
                 </Reveal>
@@ -96,7 +96,7 @@ export function Sanctuaries() {
               <div className="h-[clamp(280px,42vh,420px)]">
                 <Placeholder label={r.caption} src={r.src} alt={r.alt} tone="warm" />
               </div>
-              <div className="mt-[14px] text-[10.5px] uppercase tracking-[0.2em] text-cream/60">
+              <div className="mt-[14px] text-[11px] uppercase tracking-[0.2em] text-cream/60">
                 {r.caption}
               </div>
             </Reveal>

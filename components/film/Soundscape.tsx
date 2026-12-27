@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { useNight } from '@/lib/store/night'
 import { useCurtain } from '@/lib/film/curtain'
+import { useStory } from '@/lib/film/story'
 
 export function Soundscape() {
   const [isPlaying, setIsPlaying] = useState(false)
@@ -116,6 +117,7 @@ export function Soundscape() {
   const [showHint, setShowHint] = useState(false)
 
   const open = useCurtain((s) => s.open)
+  const opening = useStory((s) => s.beat === 0)
 
   useEffect(() => {
     if (!open) return
@@ -140,33 +142,33 @@ export function Soundscape() {
           }}
           aria-label={isPlaying ? 'Turn atmospheric audio off' : 'Turn atmospheric audio on'}
           aria-pressed={isPlaying}
-          className={`pointer-events-auto flex items-center justify-center h-[50px] w-[50px] rounded-full border backdrop-blur-md transition-all duration-500 shadow-[0_8px_24px_rgba(0,0,0,0.35)] group ${
+          className={`pointer-events-auto flex items-center justify-center h-[50px] w-[50px] rounded-full border transition-colors duration-500 group ${
             isPlaying
-              ? 'bg-amber-400 border-transparent shadow-[0_0_25px_rgba(245,158,11,0.4)]'
-              : 'border-amber-500/30 bg-[#12100d]/85 md:bg-black/40 hover:scale-[1.06] hover:bg-amber-400 hover:border-transparent hover:shadow-[0_0_25px_rgba(245,158,11,0.4)]'
+              ? 'bg-amber-300 border-transparent'
+              : 'border-cream/20 bg-[#0d1112]/85 md:bg-[#0d1112]/50 hover:bg-amber-300 hover:border-transparent'
           }`}
           title="Toggle Himalayan Atmospheric Sound"
         >
           {/* Equalizer Waveform Bars / Sound Icon */}
           <span className="flex items-end justify-center gap-[3px] h-4 w-4">
-            <span className={`w-[2px] rounded-full transition-all duration-300 ${isPlaying ? 'bg-black h-4 animate-[pulse_0.6s_ease-in-out_infinite]' : 'bg-white/70 h-2 group-hover:bg-black'}`} />
-            <span className={`w-[2px] rounded-full transition-all duration-300 ${isPlaying ? 'bg-black h-3 animate-[pulse_0.9s_ease-in-out_infinite]' : 'bg-white/70 h-3.5 group-hover:bg-black'}`} />
-            <span className={`w-[2px] rounded-full transition-all duration-300 ${isPlaying ? 'bg-black h-3.5 animate-[pulse_1.2s_ease-in-out_infinite]' : 'bg-white/70 h-1.5 group-hover:bg-black'}`} />
+            <span className={`w-[2px] rounded-full transition-all duration-300 ${isPlaying ? 'bg-black h-4 animate-[pulse_0.6s_ease-in-out_infinite]' : 'bg-cream/80 h-2 group-hover:bg-black'}`} />
+            <span className={`w-[2px] rounded-full transition-all duration-300 ${isPlaying ? 'bg-black h-3 animate-[pulse_0.9s_ease-in-out_infinite]' : 'bg-cream/80 h-3.5 group-hover:bg-black'}`} />
+            <span className={`w-[2px] rounded-full transition-all duration-300 ${isPlaying ? 'bg-black h-3.5 animate-[pulse_1.2s_ease-in-out_infinite]' : 'bg-cream/80 h-1.5 group-hover:bg-black'}`} />
           </span>
         </button>
 
-        {/* Ambient discovery hint for first-time visitors */}
-        {showHint && !isPlaying && (
-          <div 
+        {/* Wide screens only: on a phone the scroll cue has this row. */}
+        {showHint && !isPlaying && opening && (
+          <button
+            type="button"
             onClick={() => {
               setShowHint(false)
               toggleSound()
             }}
-            className="sound-hint absolute left-14 whitespace-nowrap px-3.5 py-1.5 rounded-full bg-black/80 border border-amber-400/40 text-amber-300 hud-mono text-[10px] tracking-wider uppercase shadow-[0_0_20px_rgba(245,158,11,0.25)] animate-in fade-in slide-in-from-left-2 duration-500 cursor-pointer hover:border-amber-300 hover:scale-105 transition-all flex items-center gap-2 backdrop-blur-md"
+            className="sound-hint hidden md:block absolute left-[4.1rem] whitespace-nowrap py-3 text-[15px] font-medium text-cream/85 hover:text-cream animate-in fade-in slide-in-from-left-2 duration-700"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
-            <span>Listen to Naggar Wind</span>
-          </div>
+            Hear the valley
+          </button>
         )}
       </div>
     </div>

@@ -157,11 +157,11 @@ export default function TheHousePage() {
       {/* Hero Header */}
       <section className="relative mx-auto max-w-[1200px] px-[clamp(20px,5vw,56px)] pt-[clamp(40px,7vh,80px)]">
         <div className="flex items-center gap-3 mb-4">
-          <span className="hud-mono text-[10.5px] uppercase tracking-[0.24em] text-clay font-bold">
+          <span className="hud-mono text-[11px] uppercase tracking-[0.24em] text-clay font-bold">
             Architectural Study
           </span>
           <span className="w-8 h-[1px] bg-clay/30" />
-          <span className="hud-mono text-[10.5px] uppercase tracking-wider text-deodar/60">
+          <span className="hud-mono text-[11px] uppercase tracking-wider text-deodar/60">
             KATH-KUNI · RUMSU · 2,180M
           </span>
         </div>
@@ -198,19 +198,19 @@ export default function TheHousePage() {
         {/* Quick Architectural Specs Ribbon */}
         <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-xl border border-bark/10 bg-sand/30 backdrop-blur-sm">
           <div>
-            <div className="hud-mono text-[10px] uppercase tracking-wider text-deodar/60">Tradition</div>
+            <div className="hud-mono text-[11px] uppercase tracking-wider text-deodar/60">Tradition</div>
             <div className="font-display text-lg font-medium text-bark mt-0.5">Kath-Kuni</div>
           </div>
           <div>
-            <div className="hud-mono text-[10px] uppercase tracking-wider text-deodar/60">Fasteners</div>
+            <div className="hud-mono text-[11px] uppercase tracking-wider text-deodar/60">Fasteners</div>
             <div className="font-display text-lg font-medium text-bark mt-0.5">Zero Iron Nails</div>
           </div>
           <div>
-            <div className="hud-mono text-[10px] uppercase tracking-wider text-deodar/60">Wall Thickness</div>
+            <div className="hud-mono text-[11px] uppercase tracking-wider text-deodar/60">Wall Thickness</div>
             <div className="font-display text-lg font-medium text-bark mt-0.5">600mm Dry Stone</div>
           </div>
           <div>
-            <div className="hud-mono text-[10px] uppercase tracking-wider text-deodar/60">Seismic Behavior</div>
+            <div className="hud-mono text-[11px] uppercase tracking-wider text-deodar/60">Seismic Behavior</div>
             <div className="font-display text-lg font-medium text-bark mt-0.5">Elastic Friction Joint</div>
           </div>
         </div>
@@ -251,7 +251,7 @@ export default function TheHousePage() {
                     {ch.num}
                   </span>
                   <span className="text-bark/20">•</span>
-                  <span className="hud-mono text-[10px] tracking-[0.2em] uppercase text-deodar/60">
+                  <span className="hud-mono text-[11px] tracking-[0.2em] uppercase text-deodar/60">
                     {ch.native}
                   </span>
                 </div>
@@ -273,7 +273,7 @@ export default function TheHousePage() {
                 <div className="mt-6 pt-5 border-t border-bark/10 space-y-2">
                   {ch.specs.map((s) => (
                     <div key={s.label} className="flex items-baseline justify-between text-[12px]">
-                      <span className="hud-mono text-deodar/60 uppercase tracking-wider text-[10px]">
+                      <span className="hud-mono text-deodar/60 uppercase tracking-wider text-[11px]">
                         {s.label}
                       </span>
                       <span className="font-medium text-bark text-right">{s.value}</span>
@@ -289,7 +289,7 @@ export default function TheHousePage() {
       {/* Invitation Section */}
       <section className="mx-auto mt-[clamp(70px,14vh,140px)] max-w-[1200px] px-[clamp(20px,5vw,56px)]">
         <div className="rounded-3xl border border-bark/12 bg-sand/30 p-8 sm:p-12 md:p-16 text-center max-w-3xl mx-auto shadow-[0_20px_50px_-20px_rgba(46,33,23,0.15)]">
-          <div className="hud-mono text-[10px] tracking-[0.26em] uppercase text-clay font-bold mb-3">
+          <div className="hud-mono text-[11px] tracking-[0.26em] uppercase text-clay font-bold mb-3">
             Experience The Craft
           </div>
           <h2 className="font-display text-[clamp(28px,4vw,44px)] font-medium text-bark tracking-tight leading-snug">

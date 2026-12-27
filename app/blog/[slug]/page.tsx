@@ -88,7 +88,7 @@ export default async function BlogPostPage({ params }: Params) {
 
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Journal", url: "/blog" },
+    { name: "Stories", url: "/blog" },
     { name: post.title, url: `/blog/${post.slug}` },
   ]);
 

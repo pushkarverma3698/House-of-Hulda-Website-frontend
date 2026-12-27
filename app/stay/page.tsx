@@ -84,11 +84,11 @@ export default function StayPage() {
       {/* The Stays: Emotional Room Discovery */}
       <section className="mx-auto mt-[clamp(56px,10vh,110px)] max-w-[1200px] px-[clamp(20px,5vw,56px)]">
         <div className="flex items-center gap-3 mb-4">
-          <span className="hud-mono text-[10px] tracking-[0.24em] uppercase text-clay font-bold">
+          <span className="hud-mono text-[11px] tracking-[0.24em] uppercase text-clay font-bold">
             Accommodations
           </span>
           <span className="w-8 h-[1px] bg-clay/30" />
-          <span className="hud-mono text-[10px] tracking-wider text-deodar/60">
+          <span className="hud-mono text-[11px] tracking-wider text-deodar/60">
             CHOOSE YOUR SANCTUARY
           </span>
         </div>
@@ -123,7 +123,7 @@ export default function StayPage() {
 
                     {/* Capacity Badge */}
                     <div className="absolute top-4 left-4">
-                      <span className="inline-block rounded-full bg-black/60 px-3 py-1 hud-mono text-[9.5px] uppercase tracking-wider text-cream/90 backdrop-blur-md border border-white/10">
+                      <span className="inline-block rounded-full bg-black/60 px-3 py-1 hud-mono text-[11px] uppercase tracking-wider text-cream/90 backdrop-blur-md border border-white/10">
                         {awakening?.capacityBadge || p.tag}
                       </span>
                     </div>
@@ -133,7 +133,7 @@ export default function StayPage() {
                       <span className="font-display text-base font-semibold text-amber-300">
                         {formatINR(p.rate)}
                       </span>
-                      <span className="text-[10px] text-cream/70 font-mono ml-1">
+                      <span className="text-[11px] text-cream/70 font-mono ml-1">
                         / {p.rateUnit}
                       </span>
                     </div>
@@ -169,7 +169,7 @@ export default function StayPage() {
                       {p.inclusions.map((inc) => (
                         <span
                           key={inc}
-                          className="rounded-full border border-bark/12 bg-parchment/60 px-2.5 py-1 text-[10px] tracking-[0.06em] text-deodar"
+                          className="rounded-full border border-bark/12 bg-parchment/60 px-2.5 py-1 text-[11px] tracking-[0.06em] text-deodar"
                         >
                           {inc}
                         </span>
@@ -207,7 +207,7 @@ export default function StayPage() {
         <div className="relative overflow-hidden rounded-3xl border border-bark/12 bg-sand/30 p-8 sm:p-12 md:p-16 shadow-[0_20px_50px_-20px_rgba(46,33,23,0.15)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
-              <div className="hud-mono text-[10px] tracking-[0.24em] uppercase text-clay font-bold mb-2">
+              <div className="hud-mono text-[11px] tracking-[0.24em] uppercase text-clay font-bold mb-2">
                 Indigenous Craft
               </div>
               <h2 className="font-display text-[clamp(26px,3.8vw,42px)] font-medium text-bark tracking-tight leading-snug">
@@ -236,7 +236,7 @@ export default function StayPage() {
       {/* Gallery: Mud, Wool & Lantern Light */}
       <section className="mx-auto mt-[clamp(60px,11vh,120px)] max-w-[1200px] px-[clamp(20px,5vw,56px)]">
         <div className="flex items-center gap-3 mb-3">
-          <span className="hud-mono text-[10px] tracking-[0.2em] uppercase text-clay font-bold">Atmosphere</span>
+          <span className="hud-mono text-[11px] tracking-[0.2em] uppercase text-clay font-bold">Atmosphere</span>
           <span className="w-8 h-[1px] bg-clay/30" />
         </div>
         <h2 className="font-display text-[clamp(26px,3.4vw,40px)] font-medium text-bark">
@@ -263,7 +263,7 @@ export default function StayPage() {
       {/* Wonder & Local Wandering */}
       <section className="mx-auto mt-[clamp(60px,11vh,120px)] max-w-[1200px] px-[clamp(20px,5vw,56px)]">
         <div className="flex items-center gap-3 mb-3">
-          <span className="hud-mono text-[10px] tracking-[0.2em] uppercase text-clay font-bold">The Surrounds</span>
+          <span className="hud-mono text-[11px] tracking-[0.2em] uppercase text-clay font-bold">The Surrounds</span>
           <span className="w-8 h-[1px] bg-clay/30" />
         </div>
         <h2 className="font-display text-[clamp(26px,3.4vw,40px)] font-medium text-bark">
@@ -298,7 +298,7 @@ export default function StayPage() {
         <div className="grid gap-[clamp(40px,6vw,80px)] md:grid-cols-2">
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <span className="hud-mono text-[10px] tracking-[0.2em] uppercase text-clay font-bold">Hospitality</span>
+              <span className="hud-mono text-[11px] tracking-[0.2em] uppercase text-clay font-bold">Hospitality</span>
               <span className="w-8 h-[1px] bg-clay/30" />
             </div>
             <h2 className="font-display text-[clamp(26px,3.4vw,40px)] font-medium text-bark">

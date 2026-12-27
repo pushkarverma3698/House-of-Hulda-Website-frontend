@@ -98,7 +98,7 @@ export function BookingPanel() {
                 <span className="pointer-events-none absolute inset-0 rounded-[13px] border-[1.5px] border-[rgba(217,154,78,0.9)] shadow-[0_0_0_1px_rgba(217,154,78,0.5),inset_0_0_30px_rgba(217,154,78,0.16)]" />
               )}
               <div className="font-display text-[21px] leading-[1.1]">{m.name}</div>
-              <div className="mt-[8px] text-[10px] uppercase tracking-[0.12em] text-cream/55">
+              <div className="mt-[8px] text-[11px] uppercase tracking-[0.12em] text-cream/55">
                 {m.tag}
               </div>
             </button>
@@ -122,7 +122,7 @@ export function BookingPanel() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
             <div className="absolute inset-0 flex items-end p-[20px] pointer-events-none">
-              <div className="font-body text-[10px] uppercase leading-[1.7] tracking-[0.08em] text-white/90 drop-shadow-sm">
+              <div className="font-body text-[11px] uppercase leading-[1.7] tracking-[0.08em] text-white/90 drop-shadow-sm">
                 {pkg.label}
               </div>
             </div>
@@ -141,7 +141,7 @@ export function BookingPanel() {
               {pkg.inclusions.map((inc) => (
                 <span
                   key={inc}
-                  className="rounded-full border border-amber-500/20 bg-amber-500/5 px-[11px] py-[5px] text-[10px] tracking-[0.08em] text-cream/80"
+                  className="rounded-full border border-amber-500/20 bg-amber-500/5 px-[11px] py-[5px] text-[11px] tracking-[0.08em] text-cream/80"
                 >
                   {inc}
                 </span>
@@ -150,7 +150,7 @@ export function BookingPanel() {
 
             <div className="mt-[24px] flex flex-wrap items-end gap-[24px]">
               <label className="flex flex-col gap-[8px]">
-                <span className="text-[9.5px] uppercase tracking-[0.2em] text-cream/55">Arrive</span>
+                <span className="text-[11px] uppercase tracking-[0.2em] text-cream/55">Arrive</span>
                 <div className="relative">
                   <select
                     value={arriveIdx}
@@ -170,7 +170,7 @@ export function BookingPanel() {
               </label>
 
               <div className="flex flex-col gap-[8px]">
-                <span className="text-[9.5px] uppercase tracking-[0.2em] text-cream/55">Nights</span>
+                <span className="text-[11px] uppercase tracking-[0.2em] text-cream/55">Nights</span>
                 <div className="flex items-center gap-[14px] rounded-[10px] border border-white/20 bg-black/60 px-[12px] py-[6px] shadow-sm">
                   <button
                     onClick={() => setNights((n) => Math.max(pkg.minNights, n - 1))}
@@ -194,16 +194,16 @@ export function BookingPanel() {
             <div className="mt-auto flex flex-wrap items-end justify-between gap-[18px] pt-[26px]">
               <div>
                 <div className="font-display text-[32px] leading-none text-cream">{formatINR(total)}</div>
-                <div className="mt-[6px] text-[10.5px] tracking-[0.1em] text-cream/55">
+                <div className="mt-[6px] text-[11px] tracking-[0.1em] text-cream/55">
                   {formatINR(pkg.rate)} / {pkg.rateUnit} · night · {formatINR(total)} total
                 </div>
-                <div className="mt-1.5 text-[10px] text-amber-300/80 font-body">
+                <div className="mt-1.5 text-[11px] text-amber-300/80 font-body">
                   ✦ Direct reservation · Includes local breakfast & orchard access
                 </div>
               </div>
               <button
                 onClick={requestDates}
-                className="rounded-full bg-amber-400 px-[28px] py-[15px] text-[12px] font-bold uppercase tracking-[0.14em] text-black shadow-[0_10px_30px_rgba(245,158,11,0.3)] transition-all hover:bg-amber-300 hover:scale-[1.03] active:scale-95"
+                className="rounded-full bg-amber-400 px-[28px] py-[15px] text-[12px] font-bold uppercase tracking-[0.14em] text-black shadow-[0_10px_30px_rgba(224,169,95,0.3)] transition-all hover:bg-amber-300 hover:scale-[1.03] active:scale-95"
               >
                 Request these dates
               </button>
