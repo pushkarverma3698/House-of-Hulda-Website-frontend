@@ -1,0 +1,19 @@
+# Amplify Hosting reads response headers from this file, not from amplify.yml.
+# film-v3 is safe to cache for good: a new cut of the film goes in a new folder.
+customHeaders:
+  - pattern: '/film-v3/**/*'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=31536000, immutable'
+  - pattern: '/images/**/*'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=86400, stale-while-revalidate=604800'
+  - pattern: '/audio/**/*'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=86400, stale-while-revalidate=604800'
+  - pattern: '/videos/**/*'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=86400, stale-while-revalidate=604800'
