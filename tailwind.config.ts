@@ -1,5 +1,4 @@
 import type { Config } from "tailwindcss";
-import colors from "tailwindcss/colors";
 
 /**
  * Design tokens from the story bible's color & light system.
@@ -26,10 +25,20 @@ const config: Config = {
         // Warm cream — primary text/UI on dark grade
         cream: "#f3ece1",
         ink: "#1a120b",
-        // Brand accent: preserves full Tailwind amber palette (amber-200, 300, 400, 500)
-        // while defaulting `bg-amber` / `text-amber` to the brand's window-light amber #d99a4e
+        // Lamp light. Replaces Tailwind's own amber, which is a road-sign yellow
+        // next to the film.
         amber: {
-          ...colors.amber,
+          50: "#fdf7ea",
+          100: "#f9ecd4",
+          200: "#f3dcb4",
+          300: "#ecc68c",
+          400: "#e0a95f",
+          500: "#d4924a",
+          600: "#b87538",
+          700: "#95592c",
+          800: "#774628",
+          900: "#613a24",
+          950: "#371d10",
           DEFAULT: "#d99a4e",
         },
         ember: "#c2603a",
@@ -47,7 +56,10 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-cormorant)", "Georgia", "serif"],
+        serif: ["var(--font-cormorant)", "Georgia", "serif"],
         body: ["var(--font-mulish)", "system-ui", "sans-serif"],
+        // Times and prices. The site has two typefaces, not three.
+        mono: ["var(--font-mulish)", "system-ui", "sans-serif"],
       },
       letterSpacing: {
         eyebrow: "0.34em",

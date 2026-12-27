@@ -1,34 +1,27 @@
 'use client'
 
-import BookPage from '@/app/book/page'
-import { useEffect } from 'react'
+import { Suspense } from 'react'
 import { useRouter } from 'next/navigation'
+import { BookStay } from '@/components/booking/BookStay'
+import { CloseButton, Dialog } from '@/components/ui/Dialog'
 
-export default function BookingIntercept() {
+/** Reserving from the film opens over it, so closing returns to the same frame. */
+export default function BookOverlay() {
   const router = useRouter()
 
-  // Prevent background scrolling when modal is open
-  useEffect(() => {
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = 'unset'
-    }
-  }, [])
-
   return (
-    <div className="fixed inset-0 z-[100] bg-[#0a0f17] overflow-y-auto animate-in slide-in-from-bottom-10 fade-in duration-500">
-      {/* Intercept overlay close button to prevent hard navigation to / */}
-      <button 
-        onClick={() => router.back()} 
-        className="fixed top-8 right-8 text-white/60 hover:text-amber-500 font-mono tracking-widest text-xs uppercase z-[110] transition-colors flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full backdrop-blur-xl hover:bg-white/10 hover:scale-105"
-      >
-        Close <span className="text-lg leading-none mb-[2px]">✕</span>
-      </button>
-      
-      {/* Render the full book page inside the modal wrapper */}
-      <div className="relative z-[100]">
-        <BookPage />
-      </div>
-    </div>
+    <Dialog kind="full" label="Reserve your stay" onClosed={() => router.back()}>
+      {(close) => (
+        <div className="h-full overflow-y-auto overscroll-contain">
+          <div className="sticky top-0 z-20 flex items-center justify-between bg-[#101416]/95 px-6 py-3 md:px-10">
+            <span className="font-display text-[1.375rem]">House of Hulda</span>
+            <CloseButton onClick={close} />
+          </div>
+          <Suspense fallback={null}>
+            <BookStay />
+          </Suspense>
+        </div>
+      )}
+    </Dialog>
   )
 }

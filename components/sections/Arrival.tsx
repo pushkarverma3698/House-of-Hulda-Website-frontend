@@ -231,14 +231,14 @@ export function Arrival() {
           {/* Atmosphere Dial Panel */}
           <div className="mt-[clamp(24px,3.8vh,36px)] w-full max-w-[480px] rounded-[24px] border border-white/10 bg-black/40 p-[20px] backdrop-blur-[16px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] glass-panel-reflection">
             <div className="flex items-center justify-between border-b border-white/8 pb-[10px] mb-[16px]">
-              <span className="text-[9px] uppercase tracking-[0.25em] text-white/50 flex items-center gap-[6px]">
+              <span className="text-[11px] uppercase tracking-[0.25em] text-white/50 flex items-center gap-[6px]">
                 <span className={`h-[5px] w-[5px] rounded-full ${mode === "auto" ? "bg-amber animate-pulse" : "bg-white/40"}`} />
                 {mode === "auto" ? "Ambient Drift (Active)" : "Manual Light Control"}
               </span>
               {mode === "manual" && (
                 <button
                   onClick={resumeAuto}
-                  className="text-[9px] uppercase tracking-[0.14em] text-amber underline decoration-amber/30 underline-offset-4 hover:text-amber/80 transition-colors"
+                  className="text-[11px] uppercase tracking-[0.14em] text-amber underline decoration-amber/30 underline-offset-4 hover:text-amber/80 transition-colors"
                 >
                   Resume Drift
                 </button>
@@ -287,10 +287,10 @@ export function Arrival() {
                         </svg>
                       )}
                     </div>
-                    <span className={`text-[10px] font-semibold tracking-[0.06em] mt-[6px] transition-colors ${isActive ? "text-amber" : "text-white/40 group-hover:text-white/70"}`}>
+                    <span className={`text-[11px] font-semibold tracking-[0.06em] mt-[6px] transition-colors ${isActive ? "text-amber" : "text-white/40 group-hover:text-white/70"}`}>
                       {item.label}
                     </span>
-                    <span className="text-[8px] font-mono text-white/20 mt-[1px]">
+                    <span className="text-[11px] font-mono text-white/20 mt-[1px]">
                       {item.time}
                     </span>
                   </button>

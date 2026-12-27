@@ -6,19 +6,19 @@ import { getAllPosts } from "@/lib/blog";
 import { breadcrumbJsonLd, SITE } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Journal — Naggar, Kathkuni & Slow Mountain Living",
+  title: "Stories — Naggar, Kathkuni & Slow Mountain Living",
   description:
     "Stories from House of Hulda: kathkuni architecture, things to do in Naggar, Himachali food, and what a slow workation in the Himalayas actually feels like.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Journal — House of Hulda",
+    title: "Stories — House of Hulda",
     description: "Stories from House of Hulda: kathkuni architecture, things to do in Naggar, Himachali food.",
     url: `${SITE.url}/blog`,
     images: [{ url: "/images/journal-window.jpg", width: 1200, height: 630, alt: "A quiet window corner with a journal overlooking the misty valley" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Journal — House of Hulda",
+    title: "Stories — House of Hulda",
     description: "Stories from House of Hulda: kathkuni architecture, things to do in Naggar, Himachali food.",
     images: ["/images/journal-window.jpg"],
   },
@@ -36,7 +36,7 @@ export default function BlogIndex() {
   const posts = getAllPosts();
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Journal", url: "/blog" },
+    { name: "Stories", url: "/blog" },
   ]);
 
   return (
@@ -45,7 +45,7 @@ export default function BlogIndex() {
       <EditorialHero
         src="/images/journal-window.jpg"
         alt="A quiet window corner with a journal overlooking the misty valley at House of Hulda"
-        eyebrow="The Journal"
+        eyebrow="Stories"
         title="Notes from the valley."
         intro="Slow reading on Naggar, kathkuni stone-and-deodar building, Himachali food, and what a mountain workation or team offsite in the Himalayas really feels like."
         meta="Thoughts · Stories · Guides"

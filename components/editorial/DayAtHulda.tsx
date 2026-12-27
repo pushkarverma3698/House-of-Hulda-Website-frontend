@@ -86,7 +86,7 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
         <div className="max-w-2xl mb-16 md:mb-20">
           <div className="flex items-center gap-3 mb-4">
             <span
-              className={`hud-mono text-[10px] tracking-[0.24em] uppercase ${
+              className={`hud-mono text-[11px] tracking-[0.24em] uppercase ${
                 isDark ? 'text-amber-400/80' : 'text-clay font-bold'
               }`}
             >
@@ -94,7 +94,7 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
             </span>
             <span className={`w-8 h-[1px] ${isDark ? 'bg-amber-400/30' : 'bg-clay/30'}`} />
             <span
-              className={`hud-mono text-[10px] tracking-wider ${
+              className={`hud-mono text-[11px] tracking-wider ${
                 isDark ? 'text-white/40' : 'text-deodar/50'
               }`}
             >
@@ -128,7 +128,7 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
               <div
                 className={`absolute -left-[31px] sm:-left-[47px] md:-left-[71px] top-1.5 w-3.5 h-3.5 rounded-full border-2 transition-transform duration-300 group-hover:scale-125 ${
                   isDark
-                    ? 'bg-black border-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.6)]'
+                    ? 'bg-black border-amber-400 shadow-[0_0_10px_rgba(224,169,95,0.6)]'
                     : 'bg-bone border-clay shadow-sm'
                 }`}
               />
@@ -146,7 +146,7 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
                     </span>
                     <span className={`text-xs ${isDark ? 'text-white/20' : 'text-bark/20'}`}>•</span>
                     <span
-                      className={`hud-mono text-[10px] tracking-[0.16em] uppercase ${
+                      className={`hud-mono text-[11px] tracking-[0.16em] uppercase ${
                         isDark ? 'text-white/40' : 'text-deodar/60'
                       }`}
                     >
@@ -154,7 +154,7 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
                     </span>
                     <span className={`text-xs ${isDark ? 'text-white/20' : 'text-bark/20'}`}>•</span>
                     <span
-                      className={`hud-mono text-[10px] tracking-wider ${
+                      className={`hud-mono text-[11px] tracking-wider ${
                         isDark ? 'text-white/40' : 'text-deodar/60'
                       }`}
                     >
@@ -204,7 +204,7 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
                             : 'bg-gradient-to-t from-bark/30 via-transparent to-transparent'
                         }`}
                       />
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] hud-mono text-white/90 drop-shadow-md">
+                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] hud-mono text-white/90 drop-shadow-md">
                         <span>{m.title}</span>
                         <span>{m.time}</span>
                       </div>

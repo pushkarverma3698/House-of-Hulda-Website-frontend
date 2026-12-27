@@ -8,24 +8,24 @@ const NAV = [
   { href: "/the-house", label: "The House" },
   { href: "/cafe", label: "Café" },
   { href: "/naggar", label: "Naggar" },
-  { href: "/blog", label: "Journal" },
+  { href: "/blog", label: "Stories" },
 ];
 
 export function PageHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-bark/8 bg-[rgba(246,241,231,0.82)] backdrop-blur-[12px]">
+    <header className="sticky top-0 z-40 border-b border-bark/10 bg-[rgba(246,241,231,0.82)] backdrop-blur-[12px]">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between px-[clamp(20px,5vw,56px)] py-[15px]">
         <Link href="/" className="block no-underline">
           <div className="font-display text-[21px] font-semibold leading-none tracking-[0.01em] text-bark">
             House&nbsp;of&nbsp;Hulda
           </div>
-          <div className="mt-[5px] text-[9px] uppercase tracking-[0.34em] text-deodar/70">
+          <div className="mt-[5px] text-[11px] uppercase tracking-[0.34em] text-deodar/70">
             Naggar · Manali
           </div>
         </Link>
-        <nav className="flex items-center gap-[clamp(14px,2vw,28px)] text-[11px] uppercase tracking-[0.16em] text-deodar">
+        <nav className="flex items-center gap-[clamp(14px,2vw,28px)] text-[0.9375rem] text-deodar">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="hidden transition-colors hover:text-clay sm:inline">
               {n.label}
@@ -33,14 +33,14 @@ export function PageHeader() {
           ))}
           <Link
             href="/book"
-            className="rounded-full bg-amber/10 border border-amber/30 px-[17px] py-[9px] text-[10px] font-bold tracking-[0.1em] text-amber transition-all shadow-[0_0_15px_rgba(217,154,78,0.15)] hover:bg-amber/20 hover:border-amber/60 hover:shadow-[0_0_20px_rgba(217,154,78,0.4)] active:scale-95"
+            className="inline-flex min-h-11 items-center rounded-full bg-bark px-5 font-semibold text-parchment transition-colors duration-300 hover:bg-clay"
           >
             Reserve
           </Link>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle navigation menu"
-            className="sm:hidden p-1.5 rounded-full border border-bark/15 text-bark flex items-center justify-center transition-colors hover:bg-bark/5"
+            className="sm:hidden h-11 w-11 rounded-full border border-bark/15 text-bark flex items-center justify-center transition-colors hover:bg-bark/5"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {menuOpen ? (
