@@ -1,265 +1,98 @@
 'use client'
 
-import React, { useState } from 'react'
 import Link from 'next/link'
+import { useEffect, useMemo, useState } from 'react'
+import { moonlessHours, nightsAhead, phaseName, type Night } from '@/lib/astro/moon'
+import { formatSceneTime } from '@/lib/astro/sun'
 
-interface NightPlan {
-  id: string
-  arrivalDate: string
-  nightDate: string
-  month: string
-  arrivalDay: number
-  nightDay: number
-  darkSky: string
-  moonPct: string
-  moonPhase: string
-  visibility: 'EXCELLENT' | 'PRISTINE' | 'OPTIMAL' | 'GOOD'
-  godsStatus: 'ALL 18 VISIBLE' | '16 VISIBLE' | '14 VISIBLE'
-  milkyWay: string
-  highlight: string
+const COUNT = 28
+const fmt = (d: Date, o: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat('en-GB', { ...o, timeZone: 'UTC' }).format(d)
+
+/** The lit part of the disc, as seen from the northern hemisphere. */
+function Moon({ phase }: { phase: number }) {
+  const waning = phase > 0.5
+  const p = waning ? 1 - phase : phase
+  const rx = Math.abs(Math.cos(2 * Math.PI * p)) * 10
+  return (
+    <svg viewBox="-11 -11 22 22" className="h-6 w-6 md:h-8 md:w-8" aria-hidden="true">
+      <circle r="10" fill="rgba(247,241,230,0.12)" />
+      <path
+        d={`M0,-10 A10,10 0 0 1 0,10 A${rx.toFixed(2)},10 0 0 ${p < 0.25 ? 0 : 1} 0,-10`}
+        transform={waning ? 'scale(-1,1)' : undefined}
+        fill="#f3e6cb"
+      />
+    </svg>
+  )
 }
 
-const AUTUMN_NIGHTS: NightPlan[] = [
-  {
-    id: 'oct-11',
-    arrivalDate: '11 OCT',
-    nightDate: '12 OCT',
-    month: 'OCTOBER',
-    arrivalDay: 11,
-    nightDay: 12,
-    darkSky: '20:17 — 05:02',
-    moonPct: '18%',
-    moonPhase: 'Waxing Crescent',
-    visibility: 'EXCELLENT',
-    godsStatus: 'ALL 18 VISIBLE',
-    milkyWay: 'BEST 23:30–03:10',
-    highlight: 'Galactic core aligns with Chandrakhani crest under pitch darkness.',
-  },
-  {
-    id: 'oct-12',
-    arrivalDate: '12 OCT',
-    nightDate: '13 OCT',
-    month: 'OCTOBER',
-    arrivalDay: 12,
-    nightDay: 13,
-    darkSky: '20:18 — 05:03',
-    moonPct: '24%',
-    moonPhase: 'Waxing Crescent',
-    visibility: 'PRISTINE',
-    godsStatus: 'ALL 18 VISIBLE',
-    milkyWay: 'BEST 23:25–03:00',
-    highlight: 'Orion and Pleiades rise above the orchard ridge at midnight.',
-  },
-  {
-    id: 'oct-18',
-    arrivalDate: '18 OCT',
-    nightDate: '19 OCT',
-    month: 'OCTOBER',
-    arrivalDay: 18,
-    nightDay: 19,
-    darkSky: '20:23 — 05:08',
-    moonPct: '58%',
-    moonPhase: 'Waxing Gibbous',
-    visibility: 'OPTIMAL',
-    godsStatus: '16 VISIBLE',
-    milkyWay: 'BEST 01:10–04:30',
-    highlight: 'Silver mountain peaks illuminated by moonset before galaxy reveal.',
-  },
-  {
-    id: 'oct-25',
-    arrivalDate: '25 OCT',
-    nightDate: '26 OCT',
-    month: 'OCTOBER',
-    arrivalDay: 25,
-    nightDay: 26,
-    darkSky: '20:30 — 05:14',
-    moonPct: '4%',
-    moonPhase: 'New Moon Window',
-    visibility: 'PRISTINE',
-    godsStatus: 'ALL 18 VISIBLE',
-    milkyWay: 'BEST 22:45–03:40',
-    highlight: 'True Bortle Class 1 black sky. Deep sky nebulae visible to naked eye.',
-  },
-  {
-    id: 'nov-02',
-    arrivalDate: '02 NOV',
-    nightDate: '03 NOV',
-    month: 'NOVEMBER',
-    arrivalDay: 2,
-    nightDay: 3,
-    darkSky: '20:38 — 05:21',
-    moonPct: '12%',
-    moonPhase: 'Waxing Crescent',
-    visibility: 'EXCELLENT',
-    godsStatus: 'ALL 18 VISIBLE',
-    milkyWay: 'BEST 22:15–02:50',
-    highlight: 'Crisp pre-winter transparency with zero atmospheric haze.',
-  },
-  {
-    id: 'nov-10',
-    arrivalDate: '10 NOV',
-    nightDate: '11 NOV',
-    month: 'NOVEMBER',
-    arrivalDay: 10,
-    nightDay: 11,
-    darkSky: '20:45 — 05:28',
-    moonPct: '2%',
-    moonPhase: 'Taurus Meteor Peak',
-    visibility: 'PRISTINE',
-    godsStatus: 'ALL 18 VISIBLE',
-    milkyWay: 'BEST 22:00–02:30',
-    highlight: 'Taurid fireballs streak over the Pir Panjal snowline.',
-  }
-]
-
+/** The next four weeks of moon over the house, to pick a dark night from. */
 export function DateDial() {
-  const [selectedNightId, setSelectedNightId] = useState<string>('oct-11')
-  const activePlan = AUTUMN_NIGHTS.find((p) => p.id === selectedNightId) || AUTUMN_NIGHTS[0]
+  // The visitor's clock is not the build's, so the calendar is drawn on arrival.
+  const [nights, setNights] = useState<Night[] | null>(null)
+  const [picked, setPicked] = useState(0)
+
+  useEffect(() => {
+    const all = nightsAhead(COUNT)
+    setNights(all)
+    setPicked(all.reduce((best, n, i) => (n.lit < all[best].lit ? i : best), 0))
+  }, [])
+
+  const night = nights?.[picked]
+  const dark = useMemo(() => (night ? moonlessHours(night) : null), [night])
 
   return (
-    <section className="relative my-0 w-full max-w-5xl mx-auto px-0 md:px-4 pointer-events-auto">
-      <div className="relative overflow-hidden p-4 sm:p-6 md:p-8 rounded-3xl bg-[#070c15]/85 border border-white/10 shadow-[0_30px_100px_rgba(0,0,0,0.8)]">
-        
-        {/* Subtle Ambient Radial Warmth */}
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-[radial-gradient(circle,rgba(245,158,11,0.12),transparent_70%)] pointer-events-none" />
-
-        {/* 1. Header (Human Typography + Instrument Seasoning) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
-              <span className="hud-mono text-xs tracking-[0.25em] text-amber-400 uppercase font-semibold">
-                PLAN YOUR NIGHT · BORTLE CLASS 1
-              </span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal text-cream leading-tight tracking-tight">
-              Look Up Into The High Sky.
-            </h2>
-            <p className="text-cream/80 text-sm md:text-base font-body max-w-xl leading-relaxed">
-              Select your mountain dates. We compute the exact celestial darkness and alignment over Naggar Ridge at 2,180m elevation.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="hud-mono text-[10px] text-cream/50 uppercase tracking-widest">ELEVATION</span>
-            <span className="px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 hud-mono text-xs font-bold">
-              2,180 M
-            </span>
-          </div>
-        </div>
-
-        {/* 2. Date Selection (Arrival & Night Inputs) */}
-        <div className="py-6">
-          <span className="hud-mono text-[10px] text-amber-400/80 uppercase tracking-widest block mb-3 font-semibold">
-            Choose Stargazing Window
-          </span>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-            {AUTUMN_NIGHTS.map((plan) => {
-              const isSelected = plan.id === selectedNightId
-              return (
-                <button
-                  key={plan.id}
-                  onClick={() => setSelectedNightId(plan.id)}
-                  className={`p-3.5 rounded-2xl border text-left transition-all duration-300 flex flex-col justify-between min-h-[96px] group ${
-                    isSelected
-                      ? 'border-amber-400 bg-amber-400/15 shadow-[0_0_24px_rgba(245,158,11,0.3)] scale-[1.02]'
-                      : 'border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.05]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="hud-mono text-[8.5px] uppercase tracking-wider text-cream/40">
-                      {plan.month}
-                    </span>
-                    <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-amber-400' : 'bg-transparent'}`} />
-                  </div>
-
-                  <div className="my-1.5">
-                    <div className="hud-mono text-[9px] text-cream/50 uppercase">ARRIVAL</div>
-                    <div className={`font-display text-lg font-medium ${isSelected ? 'text-amber-300' : 'text-cream'}`}>
-                      {plan.arrivalDate}
-                    </div>
-                  </div>
-
-                  <div className="hud-mono text-[9px] text-amber-300/80">
-                    NIGHT: {plan.nightDate}
-                  </div>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* 3. Ephemeris Telemetry Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-3 py-2">
-          {/* Card 1: Dark Sky */}
-          <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col justify-between">
-            <span className="hud-mono text-[9px] uppercase tracking-widest text-cream/50">DARK SKY</span>
-            <div className="my-2">
-              <span className="font-mono text-lg sm:text-xl font-bold text-amber-300">{activePlan.darkSky}</span>
-            </div>
-            <span className="text-[10px] text-cream/60 font-body">Astronomical darkness</span>
-          </div>
-
-          {/* Card 2: Moon */}
-          <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col justify-between">
-            <span className="hud-mono text-[9px] uppercase tracking-widest text-cream/50">MOON</span>
-            <div className="my-2 flex items-baseline gap-2">
-              <span className="font-mono text-lg sm:text-xl font-bold text-cream">{activePlan.moonPct}</span>
-              <span className="text-[10px] font-serif italic text-amber-200/80">{activePlan.moonPhase}</span>
-            </div>
-            <span className="text-[10px] text-cream/60 font-body">Minimal light wash</span>
-          </div>
-
-          {/* Card 3: Visibility */}
-          <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col justify-between">
-            <span className="hud-mono text-[9px] uppercase tracking-widest text-cream/50">VISIBILITY</span>
-            <div className="my-2">
-              <span className="hud-mono text-lg sm:text-xl font-bold text-emerald-400">{activePlan.visibility}</span>
-            </div>
-            <span className="text-[10px] text-cream/60 font-body">Bortle Class 1 rating</span>
-          </div>
-
-          {/* Card 4: 18 Gods */}
-          <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col justify-between">
-            <span className="hud-mono text-[9px] uppercase tracking-widest text-cream/50">18 GODS</span>
-            <div className="my-2">
-              <span className="hud-mono text-lg sm:text-xl font-bold text-amber-300">{activePlan.godsStatus}</span>
-            </div>
-            <span className="text-[10px] text-cream/60 font-body">Above valley peaks</span>
-          </div>
-
-          {/* Card 5: Milky Way */}
-          <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col justify-between col-span-2 md:col-span-1">
-            <span className="hud-mono text-[9px] uppercase tracking-widest text-cream/50">MILKY WAY</span>
-            <div className="my-2">
-              <span className="font-mono text-sm sm:text-base font-bold text-cream">{activePlan.milkyWay}</span>
-            </div>
-            <span className="text-[10px] text-cream/60 font-body">Galactic core window</span>
-          </div>
-        </div>
-
-        {/* 4. Emotional Invitation & Killer Hospitality CTA */}
-        <div className="mt-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-amber-500/15 via-white/[0.03] to-transparent border border-amber-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-          <div className="space-y-1">
-            <p className="font-serif italic text-xl sm:text-2xl text-cream font-normal leading-snug">
-              &ldquo;Bring a blanket. We&apos;ll light the fire.&rdquo;
-            </p>
-            <p className="text-xs sm:text-sm text-amber-200/80 font-body">
-              {activePlan.highlight}
-            </p>
-          </div>
-
-          <Link
-            href={`/book?date=${encodeURIComponent(activePlan.arrivalDate)}`}
-            className="w-full md:w-auto px-8 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-ink font-semibold hud-mono text-xs tracking-widest uppercase transition-all duration-300 shadow-[0_0_24px_rgba(245,158,11,0.4)] hover:shadow-[0_0_32px_rgba(245,158,11,0.6)] hover:scale-105 active:scale-95 text-center shrink-0 flex items-center justify-center gap-2 group"
-          >
-            <span>Reserve This Night</span>
-            <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </Link>
-        </div>
-
+    <div className="grid gap-x-16 gap-y-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] md:grid-rows-[auto_auto] md:content-center">
+      <div data-line>
+        <h2 className="display-3">
+          Come when <em>the moon is away.</em>
+        </h2>
+        <p className="lede hidden md:block">
+          The next four weeks of moon over Rumsu. The thinner it is, the more stars you get.
+        </p>
       </div>
-    </section>
+
+      <div data-line className="grid grid-cols-7 gap-y-1 md:row-span-2 md:gap-y-3">
+        {(nights ?? Array.from<Night | null>({ length: COUNT }).fill(null)).map((n, i) => (
+          <button
+            key={n?.iso ?? i}
+            type="button"
+            disabled={!n}
+            aria-pressed={i === picked}
+            aria-label={n ? `${fmt(n.date, { day: 'numeric', month: 'long' })}, ${phaseName(n.phase)}` : undefined}
+            onClick={() => setPicked(i)}
+            className={`flex h-[52px] flex-col items-center justify-center gap-1 rounded-xl transition-colors duration-300 md:h-[84px] md:gap-2 ${
+              n && i === picked ? 'bg-amber-300/20 ring-1 ring-inset ring-amber-300/70' : 'hover:bg-cream/10'
+            }`}
+          >
+            {n && <Moon phase={n.phase} />}
+            <span className="whitespace-nowrap text-[12px] font-medium leading-none tabular-nums text-cream/80 md:text-[13px]">
+              {n && fmt(n.date, i === 0 || n.date.getUTCDate() === 1 ? { day: 'numeric', month: 'short' } : { day: 'numeric' })}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div data-line className="flex min-h-[8.5rem] flex-col items-start md:min-h-[12rem]">
+        {night && (
+          <>
+            <div key={night.iso} className="fade-swap" aria-live="polite">
+              <h3 className="font-display text-[1.75rem] leading-tight tracking-[-0.015em] text-cream md:text-[2.1rem]">
+                {fmt(night.date, { weekday: 'long', day: 'numeric', month: 'long' })}
+              </h3>
+              <p className="mt-1 text-[15px] leading-relaxed text-cream/80">
+                {phaseName(night.phase)}, {Math.round(night.lit * 100)}% lit.{' '}
+                {dark
+                  ? `Fully dark from ${formatSceneTime(dark.from)} to ${formatSceneTime(dark.to)}.`
+                  : 'It stays up through the dark and lights the ridge.'}
+              </p>
+            </div>
+            <Link href={`/book?date=${night.iso}`} scroll={false} className="btn btn-lamp mt-4 !min-h-12">
+              Reserve this night
+            </Link>
+          </>
+        )}
+      </div>
+    </div>
   )
 }

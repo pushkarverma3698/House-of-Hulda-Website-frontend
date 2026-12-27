@@ -1,8 +1,8 @@
 import * as SunCalc from 'suncalc'
 
 // Rumsu, Naggar — the exact coordinates from the spec
-const LAT = 32.1198
-const LNG = 77.1731
+export const LAT = 32.1198
+export const LNG = 77.1731
 
 /**
  * Computes exact Date from normalized scroll progress t (0→1)
@@ -13,7 +13,7 @@ const LNG = 77.1731
  */
 /** Naggar is UTC+05:30 year-round — India observes no daylight saving, so a
  *  fixed offset is exact here rather than an approximation. */
-const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000
+export const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000
 
 export function getDateAtT(t: number): Date {
   // The film opens at 15:40 *at the house*, not at 15:40 wherever the viewer
@@ -187,4 +187,14 @@ export function getBloomThreshold(altDeg: number): number {
   if (altDeg > 0) return 0.92 - ((10 - altDeg) / 10) * 0.3
   if (altDeg > -12) return 0.62 - ((0 - altDeg) / 12) * 0.42
   return 0.10 // deep night — everything glows
+}
+
+/** The next sunrise at the house. */
+export function nextSunrise(from = new Date()): Date {
+  const day = 24 * 60 * 60 * 1000
+  for (let i = 0; i < 3; i++) {
+    const { sunrise } = SunCalc.getTimes(new Date(from.getTime() + i * day), LAT, LNG)
+    if (sunrise && sunrise > from) return sunrise
+  }
+  return from
 }

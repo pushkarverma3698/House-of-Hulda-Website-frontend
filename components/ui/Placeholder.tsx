@@ -126,7 +126,7 @@ export function Placeholder({
         style={{ background: "linear-gradient(180deg,transparent 45%,rgba(0,0,0,0.38))" }}
       />
       <span
-        className={`relative m-4 inline-flex items-center gap-2 font-body text-[10px] uppercase leading-relaxed tracking-[0.14em] text-cream/70 ${src ? "opacity-0 transition-opacity group-hover:opacity-100" : ""}`}
+        className={`relative m-4 inline-flex items-center gap-2 font-body text-[11px] uppercase leading-relaxed tracking-[0.14em] text-cream/70 ${src ? "opacity-0 transition-opacity group-hover:opacity-100" : ""}`}
       >
         <span className="inline-block h-[5px] w-[5px] rounded-full bg-amber/70" />
         {label}

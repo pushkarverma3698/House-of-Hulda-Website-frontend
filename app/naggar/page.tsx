@@ -107,7 +107,7 @@ export default function NaggarPage() {
           Make the house your base camp.
         </h2>
         <Link
-          href="/#the-invitation"
+          href="/book"
           className="mt-[28px] inline-block rounded-full bg-clay px-[32px] py-[16px] text-[12px] font-bold uppercase tracking-[0.16em] text-parchment shadow-[0_10px_30px_rgba(176,92,54,0.22)] transition-transform hover:scale-[1.03] hover:bg-clay/90"
         >
           Reserve your stay
