@@ -41,7 +41,7 @@ Make the film convert, and ship it. A film that nobody can book from is a screen
 - **The budget is a gate, not a report.** CI fails the build on breach. WHY: a 41 MB film is how this
   regressed the first time; a number nobody enforces is a number that drifts.
 
-## Antigravity dispatch
+## Builder brief
 Delegable:
 - The nav component, against a Claude-provided design token set and placement spec.
 - The drawer form UI, against the existing `BookingPanel` pattern.

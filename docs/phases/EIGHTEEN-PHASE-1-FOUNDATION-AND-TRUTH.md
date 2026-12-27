@@ -64,12 +64,12 @@ t 0.66 → 1.00  maps  19:45 → 06:05   (620 min, next day)
 - **No new features in this phase.** Booking, nav, marketplace and the eighteen all wait. WHY: a
   broken build plus a desynced clock makes every downstream bug ambiguous.
 
-## Antigravity dispatch
+## Builder brief
 Delegable (wide-and-shallow, blast radius visible):
 - The `ScrollCanvas.tsx:106` type fix and the `maath` declaration.
 - The mechanical `TimeRail` rewrite, **after** Claude commits one reference rAF-subscription pattern.
 
-Prompt contract — restate in full, Antigravity has no session context:
+Prompt contract — restate in full, the builder has no session context:
 > Goal: make `npm run build` pass in `~/Projects/house-of-hulda`.
 > In scope: `components/canvas/ScrollCanvas.tsx`, `package.json` only.
 > Forbidden: changing render logic, frame counts, phase thresholds, or any other file.

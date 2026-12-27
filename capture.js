@@ -45,7 +45,8 @@ async function captureScreenshots() {
   await browser.close();
   
   // Move screenshots to artifacts dir so the user can see them
-  const brainDir = '/Users/pushkarverma/.gemini/antigravity/brain/659c9a80-e38a-42c8-822c-cd8bdc754371/';
+  const brainDir = 'shots/';
+  fs.mkdirSync(brainDir, { recursive: true });
   fs.renameSync('marketplace.png', path.join(brainDir, 'marketplace.png'));
   fs.renameSync('booking_drawer.png', path.join(brainDir, 'booking_drawer.png'));
   console.log('Screenshots saved to artifacts.');

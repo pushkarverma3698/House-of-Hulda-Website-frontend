@@ -4,7 +4,7 @@
 > like and wrong about what makes it happen. This one replaces it. Where the two disagree, this
 > one wins.
 >
-> Written 2026-08-09, after a manual review of the completed Antigravity build.
+> Written 2026-08-09, after a manual review of the completed build.
 
 ---
 
@@ -221,4 +221,3 @@ route every claim through them, quarantine the generated frames so they cannot s
 the DOM act boundaries from `ACTS`. It adds no features. It makes the site incapable of lying,
 which is the precondition for everything after it.
 
-`docs/antigravity/AG-PHASE-0.md` is the dispatch for it.

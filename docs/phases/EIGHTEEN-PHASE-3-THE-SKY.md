@@ -39,7 +39,7 @@ build the dissolve that joins it to the photography. **The seam is the show.**
   produces no parallax and therefore no perceptible motion; only rotation and FOV read as camera work.
   This is the honest version of the existing Director's intent.
 
-## Antigravity dispatch
+## Builder brief
 Delegable:
 - HYG catalogue ingest → `scripts/build-star-catalog.mjs` + a typed `content/stars.ts` (mechanical
   data transform, verifiable against known star coordinates).

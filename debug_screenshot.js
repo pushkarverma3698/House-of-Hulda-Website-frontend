@@ -10,7 +10,7 @@ async function getScreenshots() {
     await page.waitForTimeout(6000); // wait for preloader
     
     // Screenshot 1: L-01
-    await page.screenshot({ path: '/Users/pushkarverma/.gemini/antigravity/brain/659c9a80-e38a-42c8-822c-cd8bdc754371/debug_L01.png' });
+    await page.screenshot({ path: 'shots/debug_L01.png' });
     
     // Scroll to L-08 (t=0.85 approx)
     console.log('Scrolling to L-08...');
@@ -18,7 +18,7 @@ async function getScreenshots() {
       window.scrollTo({ top: document.body.scrollHeight * 0.85, behavior: 'auto' });
     });
     await page.waitForTimeout(3000);
-    await page.screenshot({ path: '/Users/pushkarverma/.gemini/antigravity/brain/659c9a80-e38a-42c8-822c-cd8bdc754371/debug_L08.png' });
+    await page.screenshot({ path: 'shots/debug_L08.png' });
 
     // Scroll to bottom (L-09)
     console.log('Scrolling to L-09...');
@@ -26,7 +26,7 @@ async function getScreenshots() {
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'auto' });
     });
     await page.waitForTimeout(3000);
-    await page.screenshot({ path: '/Users/pushkarverma/.gemini/antigravity/brain/659c9a80-e38a-42c8-822c-cd8bdc754371/debug_L09.png' });
+    await page.screenshot({ path: 'shots/debug_L09.png' });
 
     console.log('Screenshots taken!');
   } catch (e) {

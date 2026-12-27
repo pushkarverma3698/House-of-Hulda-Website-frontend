@@ -36,7 +36,7 @@ eighteen real deep-sky objects, one per deity scattered off Jamlu's basket, visi
   content tied to a location is exactly what the AI engines and Google reward.
 - **Ignition order follows real rise times**, not narrative convenience. WHY: the thesis.
 
-## Antigravity dispatch
+## Builder brief
 Delegable:
 - The star-card and marketplace-drawer components, **after** Claude ships one reference implementation
   establishing the slide-over pattern, focus trap and route shape.

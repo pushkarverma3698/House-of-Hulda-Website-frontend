@@ -206,7 +206,7 @@ Could you please confirm availability and transfer details?`
           <span className="inline-block transition-transform duration-300 group-hover:-translate-x-1">←</span>
           Return to Experience
         </Link>
-        <div className="hud-mono text-[10px] text-amber-400/90 tracking-widest uppercase flex items-center gap-2">
+        <div className="hud-mono text-[10px] text-amber-400/90 tracking-widest uppercase hidden md:flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
           Direct Estate Reservation · 2,180M
         </div>

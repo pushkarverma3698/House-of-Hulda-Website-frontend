@@ -65,13 +65,14 @@ export function Marketplace() {
           <button 
             key={product.id}
             onClick={() => setActiveProduct(product)}
-            className="w-[72vw] sm:w-[50vw] md:w-auto shrink-0 md:shrink group relative flex flex-col text-left overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm hover:border-amber-400/50 hover:shadow-[0_0_25px_rgba(245,158,11,0.15)] transition-all duration-300"
+            className="w-[72vw] sm:w-[50vw] md:w-auto shrink-0 md:shrink group relative flex flex-col text-left overflow-hidden rounded-2xl border border-white/10 bg-[#0a101a]/80 hover:border-amber-400/50 hover:shadow-[0_0_25px_rgba(245,158,11,0.15)] transition-all duration-300"
           >
             <div className="aspect-[4/3] md:aspect-square overflow-hidden bg-neutral-900 relative">
               <Image 
                 src={product.image} 
                 alt={product.name}
                 fill
+                sizes="(min-width: 768px) 33vw, 72vw"
                 className="object-cover opacity-90 group-hover:opacity-100 transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
