@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { useNight } from '@/lib/store/night'
+import { useCurtain } from '@/lib/film/curtain'
 
 export function Soundscape() {
   const [isPlaying, setIsPlaying] = useState(false)
@@ -112,31 +113,25 @@ export function Soundscape() {
     return () => unsub()
   }, [])
 
-  useEffect(() => {
-    const handleStartEvent = () => {
-      if (!isPlaying) toggleSound()
-    }
-    window.addEventListener('start-atmosphere', handleStartEvent)
-    return () => window.removeEventListener('start-atmosphere', handleStartEvent)
-  }, [isPlaying, toggleSound])
-
   const [showHint, setShowHint] = useState(false)
 
+  const open = useCurtain((s) => s.open)
+
   useEffect(() => {
+    if (!open) return
     const timer = setTimeout(() => {
       setShowHint(true)
-    }, 1800)
+    }, 4200)
     const hideTimer = setTimeout(() => {
       setShowHint(false)
-    }, 8500)
+    }, 11000)
     return () => {
       clearTimeout(timer)
       clearTimeout(hideTimer)
     }
-  }, [])
-
+  }, [open])
   return (
-    <div className="fixed z-40 flex items-center select-none bottom-[calc(5.5rem_+_env(safe-area-inset-bottom))] md:bottom-[32px] left-[32px]">
+    <div className="fixed z-[45] flex items-center select-none bottom-[calc(0.875rem_+_env(safe-area-inset-bottom))] md:bottom-[32px] left-4 md:left-[32px]">
       <div className="relative flex items-center">
         <button
           onClick={() => {
@@ -148,7 +143,7 @@ export function Soundscape() {
           className={`pointer-events-auto flex items-center justify-center h-[50px] w-[50px] rounded-full border backdrop-blur-md transition-all duration-500 shadow-[0_8px_24px_rgba(0,0,0,0.35)] group ${
             isPlaying
               ? 'bg-amber-400 border-transparent shadow-[0_0_25px_rgba(245,158,11,0.4)]'
-              : 'border-amber-500/20 bg-black/40 hover:scale-[1.06] hover:bg-amber-400 hover:border-transparent hover:shadow-[0_0_25px_rgba(245,158,11,0.4)]'
+              : 'border-amber-500/30 bg-[#12100d]/85 md:bg-black/40 hover:scale-[1.06] hover:bg-amber-400 hover:border-transparent hover:shadow-[0_0_25px_rgba(245,158,11,0.4)]'
           }`}
           title="Toggle Himalayan Atmospheric Sound"
         >
@@ -167,7 +162,7 @@ export function Soundscape() {
               setShowHint(false)
               toggleSound()
             }}
-            className="absolute left-14 whitespace-nowrap px-3.5 py-1.5 rounded-full bg-black/80 border border-amber-400/40 text-amber-300 hud-mono text-[10px] tracking-wider uppercase shadow-[0_0_20px_rgba(245,158,11,0.25)] animate-in fade-in slide-in-from-left-2 duration-500 cursor-pointer hover:border-amber-300 hover:scale-105 transition-all flex items-center gap-2 backdrop-blur-md"
+            className="sound-hint absolute left-14 whitespace-nowrap px-3.5 py-1.5 rounded-full bg-black/80 border border-amber-400/40 text-amber-300 hud-mono text-[10px] tracking-wider uppercase shadow-[0_0_20px_rgba(245,158,11,0.25)] animate-in fade-in slide-in-from-left-2 duration-500 cursor-pointer hover:border-amber-300 hover:scale-105 transition-all flex items-center gap-2 backdrop-blur-md"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
             <span>Listen to Naggar Wind</span>
