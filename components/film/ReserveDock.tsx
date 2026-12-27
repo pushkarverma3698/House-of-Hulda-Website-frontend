@@ -89,7 +89,9 @@ export const ReserveDock = memo(function ReserveDock() {
       // sampled frame, and routing it through React would re-render a fixed
       // element sitting over a scrubbing canvas.
       if (timeRef.current) {
-        timeRef.current.textContent = formatSceneTime(getSolarState(t).date)
+        // Only when the minute turns: every write costs a layout.
+        const time = formatSceneTime(getSolarState(t).date)
+        if (timeRef.current.textContent !== time) timeRef.current.textContent = time
       }
     }
 
@@ -124,14 +126,16 @@ export const ReserveDock = memo(function ReserveDock() {
         className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-ink via-ink/80 to-transparent"
       />
 
-      <div className="px-4 pt-3">
+      {/* Sits between the sound and WhatsApp buttons: one row, under one thumb,
+          and nothing floating over the story. */}
+      <div className="px-[76px] pt-3">
         <Link
           href="/book"
           scroll={false}
-          className="flex min-h-[52px] items-center justify-between gap-3 rounded-full border border-amber/40 bg-amber/[0.12] px-6 backdrop-blur-md shadow-[0_0_24px_rgba(217,154,78,0.18)] active:scale-[0.98] transition-transform duration-200"
+          className="flex h-[50px] items-center justify-between gap-2 whitespace-nowrap rounded-full border border-amber/40 bg-[#1a150e]/90 px-5 shadow-[0_0_24px_rgba(217,154,78,0.18)] active:scale-[0.98] transition-transform duration-200"
         >
           <span className="hud-mono text-[11px] font-bold uppercase tracking-widest text-amber">
-            Reserve the stay
+            Reserve<span className="sr-only"> the stay</span>
           </span>
           {/* Ties the action to where the visitor is standing in the story —
               the clock is already the site's way of saying how far you have
@@ -140,7 +144,7 @@ export const ReserveDock = memo(function ReserveDock() {
           <span className="flex items-center gap-2">
             <span
               ref={timeRef}
-              className="hud-mono text-[10px] tracking-widest text-cream/45 tabular-nums"
+              className="hud-mono text-[10px] tracking-widest text-cream/60 tabular-nums"
             >
               15:40
             </span>

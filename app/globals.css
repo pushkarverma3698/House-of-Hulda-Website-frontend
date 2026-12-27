@@ -111,6 +111,112 @@ body {
   100% { transform: translate(0, 0); }
 }
 
+/* ---- THE FILM ---- */
+.film-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0a0f17;
+}
+.film-stage picture {
+  display: contents;
+}
+.film-poster,
+.film-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.film-poster {
+  object-fit: cover;
+}
+.film-canvas {
+  opacity: 0;
+}
+/* The film draws its own grain and vignette. Doing it again in CSS means two
+   more full-screen blended layers on every frame. */
+html.film-on .film-grain,
+html.film-on .cine-overlay {
+  display: none;
+}
+/* Blurring what is behind a control means re-reading the film each frame, for
+   an effect nobody sees at 50px. */
+@media (pointer: coarse) {
+  html.film-on [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* ---- THE CURTAIN ---- */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  /* If the script never runs, the site still opens. */
+  animation: curtainFailsafe 0.8s 8s forwards;
+}
+.curtain-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.2%;
+  background: #070b12;
+  transition: transform 1.4s cubic-bezier(0.76, 0, 0.18, 1);
+  will-change: transform;
+}
+.curtain-top { top: 0; }
+.curtain-bottom { bottom: 0; }
+.curtain-name {
+  position: relative;
+  text-align: center;
+  padding: 0 1.5rem;
+  animation: curtainName 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: opacity 0.45s ease, transform 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.curtain.is-parting {
+  pointer-events: none;
+  animation: none;
+}
+.is-parting .curtain-top { transform: translateY(-101%); }
+.is-parting .curtain-bottom { transform: translateY(101%); }
+.is-parting .curtain-name {
+  animation: none;
+  opacity: 0;
+  transform: scale(1.06);
+}
+@keyframes curtainName {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes curtainFailsafe {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* The opening lines wait for the curtain, then rise one after another. */
+.hero-lines > * {
+  animation: heroLine 1.1s 8.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.curtain-open .hero-lines > * {
+  animation: heroLineUp 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.curtain-open .hero-lines > :nth-child(1) { animation-delay: 0.75s; }
+.curtain-open .hero-lines > :nth-child(2) { animation-delay: 0.88s; }
+.curtain-open .hero-lines > :nth-child(3) { animation-delay: 1.05s; }
+.curtain-open .hero-lines > :nth-child(4) { animation-delay: 1.17s; }
+.curtain-open .hero-lines > :nth-child(5) { animation-delay: 1.3s; }
+@keyframes heroLine {
+  from { opacity: 0; transform: translateY(26px); }
+}
+@keyframes heroLineUp {
+  from { opacity: 0; transform: translateY(26px); }
+}
+
 /* ---- HERO ENTRANCE ---- */
 /* The first frame of the cinematic holds for 0.8s then the title rises */
 @keyframes heroTitleRise {
@@ -250,11 +356,67 @@ body {
 .story-scrim::before {
   content: "";
   position: absolute;
-  inset: -2rem -2.5rem;
-  background: radial-gradient(ellipse at center, rgba(10, 15, 23, 0.72) 0%, rgba(10, 15, 23, 0.38) 50%, transparent 78%);
+  inset: -7rem -6rem;
+  /* closest-side, so it has faded to nothing before it reaches its own box:
+     a falloff that is cut short shows up as a rectangle over the film. */
+  background: radial-gradient(closest-side, rgba(8, 12, 20, 0.62) 0%, rgba(8, 12, 20, 0.42) 45%, rgba(8, 12, 20, 0.14) 78%, transparent 100%);
   z-index: -1;
   pointer-events: none;
   border-radius: 1.5rem;
+}
+
+.story-scrim-deep::before {
+  inset: -9rem -10rem;
+  background: radial-gradient(closest-side, rgba(14, 9, 14, 0.8) 0%, rgba(14, 9, 14, 0.62) 45%, rgba(14, 9, 14, 0.2) 78%, transparent 100%);
+}
+.story-scrim p:not(.hud-mono),
+.story-scrim h2 {
+  text-shadow: 0 1px 3px rgba(5, 8, 14, 0.55), 0 0 22px rgba(5, 8, 14, 0.45);
+}
+
+/* A phone on its side: smaller type, room for the nav and the dock, and the
+   panels that are taller than the screen scroll by instead of pinning. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .cine-section .sticky {
+    padding: 3.5rem 5.25rem 0.75rem;
+  }
+  .cine-section ~ .cine-section .sticky {
+    padding: 0.75rem 5.25rem 4.5rem;
+  }
+  .cine-section[data-beat="dawn"] .sticky {
+    padding-bottom: 0.75rem;
+  }
+  .sound-hint,
+  .hero-lines > p:first-child {
+    display: none;
+  }
+  .cine-section h1,
+  .cine-section h2 {
+    font-size: 2.1rem;
+  }
+  .cine-section .story-scrim,
+  .cine-section .story-scrim > div {
+    row-gap: 0;
+  }
+  .cine-section .story-scrim > * + *,
+  .cine-section .story-scrim > div > * + * {
+    margin-top: 0.6rem;
+  }
+  .cine-section[data-flow] {
+    height: auto;
+    padding: 24vh 0;
+  }
+  .cine-section ~ .cine-section[data-flow] .sticky {
+    position: relative;
+    height: auto;
+    padding: 0 1.5rem;
+  }
+}
+
+/* The small amber labels sit directly on moving footage. */
+.story-scrim p.hud-mono {
+  color: #ffd699;
+  text-shadow: 0 0 12px rgba(5, 8, 14, 0.9), 0 1px 2px rgba(5, 8, 14, 0.9);
 }
 
 /* Mechanical camera recording indicator blink for real-time telemetry HUD */

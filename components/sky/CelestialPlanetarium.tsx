@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useRef, useMemo } from 'react'
+import React, { useState, useRef } from 'react'
 import { EIGHTEEN_GODS, CelestialGod } from '@/content/eighteen'
 
 interface CelestialPlanetariumProps {
@@ -31,108 +31,50 @@ const CONSTELLATION_NODES = [
 
 export function CelestialPlanetarium({ onSelectGod }: CelestialPlanetariumProps) {
   const [activeGod, setActiveGod] = useState<CelestialGod | null>(EIGHTEEN_GODS[0])
-  const [pan, setPan] = useState({ x: 0, y: 0 })
-  const [isDragging, setIsDragging] = useState(false)
-  const dragStartRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 })
-  const containerRef = useRef<HTMLDivElement>(null)
+  const skyRef = useRef<HTMLDivElement>(null)
+  const pan = useRef({ x: 0, y: 0 })
+  const drag = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null)
 
-  // Background random ambient stars
-  const backgroundStars = useMemo(() => {
-    return Array.from({ length: 90 }, (_, i) => ({
-      id: i,
-      x: (i * 17.3) % 100,
-      y: (i * 29.7) % 85,
-      size: (i % 3) * 0.8 + 1,
-      opacity: 0.2 + ((i % 5) / 5) * 0.6,
-      pulseDuration: 2 + (i % 4) * 1.5,
-      delay: (i % 6) * 0.7,
-    }))
-  }, [])
-
-  // Interactive mouse parallax & drag
-  const handleMouseDown = (e: React.MouseEvent) => {
-    setIsDragging(true)
-    dragStartRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y }
-  }
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (isDragging) {
-      const dx = (e.clientX - dragStartRef.current.x) * 0.6
-      const dy = (e.clientY - dragStartRef.current.y) * 0.6
-      setPan({
-        x: Math.max(-120, Math.min(120, dragStartRef.current.panX + dx)),
-        y: Math.max(-80, Math.min(80, dragStartRef.current.panY + dy)),
-      })
-    } else if (containerRef.current) {
-      // Gentle parallax follow
-      const rect = containerRef.current.getBoundingClientRect()
-      const nx = (e.clientX - rect.left) / rect.width - 0.5
-      const ny = (e.clientY - rect.top) / rect.height - 0.5
-      setPan({ x: nx * -40, y: ny * -30 })
+  // Written straight to the element. Going through React state re-rendered
+  // eighteen deities and their lines on every move of a finger.
+  const moveSky = (x: number, y: number) => {
+    pan.current = { x: Math.max(-90, Math.min(90, x)), y: Math.max(-60, Math.min(60, y)) }
+    if (skyRef.current) {
+      skyRef.current.style.transform = `translate3d(${pan.current.x}px, ${pan.current.y}px, 0)`
     }
   }
 
-  const handleMouseUp = () => setIsDragging(false)
-
-  // Touch drag support for mobile
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (e.touches.length === 1) {
-      const t = e.touches[0]
-      setIsDragging(true)
-      dragStartRef.current = { x: t.clientX, y: t.clientY, panX: pan.x, panY: pan.y }
+  const onPointerDown = (e: React.PointerEvent) => {
+    drag.current = { x: e.clientX, y: e.clientY, panX: pan.current.x, panY: pan.current.y }
+  }
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current
+    if (d) {
+      moveSky(d.panX + (e.clientX - d.x) * 0.7, d.panY + (e.clientY - d.y) * 0.7)
+    } else if (e.pointerType === 'mouse') {
+      const r = e.currentTarget.getBoundingClientRect()
+      moveSky(((e.clientX - r.left) / r.width - 0.5) * -40, ((e.clientY - r.top) / r.height - 0.5) * -30)
     }
   }
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (isDragging && e.touches.length === 1) {
-      const t = e.touches[0]
-      const dx = (t.clientX - dragStartRef.current.x) * 0.8
-      const dy = (t.clientY - dragStartRef.current.y) * 0.8
-      setPan({
-        x: Math.max(-120, Math.min(120, dragStartRef.current.panX + dx)),
-        y: Math.max(-80, Math.min(80, dragStartRef.current.panY + dy)),
-      })
-    }
+  const endDrag = () => {
+    drag.current = null
   }
 
   return (
-    <div 
-      ref={containerRef}
-      onMouseDown={handleMouseDown}
-      onMouseMove={handleMouseMove}
-      onMouseUp={handleMouseUp}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleMouseUp}
-      className="relative w-full h-[620px] md:h-[700px] rounded-3xl overflow-hidden bg-[#03060a] border border-white/10 select-none shadow-[0_20px_80px_rgba(0,0,0,0.9)] cursor-grab active:cursor-grabbing"
+    // The sky itself is the film's. This only draws the gods on it.
+    // pan-y: a vertical swipe always belongs to the page.
+    <div
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onPointerLeave={endDrag}
+      className="relative w-full h-[calc(100dvh-8rem)] min-h-[500px] max-h-[760px] select-none touch-pan-y cursor-grab active:cursor-grabbing"
     >
-      {/* 1. Deep Space Atmosphere & Nebula Gradients */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_20%,rgba(16,28,45,0.7)_0%,rgba(3,6,10,0.95)_75%,#020407_100%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(245,158,11,0.06)_0%,transparent_50%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_55%,rgba(59,130,246,0.05)_0%,transparent_45%)] pointer-events-none" />
-
-      {/* 2. Interactive Parallax Celestial Canvas */}
-      <div 
-        className="absolute inset-[-100px] transition-transform duration-300 ease-out"
-        style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0)` }}
+      <div
+        ref={skyRef}
+        className="absolute inset-x-[-16px] top-[24px] bottom-[170px] md:inset-[-60px] transition-transform duration-500 ease-out"
       >
-        {/* Ambient Twinkling Background Stars */}
-        {backgroundStars.map((star) => (
-          <div
-            key={star.id}
-            className="absolute rounded-full bg-white pointer-events-none animate-pulse"
-            style={{
-              left: `${star.x}%`,
-              top: `${star.y}%`,
-              width: `${star.size}px`,
-              height: `${star.size}px`,
-              opacity: star.opacity,
-              animationDuration: `${star.pulseDuration}s`,
-              animationDelay: `${star.delay}s`,
-            }}
-          />
-        ))}
-
         {/* Constellation Vector Lines */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-40">
           {CONSTELLATION_NODES.map((node) =>
@@ -165,18 +107,18 @@ export function CelestialPlanetarium({ onSelectGod }: CelestialPlanetariumProps)
           const isSelected = activeGod?.id === god.id
 
           return (
-            <div
+            <button
               key={god.id}
-              onClick={(e) => {
-                e.stopPropagation()
-                setActiveGod(god)
-              }}
+              type="button"
+              aria-label={god.deity}
+              aria-pressed={isSelected}
+              onClick={() => setActiveGod(god)}
               style={{ left: `${node.x}%`, top: `${node.y}%` }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer group pointer-events-auto z-20"
+              className="absolute p-3 -translate-x-1/2 -translate-y-1/2 cursor-pointer group pointer-events-auto z-20"
             >
               {/* Outer Pulsing Star Corona */}
               <div 
-                className={`absolute inset-0 -m-3 rounded-full transition-all duration-500 ${
+                className={`absolute inset-0 rounded-full transition-all duration-500 ${
                   isSelected 
                     ? 'bg-amber-400/25 scale-150 shadow-[0_0_24px_rgba(245,158,11,0.8)]' 
                     : 'bg-transparent group-hover:bg-white/15 group-hover:scale-125'
@@ -195,10 +137,10 @@ export function CelestialPlanetarium({ onSelectGod }: CelestialPlanetariumProps)
               </div>
 
               {/* Floating Star Label */}
-              <div className={`absolute left-5 top-1/2 -translate-y-1/2 whitespace-nowrap transition-all duration-300 pointer-events-none ${
+              <div className={`absolute left-9 top-1/2 text-left -translate-y-1/2 whitespace-nowrap transition-all duration-300 pointer-events-none ${
                 isSelected 
                   ? 'opacity-100 translate-x-0' 
-                  : 'opacity-40 group-hover:opacity-90 translate-x-[-4px] group-hover:translate-x-0'
+                  : 'opacity-0 md:opacity-40 group-hover:opacity-90 translate-x-[-4px] group-hover:translate-x-0'
               }`}>
                 <span className={`hud-mono text-[9px] uppercase tracking-wider block ${isSelected ? 'text-amber-300 font-bold' : 'text-cream/70'}`}>
                   {god.deity}
@@ -207,41 +149,20 @@ export function CelestialPlanetarium({ onSelectGod }: CelestialPlanetariumProps)
                   {god.constellation}
                 </span>
               </div>
-            </div>
+            </button>
           )
         })}
       </div>
 
-      {/* 3. Mountain Ridge Silhouette (Naggar & Pir Panjal Crest) */}
-      <div className="absolute bottom-0 inset-x-0 h-44 pointer-events-none z-10">
-        <svg 
-          viewBox="0 0 1440 220" 
-          preserveAspectRatio="none" 
-          className="w-full h-full text-[#020406] fill-current opacity-95 drop-shadow-[0_-10px_30px_rgba(0,0,0,0.8)]"
-        >
-          {/* Back Faint Peak Ridge */}
-          <path 
-            d="M0,120 L180,75 L340,110 L520,45 L690,95 L840,30 L1020,85 L1200,50 L1360,95 L1440,80 L1440,220 L0,220 Z" 
-            fill="rgba(5,9,14,0.7)" 
-          />
-          {/* Foreground Deep Silhouette Ridge */}
-          <path 
-            d="M0,165 L140,125 L280,145 L430,95 L610,130 L760,85 L910,120 L1090,80 L1240,115 L1380,95 L1440,105 L1440,220 L0,220 Z" 
-          />
-        </svg>
-        {/* Soft mountain valley mist */}
-        <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#03060a] to-transparent opacity-90" />
-      </div>
-
       {/* 4. Editorial Poetic Header (Human over Instrument) */}
-      <div className="absolute top-6 md:top-8 left-6 md:left-10 z-30 max-w-lg pointer-events-none">
+      <div className="absolute top-0 left-2 md:left-0 z-30 max-w-lg pointer-events-none">
         <p className="hud-mono text-[10px] md:text-xs text-amber-400/90 tracking-[0.25em] uppercase flex items-center gap-2 mb-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-rec" />
           Celestial Observation · 2,180m Elevation
         </p>
         <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-normal text-cream leading-[1.08] tracking-tight drop-shadow-md">
-          18 GODS<br />
-          <span className="italic font-serif text-amber-200/90 font-light">Above The Ridge</span>
+          18 GODS{' '}
+          <span className="italic font-serif md:block text-amber-200/90 font-light">Above The Ridge</span>
         </h2>
         <p className="text-cream/80 text-xs sm:text-sm font-body mt-2.5 leading-relaxed max-w-sm drop-shadow">
           On clear nights, the gods of the valley share the sky with you.
@@ -249,8 +170,8 @@ export function CelestialPlanetarium({ onSelectGod }: CelestialPlanetariumProps)
       </div>
 
       {/* 5. Interaction Hint Bar */}
-      <div className="absolute top-6 md:top-8 right-6 md:right-10 z-30 pointer-events-none">
-        <div className="px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center gap-2 shadow-lg">
+      <div className="hidden md:block absolute top-0 right-0 z-30 pointer-events-none">
+        <div className="px-3.5 py-1.5 rounded-full bg-black/40 border border-white/10 flex items-center gap-2 shadow-lg">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
           <span className="hud-mono text-[9px] md:text-[10px] text-cream/70 uppercase tracking-widest">
             Move cursor / Drag sky
@@ -260,8 +181,8 @@ export function CelestialPlanetarium({ onSelectGod }: CelestialPlanetariumProps)
 
       {/* 6. The Floating Jewel Card (When a Deity is Active) */}
       {activeGod && (
-        <div className="absolute bottom-6 md:bottom-8 right-6 md:right-10 z-30 w-[calc(100%-48px)] sm:w-[320px] pointer-events-auto">
-          <div className="p-5 rounded-2xl bg-black/75 backdrop-blur-xl border border-amber-400/30 shadow-[0_15px_40px_rgba(0,0,0,0.8)] transition-all duration-300 animate-in fade-in slide-in-from-bottom-3">
+        <div className="absolute bottom-0 right-0 z-30 w-full sm:w-[320px] pointer-events-auto">
+          <div className="p-4 md:p-5 rounded-2xl bg-[#070c15]/85 border border-amber-400/30 shadow-[0_15px_40px_rgba(0,0,0,0.8)] transition-all duration-300 animate-in fade-in slide-in-from-bottom-3">
             <div className="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
               <span className="hud-mono text-[9.5px] text-amber-400 uppercase tracking-wider font-semibold">
                 #{activeGod.id.toString().padStart(2, '0')} · {activeGod.designation}
@@ -279,7 +200,7 @@ export function CelestialPlanetarium({ onSelectGod }: CelestialPlanetariumProps)
               {activeGod.deityRole}
             </p>
 
-            <div className="mt-3.5 grid grid-cols-2 gap-2 bg-white/[0.04] p-2.5 rounded-xl border border-white/5">
+            <div className="hidden md:grid mt-3.5 grid-cols-2 gap-2 bg-white/[0.04] p-2.5 rounded-xl border border-white/5">
               <div>
                 <span className="hud-mono text-[8px] uppercase tracking-wider text-cream/40 block">Viewing Hour</span>
                 <span className="font-mono text-xs text-amber-300 font-semibold">{activeGod.riseTimeLocal}</span>
@@ -290,13 +211,13 @@ export function CelestialPlanetarium({ onSelectGod }: CelestialPlanetariumProps)
               </div>
             </div>
 
-            <p className="text-cream/75 text-xs font-body mt-3 line-clamp-2 leading-relaxed">
+            <p className="text-cream/75 text-xs font-body mt-2 md:mt-3 line-clamp-1 md:line-clamp-2 leading-relaxed">
               {activeGod.lore}
             </p>
 
             <button
               onClick={() => onSelectGod(activeGod)}
-              className="mt-4 w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-400 text-amber-300 hover:text-black hud-mono text-[10px] uppercase font-bold tracking-widest border border-amber-400/40 hover:border-amber-400 transition-all duration-300 flex items-center justify-center gap-2 group"
+              className="mt-3 md:mt-4 w-full py-3 md:py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-400 text-amber-300 hover:text-black hud-mono text-[10px] uppercase font-bold tracking-widest border border-amber-400/40 hover:border-amber-400 transition-all duration-300 flex items-center justify-center gap-2 group"
             >
               <span>Folklore & Alignment</span>
               <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>

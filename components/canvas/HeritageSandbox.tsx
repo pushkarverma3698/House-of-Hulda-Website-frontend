@@ -177,27 +177,27 @@ export function HeritageSandbox({ isOpen, onClose }: HeritageSandboxProps) {
 
         {/* Orbit Instruction Hint */}
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none hud-mono text-[10px] text-cream/60 tracking-widest uppercase bg-black/60 px-5 py-2.5 rounded-full border border-white/15 backdrop-blur-md flex items-center gap-2 shadow-lg">
-          <span className="text-amber-400">✦</span> Click & Drag to Rotate Joint · Move Cursor for Mountain Sunlight <span className="text-amber-400">✦</span>
+          <span className="text-amber-400">✦</span> <span className="whitespace-nowrap">Drag to rotate<span className="hidden md:inline"> · Move cursor for mountain sunlight</span></span> <span className="text-amber-400">✦</span>
         </div>
       </div>
 
       {/* Technical Spec Telemetry Grid with Frosted Card Plates */}
-      <footer className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 px-6 md:px-10 py-5 border-t border-white/10 bg-black/60 backdrop-blur-xl">
-        <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-amber-400/30 transition-all space-y-1.5 shadow-sm">
+      <footer className="relative z-10 flex overflow-x-auto snap-x md:grid md:grid-cols-3 gap-4 px-6 md:px-10 py-5 border-t border-white/10 bg-black/60 backdrop-blur-xl">
+        <div className="shrink-0 w-[80%] snap-center md:w-auto p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-amber-400/30 transition-all space-y-1.5 shadow-sm">
           <p className="hud-mono text-[9px] text-amber-400 uppercase tracking-widest">Engineering Principle</p>
           <p className="font-display text-sm text-cream font-medium">Mortarless Elastic Flexibility</p>
           <p className="text-xs text-cream/70 leading-relaxed font-light">
             Alternating courses of dressed mountain schist and hand-hewn cedar beams tighten with frost and dissipate earthquake tremors harmlessly.
           </p>
         </div>
-        <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-amber-400/30 transition-all space-y-1.5 shadow-sm">
+        <div className="shrink-0 w-[80%] snap-center md:w-auto p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-amber-400/30 transition-all space-y-1.5 shadow-sm">
           <p className="hud-mono text-[9px] text-amber-400 uppercase tracking-widest">Woodcraft & Material</p>
           <p className="font-display text-sm text-cream font-medium">Aged Mountain Deodar (Cedrus deodara)</p>
           <p className="text-xs text-cream/70 leading-relaxed font-light">
             High natural resin content shields against decay, rot, and high-altitude moisture without chemical paints or sealants.
           </p>
         </div>
-        <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-amber-400/30 transition-all space-y-1.5 shadow-sm">
+        <div className="shrink-0 w-[80%] snap-center md:w-auto p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-amber-400/30 transition-all space-y-1.5 shadow-sm">
           <p className="hud-mono text-[9px] text-amber-400 uppercase tracking-widest">Heritage Lineage</p>
           <p className="font-display text-sm text-cream font-medium">500+ Years in Naggar Valley</p>
           <p className="text-xs text-cream/70 leading-relaxed font-light">

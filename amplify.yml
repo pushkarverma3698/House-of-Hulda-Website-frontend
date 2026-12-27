@@ -9,7 +9,7 @@ frontend:
       commands:
         - npm run build
         - cp -r public .next/public
-        - rm -rf .next/public/videos .next/public/frames-v2
+        - rm -rf .next/public/videos .next/public/film-v3
   artifacts:
     baseDirectory: .next
     files:
@@ -19,7 +19,7 @@ frontend:
       - .next/cache/**/*
       - node_modules/**/*
 customHeaders:
-  - pattern: '/frames-v2/**/*'
+  - pattern: '/film-v3/**/*'
     headers:
       - key: 'Cache-Control'
         value: 'public, max-age=31536000, immutable'

@@ -118,10 +118,10 @@ export function DateDial() {
 
   return (
     <section className="relative my-0 w-full max-w-5xl mx-auto px-0 md:px-4 pointer-events-auto">
-      <div className="relative overflow-hidden p-4 sm:p-6 md:p-8 rounded-3xl bg-black/60 backdrop-blur-xl border border-white/10 shadow-[0_30px_100px_rgba(0,0,0,0.8)]">
+      <div className="relative overflow-hidden p-4 sm:p-6 md:p-8 rounded-3xl bg-[#070c15]/85 border border-white/10 shadow-[0_30px_100px_rgba(0,0,0,0.8)]">
         
         {/* Subtle Ambient Radial Warmth */}
-        <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-80 h-80 bg-[radial-gradient(circle,rgba(245,158,11,0.12),transparent_70%)] pointer-events-none" />
 
         {/* 1. Header (Human Typography + Instrument Seasoning) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10">

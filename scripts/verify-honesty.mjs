@@ -180,18 +180,18 @@ check('StarField does not describe random points as a star catalogue', () => {
 })
 
 // ── 6. The loader reports real progress ─────────────────────────────────────
-check('the preloader cannot report progress above 100%', () => {
-  const src = read('components/film/Preloader.tsx')
-  assert(src, 'components/film/Preloader.tsx is missing')
+check('the curtain cannot report progress above 100%', () => {
+  const src = read('components/film/Curtain.tsx')
+  assert(src, 'components/film/Curtain.tsx is missing')
   assert(
-    /Math\.min\(\s*100/.test(src) || /Math\.min\(\s*1\s*,/.test(src),
-    'preloader progress is not clamped — it renders values above 100% (observed: 112%)'
+    /return 1 - this\.essentialsLeft \/ \(ESSENTIAL\.length \+ 1\)/.test(read('lib/film/film.ts') ?? ''),
+    'curtain progress is no longer counted from the files it waits for'
   )
   assert(
     !/12 OCT|SUNSET 18:04|ASTRO DARK 19:41/.test(src),
-    'preloader prints a hardcoded October date while the clock runs on today — derive it from lib/astro/sun.ts'
+    'curtain prints a hardcoded October date while the clock runs on today — derive it from lib/astro/sun.ts'
   )
-  return 'clamped and date-derived'
+  return 'counted from files'
 })
 
 // ── 7. Repo hygiene ─────────────────────────────────────────────────────────

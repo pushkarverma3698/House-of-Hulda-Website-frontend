@@ -99,7 +99,7 @@ export const StarCard = memo(function StarCard({
       )}
 
       {/* Slide-over Card */}
-      <div className="relative w-full sm:w-[480px] h-[100dvh] sm:h-[90vh] sm:mr-6 sm:rounded-2xl bg-black/60 border border-white/10 flex flex-col shadow-2xl backdrop-blur-xl animate-in slide-in-from-right duration-500 overflow-hidden">
+      <div className="relative w-full sm:w-[480px] h-[100dvh] sm:h-[90vh] sm:mr-6 sm:rounded-2xl bg-[#080b12]/[0.97] border border-white/10 flex flex-col shadow-2xl backdrop-blur-xl animate-in slide-in-from-right duration-500 overflow-hidden">
         {/* Header */}
         <div className="p-6 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
           <div className="space-y-1">

@@ -34,7 +34,7 @@ export function WhatsappFab() {
       rel="noopener noreferrer"
       aria-label={`Chat with House of Hulda on WhatsApp (${BUSINESS.phoneDisplay})`}
       onClick={() => track("whatsapp_click", { source: "fab" })}
-      className={`group fixed bottom-[calc(5.5rem_+_env(safe-area-inset-bottom))] md:bottom-[32px] right-[32px] z-50 flex h-[50px] w-[50px] items-center justify-center rounded-full border border-amber-500/20 bg-black/40 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.5)] transition-all duration-500 hover:scale-[1.08] hover:bg-[#25D366] hover:border-transparent hover:shadow-[0_0_25px_rgba(37,211,102,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+      className={`group fixed bottom-[calc(0.875rem_+_env(safe-area-inset-bottom))] md:bottom-[32px] right-4 md:right-[32px] z-50 flex h-[50px] w-[50px] items-center justify-center rounded-full border border-amber-500/30 bg-[#12100d]/85 md:bg-black/40 shadow-[0_8px_30px_rgba(0,0,0,0.5)] transition-all duration-500 hover:scale-[1.08] hover:bg-[#25D366] hover:border-transparent hover:shadow-[0_0_25px_rgba(37,211,102,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
         isSuppressed ? "opacity-0 scale-75 pointer-events-none" : "opacity-100 scale-100 pointer-events-auto"
       }`}
     >
