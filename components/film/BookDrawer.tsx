@@ -83,7 +83,7 @@ export function BookDrawer({ onClose }: { onClose: () => void }) {
               <span className="hud-mono text-xs tracking-widest uppercase text-amber-500">
                 Stargazing Forecast
               </span>
-              <span className="text-[10px] text-amber-400/80 uppercase font-mono px-2 py-0.5 border border-amber-500/20 rounded bg-amber-500/5">
+              <span className="text-[11px] text-amber-400/80 uppercase font-mono px-2 py-0.5 border border-amber-500/20 rounded bg-amber-500/5">
                 Bortle Class 1
               </span>
             </div>
@@ -91,19 +91,19 @@ export function BookDrawer({ onClose }: { onClose: () => void }) {
             <div className="flex justify-between items-center px-2 py-3 bg-white/5 rounded-lg border border-white/5">
               <div className="flex flex-col items-center opacity-40">
                 <span className="text-xl">🌕</span>
-                <span className="hud-mono text-[9px] mt-1">JUL 20</span>
+                <span className="hud-mono text-[11px] mt-1">JUL 20</span>
               </div>
               <div className="flex flex-col items-center opacity-60">
                 <span className="text-xl">🌗</span>
-                <span className="hud-mono text-[9px] mt-1">JUL 28</span>
+                <span className="hud-mono text-[11px] mt-1">JUL 28</span>
               </div>
-              <div className="flex flex-col items-center scale-110 shadow-[0_0_15px_rgba(245,158,11,0.2)] rounded-full">
+              <div className="flex flex-col items-center scale-110 shadow-[0_0_15px_rgba(224,169,95,0.2)] rounded-full">
                 <span className="text-2xl text-black drop-shadow-[0_0_2px_rgba(255,255,255,0.8)]">🌑</span>
-                <span className="hud-mono text-[10px] mt-1 text-amber-400 font-bold">AUG 4</span>
+                <span className="hud-mono text-[11px] mt-1 text-amber-400 font-bold">AUG 4</span>
               </div>
               <div className="flex flex-col items-center opacity-60">
                 <span className="text-xl">🌓</span>
-                <span className="hud-mono text-[9px] mt-1">AUG 12</span>
+                <span className="hud-mono text-[11px] mt-1">AUG 12</span>
               </div>
             </div>
             

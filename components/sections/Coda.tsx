@@ -9,7 +9,7 @@ const EXPLORE = [
   { href: "/stay", label: "Stay" },
   { href: "/cafe", label: "The Café" },
   { href: "/naggar", label: "Naggar" },
-  { href: "/blog", label: "Journal" },
+  { href: "/blog", label: "Stories" },
 ];
 
 const FAQ_ITEMS = [
@@ -114,7 +114,7 @@ export function Coda() {
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            <figcaption className="absolute bottom-[16px] left-[18px] right-[18px] text-[10px] uppercase tracking-[0.2em] text-[rgba(255,235,205,0.85)]">
+            <figcaption className="absolute bottom-[16px] left-[18px] right-[18px] text-[11px] uppercase tracking-[0.2em] text-[rgba(255,235,205,0.85)]">
               A room kept warm · House of Hulda, Naggar
             </figcaption>
           </figure>
@@ -154,7 +154,7 @@ export function Coda() {
         <div>
           <div className="font-display text-[26px] font-semibold leading-none">House of Hulda</div>
           <div className="mt-[10px] text-[11px] uppercase tracking-[0.2em] text-cream/55">
-            Naggar · Manali · Himachal Pradesh · 2,000m
+            Naggar · Manali · Himachal Pradesh · 2,180m
           </div>
           <div className="mt-[14px] flex flex-wrap items-center gap-[14px]">
             <a

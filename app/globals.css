@@ -33,16 +33,15 @@ body {
   color: #f3ece1;
 }
 
-/* ---- Apple-Tier HUD Typography ---- */
+/* ---- small caps labels ---- */
 .hud-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 10px;
-  letter-spacing: 0.15em;
+  font-family: var(--font-mulish), system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  font-weight: 500;
-  opacity: 0.85;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
-
 
 ::selection {
   background: rgba(217, 154, 78, 0.3);
@@ -233,190 +232,579 @@ html.film-on .cine-overlay {
   animation: heroTitleRise 1.0s cubic-bezier(0.16, 1, 0.3, 1) 1.7s both;
 }
 
-/* Global Cinematic Text Glow (for headings and critical typography)
+/* ---- THE STORY ----
  *
- * Blur RADIUS is the entire cost here, not the number of layers. A text-shadow
- * over a backdrop that changes every frame cannot be cached as a composited
- * layer, so the glyphs plus a dirty rect of (radius x 2) in every direction are
- * re-blurred on every scroll frame — across ~14 display headings at text-6xl
- * and text-7xl.
- *
- * Measured on this page: the old stack held scroll at 10.6 fps with 456 ms
- * frame stalls. Isolating each layer showed the `0 0 60px` amber bloom alone
- * accounted for it (tight shadow + that one layer = 9.9 fps); the 40px black
- * layer was the second worst. Capping every radius at 12px gives a locked
- * 60.1 fps with an 18 ms worst frame — a 5.7x gain for an effect that was 15%
- * opaque and essentially invisible.
- *
- * Keep every radius <= 12px. Anything larger belongs in a background gradient,
- * which the compositor CAN cache, not in a text-shadow.
+ * One stage, pinned for the length of the scroll. Every beat lies on it and
+ * lib/film/story.ts moves them on the film's clock. Until that script runs, and
+ * when reduced motion is asked for, the beats are a plain column.
  */
-.text-glow-amber {
-  text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 2px 12px rgba(0,0,0,0.55);
+.story {
+  --side: 1.5rem;
+  --top: 5.5rem;
+  /* The sound, reserve and WhatsApp row. */
+  --bottom: calc(6.25rem + env(safe-area-inset-bottom));
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
 }
-
-/* Story-copy scrim.
- *
- * The 12px shadow above is all that separates the copy from the film, and
- * against a bright frame that is not enough: measured at the phone's own pixel
- * grid, "The road stops at Rumsu." ran at 2.19:1 against the frame behind it,
- * the L-02 eyebrow at 1.08:1 and the hero's payoff line at 1.07:1 — the same
- * luminance as its background. WCAG asks 3:1 for display type and 4.5:1 for
- * body.
- *
- * The fix has to be a scrim rather than a heavier shadow, for the reason the
- * comment above already establishes: a text-shadow over a backdrop that changes
- * every frame is re-blurred on every scroll frame, and that is what cost 5.7x
- * of the framerate. A static gradient on its own element is rasterised once and
- * then only composited, so it is nearly free no matter what the film does
- * underneath it.
- *
- * Sized generously past the text box so it reads as the light falling off, not
- * as a panel behind the words.
- */
-
-
-
-/* Text set against the right or left edge gets its scrim weighted that way, so
-   the falloff still reads as light rather than as a rectangle clipped by the
-   viewport. */
-
-
-
-/* ---- THE APERTURE LAYOUT ----
- *
- * When the film is presented as a centred vertical aperture rather than
- * full-bleed (see components/canvas/ScrollCanvas.tsx), the widest part of the
- * screen is no longer picture — it is the two fields either side of it. The
- * story copy belongs there: off the image, on a quiet ground, where it can be
- * read without fighting the frame it is describing.
- *
- * The switch is owned by the canvas, which measures whether there is room and
- * writes the answer to [data-film-fit] on <html>. Keying off that rather than
- * off a media query here means the copy and the film can never disagree about
- * which layout is running.
- *
- * The aperture's width is derived from the same two constants the canvas uses:
- * 86% of viewport height, at the master's 720:1280 aspect.
- */
-[data-film-fit='aperture'] {
-  --aperture-w: calc(86vh * 0.5625);
-  --film-field-w: calc((100vw - var(--aperture-w)) / 2);
-}
-
-/* Each beat is centred in its own field, so consecutive beats sit one full
-   section apart and the film always has exactly one thing being said about it.
-   The asymmetric inline padding is not a style choice: the TimeRail HUD is
-   fixed against the right edge, and a right-hand beat runs straight into it
-   without the extra gutter. */
-[data-film-fit='aperture'] section:has([data-beat]) {
-  justify-content: center;
-  padding-block: 0;
-  padding-inline: 5rem 9rem;
-}
-
-[data-film-fit='aperture'] [data-beat] {
-  /* align-self beats the section's own align-items, so the beat can be placed
-     into a field without touching the section's mobile layout. */
-  align-self: flex-start;
-  text-align: left;
-  /* Sit inside the field with a real gutter on both sides: clear of the
-     viewport edge, and clear of the aperture's edge. */
-  max-width: min(24rem, calc(var(--film-field-w) - 10rem));
-}
-
-[data-film-fit='aperture'] [data-beat='right'] {
-  align-self: flex-end;
-  text-align: right;
-}
-
-/* The display sizes were set for headings running across a full-bleed frame.
-   In a ~380 px column, text-7xl breaks "The orchard turns amber." into three
-   ragged lines. Scaled to the column instead of to the viewport. */
-[data-film-fit='aperture'] [data-beat] h1 {
-  font-size: clamp(2.25rem, 2.9vw, 3.25rem);
-}
-[data-film-fit='aperture'] [data-beat] h2 {
-  font-size: clamp(1.75rem, 2.2vw, 2.5rem);
-}
-
-/* The copy is no longer over the picture, so the scrim's job shrinks from
-   "make this legible against a bright drone frame" to "settle it onto the
-   ambient field". Lightened rather than removed — the field tracks the film's
-   own colour, so it is quiet but not uniform.
- *
- * The directional weighting also goes: it existed so a block pushed against the
- * viewport edge would not have its falloff clipped into a visible rectangle. In
- * the field the block is inset on both sides, so centred is correct — and it
-/* Ambient story scrim: casts a soft, low-contrast radial shadow behind narrative text
-   so typography remains consistently legible even when the high-res film passes over snow or sunlight */
-.story-scrim {
+.story-stage {
   position: relative;
 }
-.story-scrim::before {
-  content: "";
+.beat-fit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 100dvh;
+  padding: var(--top) var(--side) var(--bottom);
+}
+.beat[data-place="high"] .beat-fit {
+  justify-content: flex-start;
+}
+.beat[data-place="night"] .beat-fit {
+  justify-content: flex-start;
+  padding-top: 17dvh;
+}
+.beat[data-place="full"] .beat-fit {
+  justify-content: center;
+}
+.beat-copy {
+  width: 100%;
+  max-width: 40rem;
+  pointer-events: auto;
+}
+.beat-wide {
+  max-width: 68rem;
+  margin-inline: auto;
+}
+.beat[data-align="center"] .beat-copy {
+  margin-inline: auto;
+  text-align: center;
+}
+.beat[data-align="center"] :is(.eyebrow, .beat-actions) {
+  justify-content: center;
+}
+.beat[data-align="center"] .lede {
+  margin-inline: auto;
+}
+/* Only for the plain column: on the stage the grades below do this. */
+.story:not(.is-staged) .beat {
+  background: linear-gradient(to bottom, transparent, rgba(9, 13, 15, 0.6) 25% 75%, transparent);
+}
+
+.is-staged .story-stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+  overflow: clip;
+}
+.is-staged .beat {
   position: absolute;
-  inset: -7rem -6rem;
-  /* closest-side, so it has faded to nothing before it reaches its own box:
-     a falloff that is cut short shows up as a rectangle over the film. */
-  background: radial-gradient(closest-side, rgba(8, 12, 20, 0.62) 0%, rgba(8, 12, 20, 0.42) 45%, rgba(8, 12, 20, 0.14) 78%, transparent 100%);
-  z-index: -1;
+  inset: 0;
+}
+.is-staged .beat-fit {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  /* Where the camera is heading. */
+  transform-origin: 50% 46%;
+}
+.is-staged .beat:not(:nth-of-type(1)) .beat-fit {
+  opacity: 0;
+}
+.is-staged .beat[data-long] .beat-fit {
+  justify-content: flex-start;
+}
+/* A tall panel slides under the header and the dock instead of over them. */
+.is-staged .beat[data-long] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 3.5rem, #000 5.5rem calc(100% - 6.25rem), transparent calc(100% - 4.25rem));
+  mask-image: linear-gradient(to bottom, transparent 3.5rem, #000 5.5rem calc(100% - 6.25rem), transparent calc(100% - 4.25rem));
+}
+.is-staged .beat:not([data-live]) * {
+  pointer-events: none !important;
+}
+
+/* The light is taken off the part of the picture the words sit on. */
+.grade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
   pointer-events: none;
-  border-radius: 1.5rem;
+}
+.story:not(.is-staged) .grade {
+  display: none;
+}
+.grade[data-place="low"] {
+  background: linear-gradient(
+    to top,
+    rgba(9, 13, 13, 0.92) 0%,
+    rgba(9, 13, 13, 0.82) 20%,
+    rgba(9, 13, 13, 0.66) 38%,
+    rgba(9, 13, 13, 0.46) 53%,
+    rgba(9, 13, 13, 0.24) 66%,
+    rgba(9, 13, 13, 0.07) 78%,
+    transparent 88%
+  );
+}
+.grade[data-place="high"] {
+  background: linear-gradient(
+    to bottom,
+    rgba(9, 13, 15, 0.82) 0%,
+    rgba(9, 13, 15, 0.72) 20%,
+    rgba(9, 13, 15, 0.5) 38%,
+    rgba(9, 13, 15, 0.2) 54%,
+    transparent 68%
+  );
+}
+/* Lighter than the others: the lamp and the stars are the scene here. */
+.grade[data-place="night"] {
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 11, 11, 0.66) 0%,
+    rgba(12, 11, 11, 0.58) 26%,
+    rgba(12, 11, 11, 0.3) 44%,
+    transparent 60%
+  );
+}
+/* Morning words stand in the middle, so the shade does too. */
+.grade[data-place="dawn"] {
+  background:
+    radial-gradient(75% 48% at 50% 62%, rgba(14, 11, 10, 0.62) 0%, rgba(14, 11, 10, 0.5) 45%, transparent 100%),
+    linear-gradient(to top, rgba(9, 12, 13, 0.88) 0%, rgba(9, 12, 13, 0.5) 34%, transparent 74%);
+}
+.grade[data-place="full"] {
+  background: rgba(7, 11, 17, 0.58);
 }
 
-.story-scrim-deep::before {
-  inset: -9rem -10rem;
-  background: radial-gradient(closest-side, rgba(14, 9, 14, 0.8) 0%, rgba(14, 9, 14, 0.62) 45%, rgba(14, 9, 14, 0.2) 78%, transparent 100%);
+/* ---- type ---- */
+.display-1,
+.display-2 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.028em;
+  color: #f7f1e6;
+  text-wrap: balance;
 }
-.story-scrim p:not(.hud-mono),
-.story-scrim h2 {
-  text-shadow: 0 1px 3px rgba(5, 8, 14, 0.55), 0 0 22px rgba(5, 8, 14, 0.45);
+.display-1 {
+  font-size: clamp(2.9rem, min(14.6vw, 17dvh), 8.5rem);
+  line-height: 0.92;
+}
+.display-2 {
+  font-size: clamp(2.5rem, min(11.8vw, 13dvh), 5.75rem);
+  line-height: 0.98;
+}
+.display-1 em,
+.display-2 em {
+  color: #f1d9ae;
+  letter-spacing: -0.035em;
+}
+/* Lamp gold sinks into a pink sky. */
+.beat[data-grade="dawn"] :is(em, .eyebrow) {
+  color: #fdf1da;
+}
+.display-3 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.35rem, min(10.6vw, 11dvh), 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.028em;
+  color: #f7f1e6;
+  text-wrap: balance;
+}
+.display-3 em {
+  color: #f1d9ae;
+}
+.fade-swap {
+  animation: cueIn 0.6s ease both;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f6dcae;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 1.1rem;
+}
+.eyebrow time {
+  display: inline-flex;
+  align-items: center;
+}
+.eyebrow time::after {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  margin: 0 0.85rem;
+  background: currentColor;
+  opacity: 0.55;
+}
+.lede {
+  margin-top: 1.15rem;
+  max-width: 34ch;
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.55;
+  color: rgba(247, 241, 230, 0.88);
+  text-wrap: pretty;
+}
+.beat-copy :is(.display-1, .display-2, .lede, .eyebrow) {
+  text-shadow: 0 1px 14px rgba(5, 8, 10, 0.45), 0 0 2px rgba(5, 8, 10, 0.3);
+}
+/* The smallest words need the most help over a bright sky. */
+.beat-copy .eyebrow {
+  text-shadow: 0 0 10px rgba(5, 8, 10, 0.7), 0 0 3px rgba(5, 8, 10, 0.6);
+}
+.beat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.75rem;
 }
 
-/* A phone on its side: smaller type, room for the nav and the dock, and the
-   panels that are taller than the screen scroll by instead of pinning. */
+/* ---- controls ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-lamp {
+  background: #ecc68c;
+  color: #1c130a;
+}
+.btn-line {
+  border: 1px solid rgba(247, 241, 230, 0.42);
+  background: rgba(9, 13, 15, 0.34);
+  color: #f7f1e6;
+}
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #f7f1e6;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(236, 198, 140, 0.6);
+  text-underline-offset: 0.4em;
+  transition: color 0.3s, text-decoration-color 0.3s;
+}
+@media (hover: hover) {
+  .btn-lamp:hover {
+    background: #f6dcae;
+  }
+  .btn-line:hover {
+    border-color: #ecc68c;
+    background: rgba(9, 13, 15, 0.6);
+  }
+  .btn-text:hover {
+    color: #f3dcb4;
+    text-decoration-color: currentColor;
+  }
+}
+.btn:focus-visible,
+.btn-text:focus-visible {
+  outline: 2px solid #f3dcb4;
+  outline-offset: 4px;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(247, 241, 230, 0.75);
+}
+.scroll-cue i {
+  width: 1px;
+  height: 1.6rem;
+  background: linear-gradient(to bottom, #ecc68c, #ecc68c) 0 0 / 100% 45% no-repeat, rgba(247, 241, 230, 0.25);
+  animation: cueFall 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+.is-staged .scroll-cue {
+  opacity: 0;
+}
+.curtain-open .is-staged .scroll-cue {
+  animation: cueIn 1.2s 2.6s ease both;
+}
+@keyframes cueFall {
+  from { background-position: 0 -90%, 0 0; }
+  to { background-position: 0 210%, 0 0; }
+}
+@keyframes cueIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (min-width: 768px) {
+  .story {
+    --side: clamp(3rem, 6.5vw, 7rem);
+    --top: 6.5rem;
+    --bottom: 6.5rem;
+  }
+  .beat[data-place="low"] .beat-fit {
+    padding-bottom: 7.5rem;
+  }
+  .beat[data-place="night"] .beat-fit {
+    padding-top: 15dvh;
+  }
+  .beat-copy {
+    max-width: 52rem;
+  }
+  .beat-wide {
+    max-width: 72rem;
+  }
+}
+/* A wide picture has room beside the house, so the light comes off the side. */
+@media (min-width: 768px) and (orientation: landscape) {
+  .beat[data-place="high"]:not([data-align]) .beat-fit {
+    justify-content: center;
+  }
+  .grade[data-place="low"] {
+    background:
+      linear-gradient(to top, rgba(9, 13, 13, 0.72) 0%, rgba(9, 13, 13, 0.42) 28%, transparent 58%),
+      linear-gradient(to right, rgba(9, 13, 13, 0.55) 0%, rgba(9, 13, 13, 0.3) 32%, transparent 60%);
+  }
+  .grade[data-place="high"] {
+    background: linear-gradient(
+      to right,
+      rgba(9, 13, 15, 0.8) 0%,
+      rgba(9, 13, 15, 0.62) 24%,
+      rgba(9, 13, 15, 0.28) 44%,
+      transparent 62%
+    );
+  }
+}
+
+/* On a short phone the words reach the top of the picture, and so does the shade. */
+@media (max-height: 640px) and (orientation: portrait) {
+  .grade[data-place="low"] {
+    background: linear-gradient(to top, rgba(9, 13, 13, 0.92) 0%, rgba(9, 13, 13, 0.7) 40%, rgba(9, 13, 13, 0.5) 100%);
+  }
+  .grade[data-place="dawn"] {
+    background: linear-gradient(to top, rgba(14, 11, 10, 0.88) 0%, rgba(14, 11, 10, 0.6) 45%, rgba(14, 11, 10, 0.5) 85%, rgba(14, 11, 10, 0.3) 100%);
+  }
+}
+
+/* A phone on its side. */
 @media (max-height: 480px) and (orientation: landscape) {
-  .cine-section .sticky {
-    padding: 3.5rem 5.25rem 0.75rem;
+  .story {
+    --side: 5.5rem;
+    --top: 3.75rem;
+    --bottom: 1.25rem;
   }
-  .cine-section ~ .cine-section .sticky {
-    padding: 0.75rem 5.25rem 4.5rem;
+  .beat[data-place="low"] .beat-fit {
+    padding-bottom: 1.25rem;
   }
-  .cine-section[data-beat="dawn"] .sticky {
-    padding-bottom: 0.75rem;
+  .beat[data-scene="panel"] .beat-fit {
+    padding-top: 1.5rem;
+    padding-bottom: 4.75rem;
   }
-  .sound-hint,
-  .hero-lines > p:first-child {
+  .display-1 {
+    font-size: 3rem;
+  }
+  .display-2 {
+    font-size: 2.4rem;
+  }
+  .eyebrow {
+    margin-bottom: 0.5rem;
+  }
+  .lede {
+    margin-top: 0.5rem;
+    max-width: 56ch;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .beat-actions {
+    margin-top: 0.8rem;
+  }
+  .btn {
+    min-height: 2.75rem;
+  }
+  .scroll-cue,
+  .sound-hint {
     display: none;
   }
-  .cine-section h1,
-  .cine-section h2 {
-    font-size: 2.1rem;
-  }
-  .cine-section .story-scrim,
-  .cine-section .story-scrim > div {
-    row-gap: 0;
-  }
-  .cine-section .story-scrim > * + *,
-  .cine-section .story-scrim > div > * + * {
-    margin-top: 0.6rem;
-  }
-  .cine-section[data-flow] {
-    height: auto;
-    padding: 24vh 0;
-  }
-  .cine-section ~ .cine-section[data-flow] .sticky {
-    position: relative;
-    height: auto;
-    padding: 0 1.5rem;
+  /* The words are on the left, so the reserve keeps to the right. */
+  .dock a {
+    width: 11rem;
+    margin-left: auto;
   }
 }
 
-/* The small amber labels sit directly on moving footage. */
-.story-scrim p.hud-mono {
-  color: #ffd699;
-  text-shadow: 0 0 12px rgba(5, 8, 14, 0.9), 0 1px 2px rgba(5, 8, 14, 0.9);
+/* ---- overlays ---- */
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+.dialog-back {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 8, 10, 0.62);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.dialog-panel {
+  position: absolute;
+  background: #101416;
+  color: #f7f1e6;
+  overflow: hidden;
+}
+.dialog[data-shown] .dialog-back {
+  opacity: 1;
+}
+.dialog[data-kind="full"] .dialog-panel {
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.dialog[data-kind="full"][data-shown] .dialog-panel {
+  opacity: 1;
+}
+.dialog[data-kind="sheet"] .dialog-panel {
+  inset: auto 0 0;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.25rem 1.25rem 0 0;
+  transform: translateY(100%);
+  transition: transform 0.42s cubic-bezier(0.4, 0, 1, 1);
+}
+.dialog[data-kind="sheet"][data-shown] .dialog-panel {
+  transform: none;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sheet-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheet-foot {
+  flex-shrink: 0;
+  padding: 1rem 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .dialog[data-kind="sheet"] .dialog-panel {
+    inset: 0 0 0 auto;
+    width: min(30rem, 60vw);
+    max-height: none;
+    border-radius: 0;
+    transform: translateX(100%);
+  }
+  .sheet-body {
+    flex: 1;
+  }
+  .sheet-foot {
+    padding-inline: 2.5rem;
+    padding-bottom: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- reserving ---- */
+.book-choice {
+  background: rgba(247, 241, 230, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(247, 241, 230, 0.12);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.book-choice:has(:checked) {
+  background: rgba(236, 198, 140, 0.1);
+  box-shadow: 0 0 0 2px #ecc68c;
+}
+.book-choice:has(:focus-visible),
+.book-extra:has(:focus-visible) {
+  outline: 2px solid #f3dcb4;
+  outline-offset: 4px;
+}
+.book-input {
+  width: 100%;
+  min-width: 0;
+  height: 3.25rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(247, 241, 230, 0.28);
+  border-radius: 0.875rem;
+  background: rgba(247, 241, 230, 0.05);
+  color: #f7f1e6;
+  font-size: 1rem;
+  color-scheme: dark;
+  appearance: none;
+  /* An empty field the browser jumps to must clear the bar and the header. */
+  scroll-margin-block: 9rem;
+}
+input.book-input:focus {
+  outline: none;
+  border-color: #ecc68c;
+  box-shadow: 0 0 0 1px #ecc68c;
+}
+.book-input::-webkit-date-and-time-value {
+  text-align: left;
+}
+.book-step {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.book-step:disabled {
+  opacity: 0.3;
+}
+.book-step:focus-visible {
+  outline: 2px solid #f3dcb4;
+}
+.book-box {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  border: 1px solid rgba(247, 241, 230, 0.4);
+  border-radius: 0.4rem;
+}
+.book-box svg {
+  margin: 0;
+  color: #1c130a;
+  opacity: 0;
+}
+:checked + .book-box {
+  background: #ecc68c;
+  border-color: #ecc68c;
+}
+:checked + .book-box svg {
+  opacity: 1;
+}
+.book-bar {
+  padding-block: 0.875rem calc(0.875rem + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(247, 241, 230, 0.12);
+  background: #101416;
 }
 
 /* Mechanical camera recording indicator blink for real-time telemetry HUD */
@@ -449,6 +837,20 @@ html.film-on .cine-overlay {
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0) skewY(0deg) scale(1);
+}
+
+/* Subpage headline: plain CSS, so it never waits for a script to be seen. */
+.hero-rise > * {
+  animation: hero-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-rise > :nth-child(2) { animation-delay: 70ms; }
+.hero-rise > :nth-child(3) { animation-delay: 140ms; }
+.hero-rise > :nth-child(4) { animation-delay: 240ms; }
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise > * { animation: none; }
 }
 
 /* ---- warm editorial craft layer (light sub-pages) ----

@@ -5,6 +5,7 @@ import gsap from 'gsap'
 import { FilmSource, LAST, VARIANTS, decode, filmSource, frameUrl, pickVariant } from '@/lib/film/film'
 import { FilmRenderer, type Look } from '@/lib/film/renderer'
 import { useCurtain } from '@/lib/film/curtain'
+import { Story, timeOfDay, useStory, type Cues } from '@/lib/film/story'
 
 const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n)
 const smooth = (a: number, b: number, n: number) => {
@@ -28,34 +29,28 @@ const IDLE_FPS = 30
 
 const QUALITY = [1, 0.8, 0.64, 0.5]
 
-/** Scroll positions, in px, where the story turns. */
-interface Beats {
-  filmEnd: number
-  nightStart: number
-  nightFull: number
-  dawnStart: number
-  end: number
-  tops: number[]
-}
-
-function measure(scroller: HTMLElement): Beats {
+/** With reduced motion the beats are a plain column and the film cuts from one
+ *  still to the next. This finds where. */
+function measureColumn(scroller: HTMLElement): Cues & { tops: number[]; clocks: string[] } {
   const vh = scroller.clientHeight
   const origin = scroller.getBoundingClientRect().top - scroller.scrollTop
-  const top = (el: Element | null, or: number) => (el ? el.getBoundingClientRect().top - origin : or)
   const end = Math.max(1, scroller.scrollHeight - vh)
-  const night = top(document.querySelector('[data-beat="night"]'), end * 0.45)
-  const dawn = top(document.querySelector('[data-beat="dawn"]'), end - vh * 0.5)
+  const beats = [...scroller.querySelectorAll<HTMLElement>('.beat')]
+  const tops = beats.map((b) => Math.min(end, b.getBoundingClientRect().top - origin))
+  const cue = (name: string, or: number) => tops[beats.findIndex((b) => b.dataset.cue === name)] ?? or
+  const night = cue('night', end * 0.45)
   return {
     filmEnd: night - vh * 0.15,
     nightStart: night - vh * 0.25,
-    nightFull: night + vh * 0.4,
-    dawnStart: Math.min(dawn - vh * 0.55, end - vh * 0.6),
+    nightFull: night,
+    dawnStart: Math.min(cue('dawn', end) - vh * 0.55, end - vh * 0.6),
     end,
-    tops: [...document.querySelectorAll('.cine-section')].map((s) => Math.min(end, top(s, 0))),
+    tops,
+    clocks: beats.map((b) => timeOfDay(Number(b.dataset.clock))),
   }
 }
 
-function lookAt(s: number, b: Beats, lead: number): Omit<Look, 'v' | 'time'> {
+function lookAt(s: number, b: Cues, lead: number): Omit<Look, 'v' | 'time'> {
   const p = clamp01(s / b.filmEnd)
   return {
     x: lead + (LAST - lead) * p,
@@ -143,7 +138,18 @@ export function FilmStage() {
     let source: FilmSource
     let renderer: FilmRenderer | StillRenderer | null = null
     let unsub = () => {}
-    let beats = measure(scroller)
+    const story = still ? null : Story.stage(scroller)
+    let tops: number[] = []
+    let clocks: string[] = []
+    const measure = (): Cues => {
+      if (story) return story.measure()
+      const column = measureColumn(scroller)
+      tops = column.tops
+      clocks = column.clocks
+      return column
+    }
+    let beats = measure()
+    story?.toHash()
     let quality = 0
     let pos = scroller.scrollTop
     let vel = 0
@@ -218,7 +224,7 @@ export function FilmStage() {
     }
 
     const tick = () => {
-      if (!renderer || document.hidden) {
+      if (document.hidden) {
         last = 0
         return
       }
@@ -228,8 +234,11 @@ export function FilmStage() {
       last = now
 
       const target = Math.max(0, Math.min(beats.end, scroller.scrollTop))
+      const was = pos
       if (still) {
-        pos = beats.tops.reduce((a, t) => (Math.abs(t - target) < Math.abs(a - target) ? t : a), 0)
+        pos = tops.reduce((a, t) => (Math.abs(t - target) < Math.abs(a - target) ? t : a), 0)
+        const beat = tops.indexOf(pos)
+        if (beat >= 0 && beat !== useStory.getState().beat) useStory.setState({ beat, count: tops.length, clock: clocks[beat] })
       } else {
         // Critically damped: no overshoot, no visible start or stop.
         const om = 2 / settle
@@ -245,8 +254,11 @@ export function FilmStage() {
         }
       }
 
-      const moving = pos !== target || vel !== 0
-      if (moving) activeAt = now
+      const moving = pos !== target || pos !== was || vel !== 0
+      // Same position, same frame as the picture below.
+      const speaking = story?.frame(pos, vel, dt) ?? false
+      if (!renderer) return
+      if (moving || speaking) activeAt = now
 
       if (openedAt < 0 && useCurtain.getState().open) {
         openedAt = target > 4 ? now - ROLL_SECONDS * 1000 : now
@@ -257,7 +269,7 @@ export function FilmStage() {
 
       const idle = (now - activeAt) / 1000
       const resting = idle > REST_AFTER
-      const idleStep = !moving && !rolling
+      const idleStep = !moving && !rolling && !speaking
       if (idleStep && !renderer.dirty) {
         if (still || resting) return
         if (now - drawnAt < 1000 / IDLE_FPS - 4) return
@@ -289,7 +301,7 @@ export function FilmStage() {
     }
 
     const relayout = () => {
-      beats = measure(scroller)
+      beats = measure()
       if (source.variant !== pickVariant()) mount()
       else fit()
       if (renderer) renderer.dirty = true
@@ -300,6 +312,8 @@ export function FilmStage() {
     ro.observe(host)
     const content = document.getElementById('scroll-content')
     if (content) ro.observe(content)
+    // A web font or an opened detail can change how tall a panel is.
+    scroller.querySelectorAll('.beat-copy').forEach((el) => ro.observe(el))
     const wake = () => (activeAt = performance.now())
     window.addEventListener('pointerdown', wake, { passive: true })
     document.addEventListener('visibilitychange', wake)
@@ -312,6 +326,7 @@ export function FilmStage() {
       document.removeEventListener('visibilitychange', wake)
       unsub()
       canvas.removeEventListener('webglcontextrestored', mount)
+      story?.dispose()
       renderer?.dispose()
       canvas.remove()
       document.documentElement.classList.remove('film-on')
