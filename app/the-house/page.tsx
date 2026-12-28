@@ -1,8 +1,11 @@
+import { paperViewport } from "@/lib/paper-viewport";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { breadcrumbJsonLd, SITE } from "@/lib/schema";
+
+export const viewport = paperViewport;
 
 export const metadata: Metadata = {
   title: "The House — Indigenous Kath-kuni Himalayan Architecture",
@@ -157,22 +160,18 @@ export default function TheHousePage() {
       {/* Hero Header */}
       <section className="relative mx-auto max-w-[1200px] px-[clamp(20px,5vw,56px)] pt-[clamp(40px,7vh,80px)]">
         <div className="flex items-center gap-3 mb-4">
-          <span className="hud-mono text-[11px] uppercase tracking-[0.24em] text-clay font-bold">
+          <span className="text-[14px] text-clay font-semibold">
             Architectural Study
-          </span>
-          <span className="w-8 h-[1px] bg-clay/30" />
-          <span className="hud-mono text-[11px] uppercase tracking-wider text-deodar/60">
-            KATH-KUNI · RUMSU · 2,180M
           </span>
         </div>
 
         <h1 className="font-display text-[clamp(36px,5.8vw,68px)] font-medium leading-[1.08] tracking-tight text-bark max-w-3xl">
           Six materials.
           <br />
-          <span className="italic font-light opacity-80">One quiet house above the road.</span>
+          <span className="italic font-normal opacity-80">One quiet house above the road.</span>
         </h1>
 
-        <p className="mt-6 max-w-[58ch] text-[clamp(15px,1.8vw,18px)] font-light leading-[1.7] text-deodar">
+        <p className="mt-6 max-w-[58ch] text-[clamp(15px,1.8vw,18px)] font-normal leading-[1.7] text-deodar">
           House of Hulda was built using the ancient kath-kuni tradition of the Western Himalayas.
           No Portland cement. No steel rebar. Only dry-stone, deodar timber, hand-loomed wool, and the
           thermal wisdom of five hundred years of mountain building.
@@ -189,28 +188,27 @@ export default function TheHousePage() {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-bark/60 via-transparent to-transparent" />
-          <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex items-center justify-between text-white/90 hud-mono text-[11px]">
-            <span>HOUSE OF HULDA · COURTYARD ELEVATION</span>
-            <span>2,180 METRES ELEVATION</span>
+          <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex items-center justify-between text-white/90 text-[14px]">
+            <span>The house from the courtyard, 2,180 metres up</span>
           </div>
         </div>
 
         {/* Quick Architectural Specs Ribbon */}
-        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-xl border border-bark/10 bg-sand/30 backdrop-blur-sm">
+        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-xl border border-bark/10 bg-sand/30">
           <div>
-            <div className="hud-mono text-[11px] uppercase tracking-wider text-deodar/60">Tradition</div>
+            <div className="text-[14px] text-deodar/80">Tradition</div>
             <div className="font-display text-lg font-medium text-bark mt-0.5">Kath-Kuni</div>
           </div>
           <div>
-            <div className="hud-mono text-[11px] uppercase tracking-wider text-deodar/60">Fasteners</div>
+            <div className="text-[14px] text-deodar/80">Fasteners</div>
             <div className="font-display text-lg font-medium text-bark mt-0.5">Zero Iron Nails</div>
           </div>
           <div>
-            <div className="hud-mono text-[11px] uppercase tracking-wider text-deodar/60">Wall Thickness</div>
+            <div className="text-[14px] text-deodar/80">Wall Thickness</div>
             <div className="font-display text-lg font-medium text-bark mt-0.5">600mm Dry Stone</div>
           </div>
           <div>
-            <div className="hud-mono text-[11px] uppercase tracking-wider text-deodar/60">Seismic Behavior</div>
+            <div className="text-[14px] text-deodar/80">Seismic Behavior</div>
             <div className="font-display text-lg font-medium text-bark mt-0.5">Elastic Friction Joint</div>
           </div>
         </div>
@@ -238,7 +236,7 @@ export default function TheHousePage() {
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-bark/50 via-transparent to-transparent opacity-60" />
-                  <div className="absolute bottom-3 left-4 right-4 text-[11px] hud-mono text-white/90 drop-shadow">
+                  <div className="absolute bottom-3 left-4 right-4 text-[14px] text-white/90 drop-shadow">
                     {ch.caption}
                   </div>
                 </div>
@@ -247,11 +245,11 @@ export default function TheHousePage() {
               {/* Text Side */}
               <div className={`lg:col-span-6 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="hud-mono text-sm font-bold text-clay tracking-wider">
+                  <span className="text-sm font-semibold text-clay ">
                     {ch.num}
                   </span>
                   <span className="text-bark/20">•</span>
-                  <span className="hud-mono text-[11px] tracking-[0.2em] uppercase text-deodar/60">
+                  <span className="text-[14px] text-deodar/80">
                     {ch.native}
                   </span>
                 </div>
@@ -259,11 +257,11 @@ export default function TheHousePage() {
                 <h2 className="font-display text-[clamp(28px,3.8vw,44px)] font-medium text-bark tracking-tight leading-tight">
                   {ch.title}
                 </h2>
-                <p className="mt-2 font-display italic text-[clamp(16px,2vw,20px)] text-deodar/80 font-light">
+                <p className="mt-2 font-display italic text-[clamp(16px,2vw,20px)] text-deodar/80 font-normal">
                   {ch.subtitle}
                 </p>
 
-                <div className="mt-5 space-y-4 text-[14.5px] md:text-[15.5px] font-light leading-relaxed text-deodar">
+                <div className="mt-5 space-y-4 text-[14.5px] md:text-[15.5px] font-normal leading-relaxed text-deodar">
                   {ch.prose.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
@@ -272,8 +270,8 @@ export default function TheHousePage() {
                 {/* Specs Pill Box */}
                 <div className="mt-6 pt-5 border-t border-bark/10 space-y-2">
                   {ch.specs.map((s) => (
-                    <div key={s.label} className="flex items-baseline justify-between text-[12px]">
-                      <span className="hud-mono text-deodar/60 uppercase tracking-wider text-[11px]">
+                    <div key={s.label} className="flex items-baseline justify-between text-[13px]">
+                      <span className="text-deodar/80 text-[14px]">
                         {s.label}
                       </span>
                       <span className="font-medium text-bark text-right">{s.value}</span>
@@ -289,27 +287,28 @@ export default function TheHousePage() {
       {/* Invitation Section */}
       <section className="mx-auto mt-[clamp(70px,14vh,140px)] max-w-[1200px] px-[clamp(20px,5vw,56px)]">
         <div className="rounded-3xl border border-bark/12 bg-sand/30 p-8 sm:p-12 md:p-16 text-center max-w-3xl mx-auto shadow-[0_20px_50px_-20px_rgba(46,33,23,0.15)]">
-          <div className="hud-mono text-[11px] tracking-[0.26em] uppercase text-clay font-bold mb-3">
+          <div className="text-[14px] text-clay font-semibold mb-3">
             Experience The Craft
           </div>
           <h2 className="font-display text-[clamp(28px,4vw,44px)] font-medium text-bark tracking-tight leading-snug">
             Sleep inside wood and stone that breathe.
           </h2>
-          <p className="mt-4 text-[15px] md:text-[16px] font-light leading-relaxed text-deodar max-w-xl mx-auto">
+          <p className="mt-4 text-[15px] md:text-[16px] font-normal leading-relaxed text-deodar max-w-xl mx-auto">
             Experience the natural quiet and warmth of traditional kath-kuni living. Reserve your room
             or book the entire home for your residency.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/book"
-              className="inline-flex items-center gap-2 rounded-full bg-bark px-7 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-parchment transition-all hover:bg-clay hover:shadow-lg active:scale-95"
+              scroll={false}
+              className="inline-flex items-center gap-2 rounded-full bg-bark px-7 py-3 text-[14px] font-semibold text-parchment transition-all hover:bg-clay hover:shadow-lg active:scale-95"
             >
               <span>Choose Your Stay</span>
               <span>→</span>
             </Link>
             <Link
               href="/stay"
-              className="inline-flex items-center gap-2 rounded-full border border-bark/20 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-bark transition-colors hover:bg-bark/5"
+              className="inline-flex items-center gap-2 rounded-full border border-bark/20 px-6 py-3 text-[14px] font-medium text-bark transition-colors hover:bg-bark/5"
             >
               <span>View All Rooms</span>
             </Link>

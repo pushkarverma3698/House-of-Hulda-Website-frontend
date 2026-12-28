@@ -43,10 +43,10 @@ export function EditorialHero({
       {/* warm cinematic scrim — deep at the base for legibility, clear up top */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-b from-bark/20 via-bark/40 to-bark/95"
+        className="absolute inset-0 bg-gradient-to-b from-bark/20 via-bark/55 to-bark/95"
       />
       <div className="relative z-[1] hero-rise mx-auto flex w-full max-w-[1200px] flex-col justify-end px-[clamp(20px,5vw,56px)] pt-[clamp(120px,22svh,200px)] pb-[clamp(34px,7vh,72px)]">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f0c987] [text-shadow:0_1px_10px_rgba(20,12,6,0.8)]">
+        <div className="text-[14px] font-semibold text-[#f0c987] [text-shadow:0_1px_10px_rgba(20,12,6,0.8)]">
           {eyebrow}
         </div>
         <h1 className="m-0 mt-[16px] max-w-[18ch] text-balance font-display text-[clamp(40px,6.4vw,88px)] font-medium leading-[1.02] tracking-[-0.02em] text-parchment [text-shadow:0_6px_44px_rgba(0,0,0,0.45)]">
