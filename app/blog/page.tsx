@@ -1,9 +1,12 @@
+import { paperViewport } from "@/lib/paper-viewport";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { EditorialHero } from "@/components/editorial/EditorialHero";
 import { getAllPosts } from "@/lib/blog";
 import { breadcrumbJsonLd, SITE } from "@/lib/schema";
+
+export const viewport = paperViewport;
 
 export const metadata: Metadata = {
   title: "Stories — Naggar, Kathkuni & Slow Mountain Living",
@@ -57,15 +60,15 @@ export default function BlogIndex() {
             <li key={p.slug}>
               <Link href={`/blog/${p.slug}`} className="group block py-[clamp(24px,3.8vh,38px)]">
                 {p.date && (
-                  <div className="text-[11px] uppercase tracking-[0.16em] text-deodar/60">{formatDate(p.date)}</div>
+                  <div className="text-[14px] text-deodar/80">{formatDate(p.date)}</div>
                 )}
                 <h2 className="mt-[8px] font-display text-[clamp(24px,3vw,32px)] font-medium leading-[1.2] text-bark transition-colors group-hover:text-clay">
                   {p.title}
                 </h2>
-                <p className="mt-[10px] max-w-[68ch] text-[14.5px] font-light leading-[1.65] text-deodar">
+                <p className="mt-[10px] max-w-[68ch] text-[14.5px] font-normal leading-[1.65] text-deodar">
                   {p.description}
                 </p>
-                <div className="mt-[14px] text-[11px] font-semibold uppercase tracking-[0.14em] text-clay inline-flex items-center gap-[4px]">
+                <div className="mt-[14px] text-[14px] font-semibold text-clay inline-flex items-center gap-[4px]">
                   Read story <span className="transition-transform group-hover:translate-x-[3px]">→</span>
                 </div>
               </Link>

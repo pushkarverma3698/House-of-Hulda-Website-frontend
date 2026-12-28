@@ -31,12 +31,12 @@ const QUALITY = [1, 0.8, 0.64, 0.5]
 
 /** With reduced motion the beats are a plain column and the film cuts from one
  *  still to the next. This finds where. */
-function measureColumn(scroller: HTMLElement): Cues & { tops: number[]; clocks: string[] } {
-  const vh = scroller.clientHeight
-  const origin = scroller.getBoundingClientRect().top - scroller.scrollTop
-  const end = Math.max(1, scroller.scrollHeight - vh)
-  const beats = [...scroller.querySelectorAll<HTMLElement>('.beat')]
-  const tops = beats.map((b) => Math.min(end, b.getBoundingClientRect().top - origin))
+function measureColumn(): Cues & { tops: number[]; clocks: string[] } {
+  const page = document.documentElement
+  const vh = page.clientHeight
+  const end = Math.max(1, page.scrollHeight - vh)
+  const beats = [...document.querySelectorAll<HTMLElement>('.beat')]
+  const tops = beats.map((b) => Math.min(end, b.getBoundingClientRect().top + window.scrollY))
   const cue = (name: string, or: number) => tops[beats.findIndex((b) => b.dataset.cue === name)] ?? or
   const night = cue('night', end * 0.45)
   return {
@@ -127,8 +127,7 @@ export function FilmStage() {
 
   useEffect(() => {
     const host = hostRef.current
-    const scroller = document.getElementById('scroll-wrapper')
-    if (!host || !scroller) return
+    if (!host) return
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const settle = window.matchMedia('(pointer: coarse)').matches ? SETTLE_TOUCH : SETTLE_WHEEL
@@ -138,12 +137,12 @@ export function FilmStage() {
     let source: FilmSource
     let renderer: FilmRenderer | StillRenderer | null = null
     let unsub = () => {}
-    const story = still ? null : Story.stage(scroller)
+    const story = still ? null : Story.stage()
     let tops: number[] = []
     let clocks: string[] = []
     const measure = (): Cues => {
       if (story) return story.measure()
-      const column = measureColumn(scroller)
+      const column = measureColumn()
       tops = column.tops
       clocks = column.clocks
       return column
@@ -151,7 +150,7 @@ export function FilmStage() {
     let beats = measure()
     story?.toHash()
     let quality = 0
-    let pos = scroller.scrollTop
+    let pos = Math.max(0, window.scrollY)
     let vel = 0
     let last = 0
     let shownX = -1
@@ -233,7 +232,7 @@ export function FilmStage() {
       const raw = last ? now - last : 0
       last = now
 
-      const target = Math.max(0, Math.min(beats.end, scroller.scrollTop))
+      const target = Math.max(0, Math.min(beats.end, window.scrollY))
       const was = pos
       if (still) {
         pos = tops.reduce((a, t) => (Math.abs(t - target) < Math.abs(a - target) ? t : a), 0)
@@ -305,15 +304,16 @@ export function FilmStage() {
       if (source.variant !== pickVariant()) mount()
       else fit()
       if (renderer) renderer.dirty = true
+      // Resizing a canvas empties it. Draw before the browser shows that.
+      tick()
     }
 
     mount()
     const ro = new ResizeObserver(relayout)
     ro.observe(host)
-    const content = document.getElementById('scroll-content')
-    if (content) ro.observe(content)
-    // A web font or an opened detail can change how tall a panel is.
-    scroller.querySelectorAll('.beat-copy').forEach((el) => ro.observe(el))
+    // The screen can be a new size, and a web font or an opened detail can
+    // change how tall a panel is.
+    document.querySelectorAll('.beat:first-of-type .beat-fit, .beat-copy').forEach((el) => ro.observe(el))
     const wake = () => (activeAt = performance.now())
     window.addEventListener('pointerdown', wake, { passive: true })
     document.addEventListener('visibilitychange', wake)

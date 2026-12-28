@@ -1,9 +1,10 @@
 import { useEffect, useRef, type RefObject } from 'react'
+import { lockScroll } from '@/lib/lock-scroll'
 
 /**
  * What every overlay owes the visitor: focus goes in and stays in, Escape
- * closes it, and focus returns to what opened it. The WhatsApp button listens
- * for the two events and steps aside.
+ * closes it, the page behind stays where it was, and focus returns to what
+ * opened it. The WhatsApp button listens for the two events and steps aside.
  */
 export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, onClose: () => void) {
   const close = useRef(onClose)
@@ -15,6 +16,7 @@ export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, onC
     if (!open) return
     const el = ref.current
     const opener = document.activeElement as HTMLElement | null
+    const unlock = lockScroll()
     window.dispatchEvent(new CustomEvent('app-modal-open'))
 
     // Hidden elements can't take focus, so wait until the panel is showing.
@@ -37,6 +39,7 @@ export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, onC
     window.addEventListener('keydown', onKey)
     return () => {
       cancelAnimationFrame(frame)
+      unlock()
       window.removeEventListener('keydown', onKey)
       window.dispatchEvent(new CustomEvent('app-modal-close'))
       opener?.focus({ preventScroll: true })

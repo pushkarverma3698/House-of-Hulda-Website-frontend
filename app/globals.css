@@ -4,26 +4,40 @@
 
 :root {
   color-scheme: dark;
+  /* One screen with the toolbars showing. useScrollRig holds it still. */
+  --screen: 100vh;
+}
+
+@supports (height: 100svh) {
+  :root {
+    --screen: 100svh;
+  }
+}
+
+/* What shows past the ends of a paper page, and behind the browser's bars. */
+html:has(.paper),
+html:has(.paper) body {
+  background: #f6f1e7;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html,
+/* The document itself scrolls. Nothing above the page may be fixed, clipped or
+   given a height, or iOS loses its momentum and its folding toolbar. */
+html {
+  background: #0a0f17;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
 body {
   margin: 0;
-  padding: 0;
-  background: #0a0f17;
-  overflow: hidden;
-  height: 100dvh;
-  width: 100dvw;
-  position: fixed;
-  inset: 0;
-  /* Rubber-banding past either end is one of the things that makes mobile
-     Safari animate its URL bar, and every toolbar animation is a resize event
-     the scroll-progress math has to defend against (see app/providers.tsx). */
-  /* overscroll-behavior-y: none; */
+  min-height: 100vh;
+  min-height: 100svh;
+  /* clip, not hidden: hidden makes a scroller, and sticky would stick to it. */
+  overflow-x: clip;
 }
 
 body {
@@ -113,7 +127,11 @@ body {
 /* ---- THE FILM ---- */
 .film-stage {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  /* As tall as the screen gets, so a toolbar folding away uncovers more film
+     instead of resizing it. */
+  height: 100vh;
+  height: 100lvh;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
@@ -137,7 +155,6 @@ body {
 }
 /* The film draws its own grain and vignette. Doing it again in CSS means two
    more full-screen blended layers on every frame. */
-html.film-on .film-grain,
 html.film-on .cine-overlay {
   display: none;
 }
@@ -240,7 +257,7 @@ html.film-on .cine-overlay {
  */
 .story {
   --side: 1.5rem;
-  --top: 5.5rem;
+  --top: calc(5.5rem + env(safe-area-inset-top));
   /* The sound, reserve and WhatsApp row. */
   --bottom: calc(6.25rem + env(safe-area-inset-bottom));
   position: relative;
@@ -256,7 +273,7 @@ html.film-on .cine-overlay {
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  min-height: 100dvh;
+  min-height: var(--screen);
   padding: var(--top) var(--side) var(--bottom);
 }
 .beat[data-place="high"] .beat-fit {
@@ -264,7 +281,7 @@ html.film-on .cine-overlay {
 }
 .beat[data-place="night"] .beat-fit {
   justify-content: flex-start;
-  padding-top: 17dvh;
+  padding-top: calc(var(--screen) * 0.17);
 }
 .beat[data-place="full"] .beat-fit {
   justify-content: center;
@@ -296,13 +313,15 @@ html.film-on .cine-overlay {
 .is-staged .story-stage {
   position: sticky;
   top: 0;
-  height: 100dvh;
+  height: 100vh;
+  height: 100lvh;
   overflow: hidden;
   overflow: clip;
 }
 .is-staged .beat {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  height: var(--screen);
 }
 .is-staged .beat-fit {
   position: absolute;
@@ -388,11 +407,11 @@ html.film-on .cine-overlay {
   text-wrap: balance;
 }
 .display-1 {
-  font-size: clamp(2.9rem, min(14.6vw, 17dvh), 8.5rem);
+  font-size: clamp(2.9rem, min(14.6vw, calc(var(--screen) * 0.17)), 8.5rem);
   line-height: 0.92;
 }
 .display-2 {
-  font-size: clamp(2.5rem, min(11.8vw, 13dvh), 5.75rem);
+  font-size: clamp(2.5rem, min(11.8vw, calc(var(--screen) * 0.13)), 5.75rem);
   line-height: 0.98;
 }
 .display-1 em,
@@ -407,7 +426,7 @@ html.film-on .cine-overlay {
 .display-3 {
   font-family: var(--font-cormorant), Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2.35rem, min(10.6vw, 11dvh), 4.25rem);
+  font-size: clamp(2.35rem, min(10.6vw, calc(var(--screen) * 0.11)), 4.25rem);
   line-height: 1;
   letter-spacing: -0.028em;
   color: #f7f1e6;
@@ -569,7 +588,7 @@ html.film-on .cine-overlay {
     padding-bottom: 7.5rem;
   }
   .beat[data-place="night"] .beat-fit {
-    padding-top: 15dvh;
+    padding-top: calc(var(--screen) * 0.15);
   }
   .beat-copy {
     max-width: 52rem;
@@ -828,15 +847,14 @@ input.book-input:focus {
 /* reveal-on-scroll: text rises and settles (never slides aggressively) */
 .reveal {
   opacity: 0;
-  transform: translateY(40px) skewY(1.0deg) scale(0.98);
-  transform-origin: 50% 100%;
+  transform: translateY(22px);
   transition:
-    opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0) skewY(0deg) scale(1);
+  transform: none;
 }
 
 /* Subpage headline: plain CSS, so it never waits for a script to be seen. */
@@ -854,17 +872,8 @@ input.book-input:focus {
 }
 
 /* ---- warm editorial craft layer (light sub-pages) ----
-   A barely-there paper grain + a soft warm vignette so the bone background
+   A soft warm vignette so the bone background
    reads like printed stock, not flat #fff. pointer-events:none, fixed. ---- */
-.paper-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
-  opacity: 0.04;
-  mix-blend-mode: multiply;
-}
 .paper-vignette {
   position: fixed;
   inset: 0;
@@ -970,15 +979,4 @@ input.book-input:focus {
     transition: opacity 0.6s ease !important;
     transform: none !important;
   }
-}
-
-/* Cinematic film grain for the dark mode homepage */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
-  opacity: 0.05;
-  mix-blend-mode: screen;
 }
