@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function BookPage() {
   return (
-    <div className="min-h-dvh bg-[#101416] text-[#f7f1e6]">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 pt-5 md:px-10">
+    <main className="min-h-svh bg-[#101416] text-[#f7f1e6]">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 pt-[calc(1.25rem_+_env(safe-area-inset-top))] md:px-10">
         <Link href="/" className="font-display text-[1.375rem] leading-[2.75rem]">
           House of Hulda
         </Link>
@@ -21,9 +21,9 @@ export default function BookPage() {
           See the rooms
         </Link>
       </header>
-      <Suspense fallback={<div className="min-h-dvh" />}>
+      <Suspense fallback={<div className="min-h-svh" />}>
         <BookStay />
       </Suspense>
-    </div>
+    </main>
   )
 }

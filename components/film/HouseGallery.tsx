@@ -63,7 +63,7 @@ export function HouseGallery({ onClose }: { onClose: () => void }) {
             ))}
           </div>
 
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-[#070a0c]/70 to-transparent px-6 pb-10 pt-4 md:px-[clamp(3rem,6.5vw,7rem)] md:pt-7">
+          <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-[#070a0c]/70 to-transparent px-6 pb-10 pt-[calc(1rem_+_env(safe-area-inset-top))] md:px-[clamp(3rem,6.5vw,7rem)] md:pt-7">
             <p className="text-[15px] font-medium text-cream">Inside the house</p>
             <CloseButton onClick={close} className="pointer-events-auto" />
           </div>

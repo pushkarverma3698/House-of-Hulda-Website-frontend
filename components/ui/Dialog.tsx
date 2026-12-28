@@ -7,7 +7,7 @@ import { useDialog } from '@/lib/use-dialog'
 const LEAVE_MS = 420
 
 /**
- * An overlay outside the scroller, so nothing done in it can move the film.
+ * An overlay on the body. Nothing done in it moves the film: see useDialog.
  * `sheet` rises from the bottom on a phone and slides in from the side on a
  * wide screen. `full` covers the picture. Mount it to open it. It plays its
  * way out, then calls onClosed.
@@ -44,7 +44,7 @@ export function Dialog({
   useDialog(ref, true, close)
 
   return createPortal(
-    <div className="dialog" data-kind={kind} data-shown={shown || undefined}>
+    <div className="dialog" data-kind={kind} data-shown={shown || undefined} data-lenis-prevent>
       <div className="dialog-back" onClick={close} />
       <div ref={ref} role="dialog" aria-modal="true" aria-label={label} className="dialog-panel">
         {children(close)}

@@ -42,7 +42,7 @@ export function CelestialPlanetarium({ onSelectGod }: { onSelectGod: (god: Celes
       {/* The sky itself is the film's. This only draws the gods on it. */}
       <div
         data-line
-        className="relative mx-2 h-[clamp(170px,29dvh,340px)] md:row-span-2 md:mx-0 md:h-[min(62dvh,560px)]"
+        className="relative mx-2 h-[clamp(170px,calc(var(--screen)*0.29),340px)] md:row-span-2 md:mx-0 md:h-[min(calc(var(--screen)*0.62),560px)]"
       >
         <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
           {NODES.flatMap((n) =>
