@@ -54,7 +54,7 @@ export function Marketplace() {
             onClick={() => setActiveProduct(product)}
             className="group w-[66vw] max-w-[320px] shrink-0 snap-start text-left md:w-auto md:max-w-none"
           >
-            <span className="relative block aspect-[5/4] overflow-hidden rounded-lg bg-ink md:aspect-[1/1] md:max-h-[44dvh] md:w-full">
+            <span className="relative block aspect-[5/4] overflow-hidden rounded-lg bg-ink md:aspect-[1/1] md:max-h-[calc(var(--screen)*0.44)] md:w-full">
               <Image
                 src={product.image}
                 alt=""

@@ -76,10 +76,7 @@ export class Story {
   private lastPos = -1
   private fresh = true
 
-  private constructor(
-    private track: HTMLElement,
-    private scroller: HTMLElement
-  ) {
+  private constructor(private track: HTMLElement) {
     this.beats = [...track.querySelectorAll<HTMLElement>('.beat')].map((el) => ({
       el,
       fit: el.querySelector<HTMLElement>('.beat-fit')!,
@@ -108,14 +105,15 @@ export class Story {
     useStory.setState({ beat: 0, count: this.beats.length })
   }
 
-  static stage(scroller: HTMLElement): Story | null {
-    const track = scroller.querySelector<HTMLElement>('.story')
-    return track?.querySelector('.beat') ? new Story(track, scroller) : null
+  static stage(): Story | null {
+    const track = document.querySelector<HTMLElement>('.story')
+    return track?.querySelector('.beat') ? new Story(track) : null
   }
 
   /** Reads the layout and sets the length of the track. */
   measure(): Cues {
-    const vh = (this.vh = this.scroller.clientHeight)
+    // The screen the words are laid out on, which a folding toolbar leaves alone.
+    const vh = (this.vh = this.beats[0].fit.clientHeight)
     let at = 0
     this.beats.forEach((b, i) => {
       const css = getComputedStyle(b.fit)
@@ -130,7 +128,8 @@ export class Story {
       at += b.len
     })
     this.end = at
-    const height = `${Math.round(at + vh)}px`
+    const stage = this.track.querySelector<HTMLElement>('.story-stage')!
+    const height = `${Math.round(at + stage.offsetHeight)}px`
     if (this.track.style.height !== height) this.track.style.height = height
     this.fresh = true
 
@@ -275,9 +274,8 @@ export class Story {
   }
 
   private go(top: number) {
-    const lenis = (window as unknown as { __lenis?: { scrollTo(y: number, o?: object): void } }).__lenis
-    if (lenis) lenis.scrollTo(top, { immediate: true, force: true })
-    else this.scroller.scrollTop = top
+    if (window.__lenis) window.__lenis.scrollTo(top, { immediate: true, force: true })
+    else window.scrollTo(0, top)
   }
 
   /** Tabbing into a beat that is off screen brings it on. */

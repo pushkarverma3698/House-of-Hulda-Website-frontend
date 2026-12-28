@@ -117,7 +117,7 @@ export function HeritageSandbox({ onClose }: { onClose: () => void }) {
     <Dialog label="How a kath-kuni wall holds" kind="full" onClosed={onClose}>
       {(close) => (
         <div className="flex h-full flex-col bg-[radial-gradient(90%_60%_at_50%_40%,#3a2b1c_0%,#14110e_60%,#0a0c0d_100%)] md:flex-row">
-          <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 pt-4 md:px-[clamp(3rem,6.5vw,7rem)] md:pt-7">
+          <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 pt-[calc(1rem_+_env(safe-area-inset-top))] md:px-[clamp(3rem,6.5vw,7rem)] md:pt-7">
             <p className="text-[15px] font-medium text-cream">Drag to turn it</p>
             <CloseButton onClick={close} />
           </div>
