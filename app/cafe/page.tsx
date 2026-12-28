@@ -1,9 +1,12 @@
+import { paperViewport } from "@/lib/paper-viewport";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { EditorialHero } from "@/components/editorial/EditorialHero";
 import { PhotoBand } from "@/components/editorial/PhotoBand";
 import { breadcrumbJsonLd, SITE } from "@/lib/schema";
+
+export const viewport = paperViewport;
 
 export const metadata: Metadata = {
   title: "The Hulda Café & Table — Himachali Home Cooking in Naggar",
@@ -74,11 +77,11 @@ export default function CafePage() {
           {MENU.map((m) => (
             <div key={m.name} className="rounded-[16px] border border-bark/8 bg-sand/20 p-[clamp(20px,3.5vw,32px)] shadow-[0_15px_40px_-20px_rgba(46,33,23,0.12)]">
               <h3 className="m-0 font-display text-[22px] font-medium text-bark">{m.name}</h3>
-              <p className="mt-[10px] text-[14.5px] font-light leading-[1.7] text-deodar">{m.note}</p>
+              <p className="mt-[10px] text-[14.5px] font-normal leading-[1.7] text-deodar">{m.note}</p>
             </div>
           ))}
         </div>
-        <p className="mt-[28px] max-w-[60ch] text-[13px] leading-[1.7] text-deodar/60">
+        <p className="mt-[28px] max-w-[60ch] text-[13px] leading-[1.7] text-deodar/80">
           Meals are home-cooked to the day&apos;s catch from the garden and market, so the table
           changes with the season. Tell us about dietary needs when you book — we cook around them.
         </p>
@@ -91,7 +94,8 @@ export default function CafePage() {
         </h2>
         <Link
           href="/book"
-          className="mt-[28px] inline-block rounded-full bg-clay px-[32px] py-[16px] text-[12px] font-bold uppercase tracking-[0.16em] text-parchment shadow-[0_10px_30px_rgba(176,92,54,0.22)] transition-transform hover:scale-[1.03] hover:bg-clay/90"
+          scroll={false}
+          className="mt-[28px] inline-block rounded-full bg-clay px-[32px] py-[16px] text-[14px] font-semibold text-parchment shadow-[0_10px_30px_rgba(176,92,54,0.22)] transition-transform hover:scale-[1.03] hover:bg-clay/90"
         >
           Reserve a table &amp; a room
         </Link>

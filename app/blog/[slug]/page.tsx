@@ -1,3 +1,4 @@
+import { paperViewport } from "@/lib/paper-viewport";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,6 +14,8 @@ interface Params {
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
 }
+
+export const viewport = paperViewport;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -104,11 +107,11 @@ export default async function BlogPostPage({ params }: Params) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       )}
       <article className="mx-auto max-w-[760px] px-[clamp(20px,5vw,40px)] pt-[clamp(60px,12vh,120px)] pb-[clamp(40px,8vh,90px)]">
-        <Link href="/blog" className="text-[11px] font-medium uppercase tracking-[0.18em] text-deodar transition-colors hover:text-clay">
+        <Link href="/blog" className="text-[14px] font-medium text-deodar transition-colors hover:text-clay">
           ← The journal
         </Link>
         {post.date && (
-          <div className="mt-[24px] text-[11px] font-bold uppercase tracking-[0.16em] text-clay">{formatDate(post.date)}</div>
+          <div className="mt-[24px] text-[14px] font-semibold text-clay">{formatDate(post.date)}</div>
         )}
         <h1 className="mt-[16px] mb-[20px] font-display text-[clamp(28px,4.2vw,46px)] font-medium leading-[1.14] text-bark">
           {post.title}
@@ -123,7 +126,8 @@ export default async function BlogPostPage({ params }: Params) {
           </h2>
           <Link
             href="/book"
-            className="mt-[24px] inline-block rounded-full bg-clay px-[30px] py-[15px] text-[12px] font-bold uppercase tracking-[0.16em] text-parchment shadow-[0_10px_30px_rgba(176,92,54,0.22)] transition-transform hover:scale-[1.03] hover:bg-clay/90"
+            scroll={false}
+            className="mt-[24px] inline-block rounded-full bg-clay px-[30px] py-[15px] text-[14px] font-semibold text-parchment shadow-[0_10px_30px_rgba(176,92,54,0.22)] transition-transform hover:scale-[1.03] hover:bg-clay/90"
           >
             Reserve your stay
           </Link>

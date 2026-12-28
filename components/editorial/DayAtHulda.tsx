@@ -8,9 +8,7 @@ interface DayMoment {
   title: string
   subtitle: string
   prose: string
-  altitude: string
   image?: string
-  tag: string
 }
 
 const MOMENTS: DayMoment[] = [
@@ -20,8 +18,6 @@ const MOMENTS: DayMoment[] = [
     subtitle: 'The orchard awakens',
     prose:
       'Steam rises into crisp mountain air. Coffee poured hot from the kettle, birds stirring in ancient apple boughs, and the highest Pir Panjal peaks catching the first amber rim of sunlight.',
-    altitude: '2,180m · Dawn',
-    tag: 'RITUAL 01',
     image: '/images/orchard-golden.jpg',
   },
   {
@@ -30,9 +26,7 @@ const MOMENTS: DayMoment[] = [
     subtitle: 'Footpaths through ancient cedar',
     prose:
       'A slow walk down stone trails worn smooth by centuries of apple pickers and shepherds. Through the deodar forest to Naggar castle, ancient wood carvings, and crystal glacial water.',
-    altitude: '1,840m · Forest',
-    tag: 'RITUAL 02',
-    image: '/images/arrival_courtyard_dusk.jpg',
+    image: '/images/naggar-valley.jpg',
   },
   {
     time: '13:20',
@@ -40,8 +34,6 @@ const MOMENTS: DayMoment[] = [
     subtitle: 'Warmth from the hearth',
     prose:
       'Siddu fresh off the steam, dipped in golden melted ghee with wild mountain walnut and coriander chutney. Food cooked unhurriedly over wood fire, eaten looking out over the entire Kullu valley.',
-    altitude: '2,180m · Hearth',
-    tag: 'RITUAL 03',
     image: '/images/himachali_culinary_hearth.jpg',
   },
   {
@@ -50,8 +42,6 @@ const MOMENTS: DayMoment[] = [
     subtitle: 'Alpenglow on the snowline',
     prose:
       'The light turns deep honey gold. Long cedar shadows reach across the stone courtyard. Tea poured in terracotta cups, a journal opened on the wooden bench as the valley below settles into violet evening.',
-    altitude: '2,180m · Golden Hour',
-    tag: 'RITUAL 04',
     image: '/images/arrival-golden-hour.jpg',
   },
   {
@@ -60,8 +50,6 @@ const MOMENTS: DayMoment[] = [
     subtitle: 'Cedar smoke & shared stories',
     prose:
       'The cast-iron bukhari crackles with aromatic deodar embers. Guests gather on wool pattu rugs. Local stories of village deities, shared bread, and the quiet comfort of a mountain house holding off the cold.',
-    altitude: '2,180m · Dusk',
-    tag: 'RITUAL 05',
     image: '/images/table-himachali.jpg',
   },
   {
@@ -70,9 +58,7 @@ const MOMENTS: DayMoment[] = [
     subtitle: 'Eighteen gods above the ridge',
     prose:
       'Wrap yourself in thick hand-loomed pattu wool. Step onto the open deck into sub-zero silence. No streetlights, no smog—only the Milky Way sweeping from Chandrakhani Pass across the roof.',
-    altitude: '2,180m · Starlight',
-    tag: 'RITUAL 06',
-    image: '/images/room-lantern.jpg',
+    image: '/images/arrival_courtyard_dusk.jpg',
   },
 ]
 
@@ -86,19 +72,11 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
         <div className="max-w-2xl mb-16 md:mb-20">
           <div className="flex items-center gap-3 mb-4">
             <span
-              className={`hud-mono text-[11px] tracking-[0.24em] uppercase ${
+              className={`text-[14px] ${
                 isDark ? 'text-amber-400/80' : 'text-clay font-bold'
               }`}
             >
               The Mountain Rhythm
-            </span>
-            <span className={`w-8 h-[1px] ${isDark ? 'bg-amber-400/30' : 'bg-clay/30'}`} />
-            <span
-              className={`hud-mono text-[11px] tracking-wider ${
-                isDark ? 'text-white/40' : 'text-deodar/50'
-              }`}
-            >
-              24 HOURS IN RUMSU
             </span>
           </div>
           <h2
@@ -108,10 +86,10 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
           >
             A day kept simple,
             <br />
-            <span className="italic font-light opacity-80">measured by sun and cedar smoke.</span>
+            <span className="italic font-normal opacity-80">measured by sun and cedar smoke.</span>
           </h2>
           <p
-            className={`mt-5 text-[15px] md:text-[16px] font-light leading-relaxed ${
+            className={`mt-5 text-[15px] md:text-[16px] font-normal leading-relaxed ${
               isDark ? 'text-cream/70' : 'text-deodar'
             }`}
           >
@@ -121,8 +99,12 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
         </div>
 
         {/* Timeline Grid */}
-        <div className="relative border-l border-white/15 dark:border-white/10 pl-6 sm:pl-10 md:pl-16 space-y-16 md:space-y-24 ml-2 sm:ml-4">
-          {MOMENTS.map((m, idx) => (
+        <div
+          className={`relative border-l pl-6 sm:pl-10 md:pl-16 space-y-16 md:space-y-24 ml-2 sm:ml-4 ${
+            isDark ? 'border-white/15' : 'border-bark/15'
+          }`}
+        >
+          {MOMENTS.map((m) => (
             <div key={m.time} className="relative group">
               {/* Timeline Marker Dot */}
               <div
@@ -138,27 +120,11 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-3 mb-2.5">
                     <span
-                      className={`hud-mono text-sm md:text-base font-semibold tracking-wider ${
+                      className={`text-sm md:text-base font-semibold ${
                         isDark ? 'text-amber-300' : 'text-clay'
                       }`}
                     >
                       {m.time}
-                    </span>
-                    <span className={`text-xs ${isDark ? 'text-white/20' : 'text-bark/20'}`}>•</span>
-                    <span
-                      className={`hud-mono text-[11px] tracking-[0.16em] uppercase ${
-                        isDark ? 'text-white/40' : 'text-deodar/60'
-                      }`}
-                    >
-                      {m.tag}
-                    </span>
-                    <span className={`text-xs ${isDark ? 'text-white/20' : 'text-bark/20'}`}>•</span>
-                    <span
-                      className={`hud-mono text-[11px] tracking-wider ${
-                        isDark ? 'text-white/40' : 'text-deodar/60'
-                      }`}
-                    >
-                      {m.altitude}
                     </span>
                   </div>
 
@@ -168,13 +134,13 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
                     }`}
                   >
                     {m.title}
-                    <span className="block text-base md:text-lg font-light italic mt-0.5 opacity-75">
+                    <span className="block text-base md:text-lg font-normal italic mt-0.5 opacity-75">
                       {m.subtitle}
                     </span>
                   </h3>
 
                   <p
-                    className={`mt-4 text-[14.5px] md:text-[15.5px] font-light leading-relaxed max-w-xl ${
+                    className={`mt-4 text-[14.5px] md:text-[15.5px] font-normal leading-relaxed max-w-xl ${
                       isDark ? 'text-cream/75' : 'text-deodar'
                     }`}
                   >
@@ -204,10 +170,6 @@ export function DayAtHulda({ variant = 'light' }: { variant?: 'light' | 'dark' }
                             : 'bg-gradient-to-t from-bark/30 via-transparent to-transparent'
                         }`}
                       />
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] hud-mono text-white/90 drop-shadow-md">
-                        <span>{m.title}</span>
-                        <span>{m.time}</span>
-                      </div>
                     </div>
                   </div>
                 )}

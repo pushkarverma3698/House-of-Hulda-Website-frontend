@@ -1,9 +1,12 @@
+import { paperViewport } from "@/lib/paper-viewport";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { EditorialHero } from "@/components/editorial/EditorialHero";
 import { PhotoBand } from "@/components/editorial/PhotoBand";
 import { breadcrumbJsonLd, SITE } from "@/lib/schema";
+
+export const viewport = paperViewport;
 
 export const metadata: Metadata = {
   title: "Naggar, Himachal — Things to Do Near Manali",
@@ -77,7 +80,7 @@ export default function NaggarPage() {
             <div key={t.title} className="rounded-[16px] border border-bark/8 bg-sand/20 p-[clamp(20px,3.5vw,32px)] shadow-[0_15px_40px_-20px_rgba(46,33,23,0.12)]">
               <div className="mb-[14px] h-[6px] w-[6px] rounded-full bg-clay" />
               <h3 className="m-0 font-display text-[22px] font-medium text-bark">{t.title}</h3>
-              <p className="mt-[10px] text-[14px] font-light leading-[1.7] text-deodar">{t.text}</p>
+              <p className="mt-[10px] text-[14px] font-normal leading-[1.7] text-deodar">{t.text}</p>
             </div>
           ))}
         </div>
@@ -87,14 +90,14 @@ export default function NaggarPage() {
       <section className="mx-auto mt-[clamp(60px,11vh,120px)] max-w-[1200px] px-[clamp(20px,5vw,56px)]">
         <div className="rounded-[20px] border border-bark/8 bg-sand/20 p-[clamp(24px,4vw,44px)] shadow-[0_20px_50px_-25px_rgba(46,33,23,0.15)]">
           <h2 className="font-display text-[clamp(24px,3.2vw,36px)] font-medium text-bark">How to reach Naggar</h2>
-          <p className="mt-[16px] max-w-[64ch] text-[15px] font-light leading-[1.8] text-deodar">
+          <p className="mt-[16px] max-w-[64ch] text-[15px] font-normal leading-[1.8] text-deodar">
             Fly to Bhuntar airport (Kullu–Manali), roughly an hour away, or take an overnight Volvo bus from Delhi/Chandigarh to the Patlikuhl junction, from which it is a short 15-minute taxi climb. You can also drive straight to Naggar via the left bank road. Tell us your arrival details and we will help arrange a pickup or send precise directions.
           </p>
           <div className="mt-[24px] flex flex-wrap gap-[12px]">
-            <Link href="/blog/things-to-do-naggar" className="rounded-full border border-bark/20 bg-parchment/80 px-[16px] py-[9.5px] text-[11px] font-medium uppercase tracking-[0.12em] text-deodar transition-colors hover:border-clay hover:text-clay">
+            <Link href="/blog/things-to-do-naggar" className="rounded-full border border-bark/20 bg-parchment/80 px-[16px] py-[9.5px] text-[14px] font-medium text-deodar transition-colors hover:border-clay hover:text-clay">
               12 quiet things to do
             </Link>
-            <Link href="/blog/where-to-stay-naggar" className="rounded-full border border-bark/20 bg-parchment/80 px-[16px] py-[9.5px] text-[11px] font-medium uppercase tracking-[0.12em] text-deodar transition-colors hover:border-clay hover:text-clay">
+            <Link href="/blog/where-to-stay-naggar" className="rounded-full border border-bark/20 bg-parchment/80 px-[16px] py-[9.5px] text-[14px] font-medium text-deodar transition-colors hover:border-clay hover:text-clay">
               Where to stay in Naggar
             </Link>
           </div>
@@ -108,7 +111,8 @@ export default function NaggarPage() {
         </h2>
         <Link
           href="/book"
-          className="mt-[28px] inline-block rounded-full bg-clay px-[32px] py-[16px] text-[12px] font-bold uppercase tracking-[0.16em] text-parchment shadow-[0_10px_30px_rgba(176,92,54,0.22)] transition-transform hover:scale-[1.03] hover:bg-clay/90"
+          scroll={false}
+          className="mt-[28px] inline-block rounded-full bg-clay px-[32px] py-[16px] text-[14px] font-semibold text-parchment shadow-[0_10px_30px_rgba(176,92,54,0.22)] transition-transform hover:scale-[1.03] hover:bg-clay/90"
         >
           Reserve your stay
         </Link>
