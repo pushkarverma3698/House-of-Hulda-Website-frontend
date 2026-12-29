@@ -4,14 +4,16 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { EditorialHero } from "@/components/editorial/EditorialHero";
 import { PhotoBand } from "@/components/editorial/PhotoBand";
+import { Faq } from "@/components/editorial/Faq";
+import { NAGGAR_FAQ } from "@/content/faqs";
 import { breadcrumbJsonLd, SITE } from "@/lib/schema";
 
 export const viewport = paperViewport;
 
 export const metadata: Metadata = {
-  title: "Naggar, Himachal — Things to Do Near Manali",
+  title: "Naggar, Himachal: Things to Do & How to Reach",
   description:
-    "A quiet guide to Naggar, near Manali: the Roerich gallery, apple orchards, hidden waterfall trails, the Naggar Castle, stargazing and how to reach the valley at 2,000m.",
+    "A quiet guide to Naggar, near Manali: the Roerich gallery, apple orchards, hidden waterfall trails, the Naggar Castle, when to visit and how to get here from Manali, Delhi and Bhuntar airport.",
   alternates: { canonical: "/naggar" },
   openGraph: {
     title: "Naggar, Himachal — Things to Do",
@@ -28,12 +30,12 @@ export const metadata: Metadata = {
 };
 
 const THINGS = [
-  { title: "The Roerich Gallery", text: "The home and mountain studio of painter Nicholas Roerich — a short, beautiful walk from the house through deodar trees." },
+  { title: "The Roerich Gallery", text: "The home and mountain studio of painter Nicholas Roerich — a short walk or drive down the hill from the house, through deodar trees." },
   { title: "Naggar Castle", text: "A 500-year-old stone-and-wood castle above the Beas, featuring traditional wood-carved balconies and expansive valley views." },
   { title: "Hidden waterfall trails", text: "Quiet paths through the pine forest that end where the water does — pack tea and make a morning of it." },
   { title: "Bonfire nights", text: "Wool blankets, crackling deodar logs, and no hurry, on our open deck under a wide dark sky." },
-  { title: "Stargazing at 2,000m", text: "With little light pollution, the whole sky comes out over the deck. Spot constellations and the Milky Way." },
-  { title: "Local Temples", text: "Ancient wood-and-stone temples like Tripura Sundari, built in beautiful pagoda style, steps from the house." },
+  { title: "Stargazing", text: "On clear, moonless nights the Milky Way shows over the deck, well away from the lights of Manali." },
+  { title: "Local Temples", text: "Ancient wood-and-stone temples like Tripura Sundari, built in pagoda style, in the lanes of Naggar." },
 ];
 
 export default function NaggarPage() {
@@ -50,8 +52,8 @@ export default function NaggarPage() {
         alt="Deep green pine valleys and layered misty mountain ranges in Naggar, Manali"
         eyebrow="Naggar · Himachal Pradesh"
         title="Days are for wandering."
-        intro="Naggar sits quietly above the Beas river at 2,000m — the slower, greener side of the mountain. An old capital of the Kullu valley, it offers an artist's legacy, a heritage castle, orchards, and forest trails. Everything below is a short walk or drive from House of Hulda."
-        meta="2,000m Altitude · 22 km from Manali"
+        intro="Naggar sits quietly above the Beas river at about 1,800m — the slower, greener side of the mountain. An old capital of the Kullu valley, it offers an artist's legacy, a heritage castle, orchards, and forest trails. Everything below is a short walk or drive from House of Hulda."
+        meta="About 1,800m · 22 km from Manali"
       />
 
       {/* local orchards photoband */}
@@ -91,7 +93,7 @@ export default function NaggarPage() {
         <div className="rounded-[20px] border border-bark/8 bg-sand/20 p-[clamp(24px,4vw,44px)] shadow-[0_20px_50px_-25px_rgba(46,33,23,0.15)]">
           <h2 className="font-display text-[clamp(24px,3.2vw,36px)] font-medium text-bark">How to reach Naggar</h2>
           <p className="mt-[16px] max-w-[64ch] text-[15px] font-normal leading-[1.8] text-deodar">
-            Fly to Bhuntar airport (Kullu–Manali), roughly an hour away, or take an overnight Volvo bus from Delhi/Chandigarh to the Patlikuhl junction, from which it is a short 15-minute taxi climb. You can also drive straight to Naggar via the left bank road. Tell us your arrival details and we will help arrange a pickup or send precise directions.
+            Fly to Bhuntar airport (Kullu–Manali), about 35 km and 1 to 1.5 hours away, or take an overnight Volvo bus from Delhi/Chandigarh to the Patlikuhl junction, from which it is a short 15-minute taxi climb. You can also drive straight to Naggar via the left bank road. Tell us your arrival details and we will help arrange a pickup or send precise directions.
           </p>
           <div className="mt-[24px] flex flex-wrap gap-[12px]">
             <Link href="/blog/things-to-do-naggar" className="rounded-full border border-bark/20 bg-parchment/80 px-[16px] py-[9.5px] text-[14px] font-medium text-deodar transition-colors hover:border-clay hover:text-clay">
@@ -102,6 +104,11 @@ export default function NaggarPage() {
             </Link>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto mt-[clamp(60px,11vh,120px)] max-w-[860px] px-[clamp(20px,5vw,56px)]">
+        <h2 className="mb-[28px] font-display text-[clamp(26px,3.4vw,40px)] font-medium text-bark">Questions about Naggar</h2>
+        <Faq items={NAGGAR_FAQ} />
       </section>
 
       {/* CTA */}

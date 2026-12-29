@@ -1,141 +1,111 @@
 ---
-title: "The Ancient Trail to Chandrakhani Pass: Rumsu Village, Deodar Forests, and the Sanctuary of the Eighteen Gods"
-description: "Trek from Rumsu village through ancient deodar forests to Chandrakhani Pass (3,660m). Discover the legend of Jamlu Rishi, the sacred wooden temples of Naggar, and a comprehensive alpine hiking guide."
+title: "Chandrakhani Pass Trek from Rumsu: Route, Season and Packing"
+description: "How to trek to Chandrakhani Pass (3,660 m) from Rumsu, above Naggar: the route in stages, timings, best months, what to carry, and the legend of the eighteen gods."
 slug: rumsu-village-chandrakhani-pass-heritage-trek
 date: 2026-09-04
-keywords: "Chandrakhani Pass trek, Rumsu village Naggar, Jamlu Rishi legend, Eighteen Gods Kullu, Naggar heritage hike, alpine trek Himachal, Malana pass, kathkuni village"
+updated: 2026-12-29
+image: /images/nolan_valley_drive.jpg
+topic: trekking
+keywords: "Chandrakhani Pass trek, Chandrakhani trek from Naggar, Rumsu village, Naggar trek, Jamlu Rishi, Malana trek"
 author: "House of Hulda"
 ---
 
-# The Ancient Trail to Chandrakhani Pass: Rumsu Village, Deodar Forests, and the Sanctuary of the Eighteen Gods
+**In short:** The Chandrakhani Pass trek starts in Rumsu village, at about 2,180 m, and climbs to 3,660 m. It is roughly 15 km there and back with 1,480 m of ascent. Very fit walkers do it in one long day of 8 to 10 hours. Most people should take two or three days and camp. The best months are May, June, September and October. Take a local guide.
 
-There are hikes that test your cardiovascular endurance, and then there are trails that walk you directly backward through human time. The trail from Rumsu village to **Chandrakhani Pass (3,660 meters)** is decidedly the latter.
+## The trek at a glance
 
-When you step out of the heavy timber doorway of House of Hulda at dawn, you do not need to hire a shuttle or navigate highway traffic to reach the trailhead. The trailhead is simply the village path. It begins where the ancient slate-flagged courtyards of Rumsu end, threading past the carved deodar pillars of the local temple and climbing straight into an enchanted forest of deodar, horse chestnut, and weeping Himalayan spruce.
+| | |
+| :--- | :--- |
+| **Start** | Rumsu, 3 km above Naggar |
+| **Highest point** | Chandrakhani Pass, 3,660 m |
+| **Distance** | About 15 km there and back |
+| **Ascent** | About 1,480 m |
+| **Time** | One very long day, or two to three days |
+| **Difficulty** | Moderate over several days, hard in one |
+| **Best months** | May to June, September to October |
 
-Above the tree line, the deodar gives way to rhododendron thickets, then to wide alpine meadows where Gaddi shepherds graze their flocks under the watchful gaze of Deo Tibba and Indrasan. And at the summit crest of the pass, where prayer flags snap against the biting winds, lies one of the most sacred mythological landscapes in the entire western Himalayas: the birthplace of Kullu Valley's divine order.
+Distances and times are approximate. Paths move after each winter, so go by your guide and not by our numbers.
 
-Whether you plan to hike Chandrakhani as an ambitious full-day alpine trek or spend slow days exploring the forested trails around our village, here is the complete insider's guide to this legendary Himalayan route.
+## The route in stages
 
----
+### Stage 1: Rumsu to Sterling, about 2,600 m
 
-## The Mythological Landscape: Jamlu Rishi and the Eighteen Gods
+**2.5 km, 1 to 1.5 hours.** The path leaves the last houses and enters deodar forest. The climb is steady. Sterling is a grassy clearing, and a good place to turn back if you only want a half-day walk.
 
-To walk the path to Chandrakhani without knowing its myth is to see only rock, soil, and pine. In the cultural memory of Himachal Pradesh—known historically as *Devbhoomi*, the Land of the Gods—Chandrakhani Pass is the pivot point of the valley's spiritual geography.
+### Stage 2: Sterling to Chaklani, about 3,150 m
 
-According to local Kullu folklore, the great sage **Jamlu Rishi** (the revered deity of the secretive village of Malana, situated just on the far side of the pass) was once carrying a sacred wicker basket (*pitara*) across the high ridge. The basket contained the images, essences, and spirits of the eighteen primary deities (*Athara Kardoo*) of the Himalayan highlands.
+**3.5 km, 2 to 2.5 hours.** Steeper now, through birch and rhododendron, until the trees end and the meadows begin. Shepherds bring their flocks here in summer. Their dogs are working dogs, so give them room. This is the usual camp.
 
-As Jamlu reached the windswept pass at 3,660 meters, a furious gale blew down from the snowfields of the Pir Panjal. The wind caught the basket and ripped it open. The eighteen deities tumbled out, scattering on the mountain gusts across the slopes, ravines, and riverbanks of the entire Kullu Valley. Wherever a deity landed, a village temple was consecrated, a sacred grove was protected, and an autonomous local deota took custody of the land and its people.
+### Stage 3: Chaklani to the pass, 3,660 m
 
-Even today, when villagers from Rumsu and Naggar hike across the pass, they pause at the crest to make an offering of a copper coin, a wildflower, or a small stone cairn. You are not merely standing on an alpine watershed; you are standing at the exact threshold where celestial mythology met mountain geography.
+**1.5 km, 1 to 1.5 hours.** An open ridge with loose stone and a good deal of wind. From the top you see Deo Tibba (6,001 m) and Indrasan (6,221 m), with the Malana valley below on the far side.
 
----
+## The legend of the eighteen gods
 
-## Rumsu: The Living Kathkuni Village at 2,180m
+Villagers tell that the sage Jamlu Rishi, the god of Malana, once carried a basket over this pass. In it were the eighteen gods of the valley. At the top a fierce wind blew the basket open and scattered them across Kullu. Where each one landed, a village took it as its own.
 
-House of Hulda is located in the upper hamlet of Rumsu, perched three kilometers above the historic town of [Naggar](/naggar). Unlike many roadside towns that have been altered by concrete and corrugated iron, Rumsu remains an authentic architectural open-air museum.
+The pass is still a holy place. Leave the cairns and offerings as you find them.
 
-The village is constructed almost entirely in the traditional **Kathkuni** method: alternating layers of dry, hand-chiseled stone and massive interlocking deodar timber beams, assembled without a single ounce of cement or binding mortar. These structures breathe with the changing humidity of the seasons and possess natural seismic flexibility, having withstood massive Himalayan earthquakes over hundreds of years.
+## When to go
 
-At the spiritual center of Rumsu stands the sacred temple of **Sharvan Devta**. The temple is an extraordinary showcase of woodcarving mastery:
-- **Façade and Pillars**: Hand-carved reliefs depict coiled serpents (nagas), blooming lotus flowers, leaping deer, and guardian spirits.
-- **Village Courtyard**: The open slate courtyard functions as the town square, where village elders gather in wool pattu coats to discuss seasonal harvests, and women spin raw sheep's wool using wooden spindles (*takli*).
-- **Sacred Etiquette**: The inner sanctum of the village temple is fiercely protected. Visitors are welcome to admire the architecture and photography from the perimeter, but you must never touch the sacred wooden pillars or enter the inner courtyard while wearing leather belts, shoes, or bags. Always ask your local host at House of Hulda for guidance before wandering through the village sanctum.
+- **May and June:** wildflowers, with snow in the gullies early on. Ask about conditions before you go.
+- **July and August:** not advised. The path is slippery, cloud hides the ridge, and streams rise quickly.
+- **September and October:** dry paths and the clearest views. Nights at camp can freeze.
+- **November to April:** snow, and avalanche risk higher up. Only for experienced winter parties with a guide. Everyone else should go no farther than the forest.
 
----
+## One day or two?
 
-## The Ascent to Chandrakhani Pass: Trail Breakdown
+Choose one day only if you regularly walk 1,000 m of ascent, you have already slept a night or two at altitude, and you can start by 6:30 am. Set a turnaround time of 1:30 pm and keep to it, however close the top looks.
 
-From the front deck of House of Hulda (2,180m) to the crest of Chandrakhani Pass (3,660m), you will cover approximately 14 kilometers round-trip, negotiating an elevation gain of **1,480 meters (4,855 feet)**. It is a demanding, deeply rewarding day-hike that showcases four distinct ecological zones.
+With two or three days you gain height slowly, see the sunset from the meadow, and reach the pass in the calm of the morning.
 
-### Stage 1: Rumsu Village to the Sterling Forest Clearing (2,600m)
-- **Distance**: 2.5 km | **Time**: 1 to 1.5 hours
-- **Terrain**: Gently climbing earthen path with stone steps, winding through dense, ancient deodar and brown oak groves.
-- **The Experience**: You begin under the deep shade of old-growth conifers whose trunks measure over two meters in diameter. In early morning, sunlight filters through the pine boughs in dramatic golden shafts. You will pass natural mountain springs where cold, mineral-rich water bubbles out of stone spouts. Keep an ear out for the distinctive call of the Himalayan monal (Himachal's state bird) and the chatter of black-headed jays.
-- **Rest Point**: Sterling is a serene grassy opening ringed by colossal cedar trees, often used by local herders as a grazing camp.
+## What to carry
 
-### Stage 2: The Rhododendron Forest to Chaklani Meadow (3,150m)
-- **Distance**: 3.5 km | **Time**: 2 to 2.5 hours
-- **Terrain**: Steeper, switchbacking trail through mixed birch and rhododendron forests, emerging onto wide, open sub-alpine grasslands.
-- **The Experience**: As you climb past 2,800 meters, the deodar trees yield to gnarled Himalayan birch (*bhojpatra*) and dense thickets of pink and white rhododendron. By the time you reach Chaklani, the trees drop away entirely.
-- **The View from Chaklani**: You are suddenly standing on a vast amphitheater of undulating alpine turf. Looking west across the Beas chasm, the snow-draped jagged horns of the Solang Valley and the Dhauladhar Range rise into sharp relief. During summer and autumn, Gaddi shepherds live in low, mortarless slate shelters here, accompanied by their fierce, collared Himalayan sheepdogs.
+- Two litres of water each, and a way to treat more. There is little above Chaklani
+- Boots with grip
+- A fleece, a windproof and waterproof jacket, a hat and gloves
+- Sunglasses and sunscreen
+- A packed lunch and extra snacks
+- A head torch, even on a day walk
+- A small first-aid kit and your own medicines
+- A bag to bring all your rubbish down
 
-### Stage 3: The Alpine Ridge to Chandrakhani Crest (3,660m)
-- **Distance**: 1.5 km | **Time**: 1 to 1.5 hours
-- **Terrain**: Rocky, wind-swept ridgeline trail across broken shale, dwarf juniper bushes, and high-altitude scree.
-- **The Experience**: The final climb follows the spine of the ridge. With every step, the horizon widens exponentially. The air is visibly thinner and carries the dry, icy scent of the glaciers.
-- **The Summit Panorama**: Reaching the prayer-flagged cairn at 3,660 meters delivers an unforgettable visual crescendo. To the north and east loom the colossal, glaciated pyramids of **Deo Tibba (6,001m)** and **Indrasan (6,221m)**, glistening with hanging seracs and blue ice. Directly below you to the southeast lies the deep, mysterious, isolated gorge of Malana. Beyond stretch the endless, razor-sharp serrations of the Parvati Valley.
+## Staying safe
 
----
+**Altitude.** Headache, nausea and dizziness are warnings. Stop climbing. If they get worse, go down at once.
 
-## Seasonal Guide: When to Walk the Trail
+**Weather.** Cloud often builds after midday, and the ridge is no place for a thunderstorm.
 
-The character of Chandrakhani Pass changes dramatically with the turn of the seasons. Depending on your appetite for adventure, choose your window wisely:
+**Guide.** The forest path is clear, but the ridge is easy to lose in mist. We can put you in touch with a guide from the village.
 
-### Spring & Early Summer (May to June): Wildflowers & High Snow
-- **Trail Conditions**: Snow bridges linger in the shaded gullies above 3,000 meters. As the snow melts, Chaklani meadow turns into an iridescent carpet of alpine buttercups, purple primulas, and wild anemones.
-- **Weather**: Mild daytime temperatures (15°C to 18°C on lower trails; 5°C to 8°C at the pass).
-- **Verdict**: Ideal for photographers who love the contrast of lush green pastures against dramatic white snow peaks.
+**Tell someone.** Leave your route and return time with your host. Do not count on a phone signal above the forest.
 
-### Autumn (September to November): Crystalline Skies & Golden Grass
-- **Trail Conditions**: The entire trail is bone-dry and stable. The monsoon clouds have cleared completely, leaving the atmosphere with near-infinite visibility. The alpine grasses at Chaklani turn an incandescent shade of amber gold.
-- **Weather**: Crisp, sharp, and invigorating. Temperatures at the pass can hover near freezing, with brisk summit winds.
-- **Verdict**: The single finest season for trekking. The line-of-sight to the 6,000m peaks is flawless, with zero haze and stable weather.
+## Can I cross to Malana?
 
-### Winter (December to April): The Realm of Snowshoes & Frost
-- **Trail Conditions**: Deep snow envelopes the trail starting from just above Rumsu village. Reaching the pass requires winter mountaineering gear, gaiters, and crampons.
-- **Verdict**: Unless accompanied by a certified alpine winter mountaineer, casual day-hikers should turn around at Sterling clearing (2,600m), which offers a winter wonderland hike without objective avalanche risk.
+The path does go over to Malana, and it is a steep, long descent. Malana has strict rules for visitors about what you may touch and where you may go, and access can change. Do it only with a guide who knows the village.
 
----
+## Rumsu before you go
 
-## Practical Hiking Guide: Logistics, Trailhead & Gear
+Spend a day in the village first. It will help you get used to the height. There are kathkuni houses, and a carved wooden temple at the centre. Look from outside, do not touch the walls or pillars, and ask before taking a photograph.
 
-A day-hike to 3,660 meters demands preparation and respect for mountain weather. Use this checklist to plan your trek:
+## Questions people ask
 
-### How to Reach the Trailhead
-- **Basecamp**: Stay at House of Hulda in Rumsu. Starting your trek from our doorstep allows you to begin walking at 6:30 AM without needing to arrange early morning mountain transport.
-- **Access to Rumsu**: From Delhi or Chandigarh, take the overnight bus to Patlikuhl, then a 20-minute taxi up through Naggar to Rumsu village. If arriving via Bhuntar Airport, the private cab drive takes about 75 minutes.
+### Is the Chandrakhani trek good for beginners?
 
-### What to Pack in Your Daypack
-- **Water & Electrolytes**: Carry at least 2 liters of water per person. There are reliable natural springs between Rumsu and Sterling, but water sources dry up on the high ridge past Chaklani.
-- **Footwear**: Sturdy hiking boots or trail running shoes with aggressive Vibram-style lugged soles. The shale along the upper ridge requires good ankle support and grip.
-- **Layering System**: High-altitude weather shifts quickly. Pack a lightweight fleece mid-layer, a windproof and waterproof hooded shell jacket, lightweight gloves, and a UV-rated sun hat.
-- **Sun Protection**: UV radiation at 3,660m is intense. Pack polarized sunglasses (category 3 or 4) and mineral sunscreen (SPF 50+).
-- **Trail Nourishment**: Pack energy-dense trail snacks—almonds, dried figs, energy bars, and crisp local orchard apples from our kitchen.
+Over three days with a guide, a fit beginner can manage. In one day, no.
 
-### Altitude Preparation & Acclimatization Strategy
-- **Pacing Over Speed**: Climbing 1,480 vertical meters in a single morning is a serious athletic endeavor. Maintain a steady, rhythmic "mountaineer's pace"—a slow, measured cadence that allows you to breathe comfortably without gasping.
-- **Acclimatization Days**: Do not attempt Chandrakhani on your first day in the valley. Spend your first day relaxing at House of Hulda at 2,180m, wandering the quiet orchard paths or visiting the [Roerich Art Gallery and Naggar Castle](/naggar). This lets your blood chemistry adjust naturally to the lower partial pressure of oxygen.
-- **Turnaround Time**: Establish a strict turnaround deadline. If you have not reached the pass by 1:30 PM, turn back regardless of how close you feel. Mountain weather often clouds over in the late afternoon, and you will want to be safely below the tree line well before dusk.
+### Do I need a permit?
 
----
+Rules change. Ask your guide, or check with the forest department in Kullu, before you go.
 
-## Frequently Asked Questions
+### How do I reach the start?
 
-### Can Chandrakhani Pass be completed as a single-day hike from Rumsu?
-Yes. Fit hikers who begin early (by 6:30 AM to 7:00 AM) can reach the pass in 4 to 5 hours, spend 45 minutes soaking in the summit panorama, and descend back to Rumsu village in 3 to 4 hours, arriving before sundown.
+Take a taxi from Patlikuhl or Naggar up to Rumsu. From Bhuntar airport, allow 1 to 1.5 hours.
 
-### Do I need a local trekking guide?
-For first-time mountain hikers, hiring a local village guide from Rumsu is strongly recommended. While the trail through the forest is relatively well-defined, navigating the ridge above Chaklani when afternoon mist rolls in can be disorienting. Our team at House of Hulda can arrange an experienced local guide from our village family.
+### Is there an easier walk?
 
-### Can I cross over Chandrakhani Pass to visit the village of Malana?
-Historically, this trail was the ancient trade route connecting the Kullu Valley to Malana. It is possible to trek across the pass and descend into Malana (an additional 3 to 4 hours from the pass). However, Malana is an exceptionally orthodox cultural community with very strict rules regarding outside visitors. Most travelers prefer doing a round-trip day hike back to the comfortable warmth of Rumsu.
+Yes. Rumsu to Sterling and back takes about half a day, and is forest almost all the way.
 
-### Is the trail suitable for children or older travelers?
-The full summit hike to 3,660 meters is physically demanding. However, the first section—walking from House of Hulda up to Sterling forest clearing (2,600m)—is a gentle, safe, and utterly magical 2-hour forest walk suitable for families, children, and casual wanderers.
+## Sleep at the trailhead
 
-### Are there food stalls or teashops along the trail?
-During peak summer (May and June), seasonal shepherd teashops may operate at Sterling and Chaklani. However, they are not guaranteed. Always carry your own water, lunch, and energy provisions packed fresh from our kitchen.
-
----
-
-## Return to the Fireside at House of Hulda
-
-There is no physical feeling quite like unlacing your dusty hiking boots after seven hours on an alpine trail, stepping into warm woolen socks, and letting the fatigue wash over you inside a quiet Kathkuni sanctuary.
-
-At House of Hulda, your post-trek sanctuary is ready the moment you walk back into the village:
-- **Warm Comfort**: Hot showers, comfortable beds fitted with heated blankets, and the scent of seasoned deodar wood in our [heritage rooms and attic loft](/stay).
-- **Nourishing Mountain Feasts**: Sit by the wood-burning bukhari stove in [The Hulda Café](/cafe) as our kitchen serves steaming bowls of local lentil soup, freshly made walnut-and-poppy-seed siddu drizzled with warm mountain ghee, and slow-simmered Pahadi rajma with red rice.
-- **Complete Rejuvenation**: Sleep deeply in thick stone rooms that muffle every sound, waking up to the morning sunlight pouring across the snowpeaks you conquered the day before.
-
-Ready to trace the footsteps of the Eighteen Gods? [Reserve your room at House of Hulda](/book) and start planning your high-altitude alpine journey.
+House of Hulda is in Rumsu, so you can start walking from the door. [Book a room](/book) for the night before and the night after, and [tell us your plan on WhatsApp](https://wa.me/918284008838) so we can help with a guide and a packed lunch.
