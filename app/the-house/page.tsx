@@ -8,9 +8,9 @@ import { breadcrumbJsonLd, SITE } from "@/lib/schema";
 export const viewport = paperViewport;
 
 export const metadata: Metadata = {
-  title: "The House — Indigenous Kath-kuni Himalayan Architecture",
+  title: "The House: A Kath-kuni Home in Deodar and Stone",
   description:
-    "Explore the craft of House of Hulda in Rumsu, Naggar. Built with century-old deodar timber, hand-quarried slate, and interlocking kath-kuni dry masonry without nails or cement.",
+    "Explore the craft of House of Hulda in Rumsu, Naggar. How a kath-kuni house is made from deodar, dry stone, wool, fire and light, without nails or cement.",
   alternates: { canonical: "/the-house" },
   openGraph: {
     title: "The House — House of Hulda",
@@ -46,12 +46,12 @@ const CHAPTERS: MaterialChapter[] = [
     native: "Cedrus deodara · Timber of the Gods",
     subtitle: "A tree that has weathered centuries before becoming a beam.",
     specs: [
-      { label: "Origin", value: "Fallen windfall from upper Naggar forests" },
+      { label: "Origin", value: "The forests of the Kullu valley" },
       { label: "Property", value: "Natural oleoresin, fungal and pest resistant" },
       { label: "Aroma", value: "Warm aromatic cedar note in dry heat" },
     ],
     prose: [
-      "In the Kullu valley, deodar is not treated as mere timber; it is revered as devdaru, the wood of the gods. The beams carrying House of Hulda were sourced from mature, naturally fallen logs.",
+      "In the Kullu valley, deodar is not treated as mere timber; it is revered as devdaru, the wood of the gods. It carries the floors, the balconies and the roof of House of Hulda.",
       "The wood breathes with the mountain humidity. As winter sets in and temperatures dip below freezing, the deodar contracts tightly around the stones, locking the structure against Himalayan blizzards. In warm weather, it releases a subtle, grounding fragrance that perfumes every room.",
     ],
     image: "/images/artisan/deodar.jpg",
@@ -64,12 +64,12 @@ const CHAPTERS: MaterialChapter[] = [
     subtitle: "The immense thermal sponge of the foundation.",
     specs: [
       { label: "Masonry", value: "Hand-dressed metamorphic stone" },
-      { label: "Thermal Mass", value: "Retains daytime heat for 10–14 hours" },
+      { label: "Thermal Mass", value: "Slow to warm, slow to cool" },
       { label: "Foundation", value: "Directly anchored into hillside bedrock" },
     ],
     prose: [
       "Every stone was split by hand along its natural cleavage planes. The lower plinth of House of Hulda is built entirely of dry stone masonry—no cement, no slurry, no modern adhesives.",
-      "The massive two-foot-thick walls act as a natural thermal battery. During the bright, clear Himalayan days, the dark slate absorbs solar radiation. Long after the sun dips behind the ridge at 17:00, the stones gently release their stored warmth into the living quarters.",
+      "The massive two-foot-thick walls act as a natural thermal battery. During the bright, clear Himalayan days, the dark slate absorbs solar radiation. After the sun has gone behind the ridge, the stones gently release their stored warmth into the living quarters.",
     ],
     image: "/images/room-rustic.jpg",
     caption: "Dry-stone interior wall hand-plastered with clay, straw, and cow-dung wash.",
@@ -78,15 +78,15 @@ const CHAPTERS: MaterialChapter[] = [
     num: "03",
     title: "Kath-kuni",
     native: "Interlocking Corner Architecture",
-    subtitle: "Built without iron nails to dance with earthquakes.",
+    subtitle: "Corners that lock together without iron nails.",
     specs: [
       { label: "Technique", value: "Alternating double-timber courses with stone infill" },
       { label: "Fasteners", value: "Wooden dowels (maan) — zero steel nails" },
-      { label: "Seismic Resilience", value: "Elastic joint dissipation (Grade V safe)" },
+      { label: "In an earthquake", value: "Dry joints can shift and settle" },
     ],
     prose: [
-      "Kath-kuni literally translates to 'wood corner' (kath = wood, kuni = corner). It is the indigenous earthquake-resistant vernacular architecture that has kept Kullu's temples and homesteads standing through centuries of tectonic shifts.",
-      "Two parallel wooden beams are laid horizontally, followed by cross-beams that interlock at right angles using lap joints. The empty cavities are hand-packed with stone rubble. Because no rigid mortar is used, the entire building acts like an elastic basket during tremors, dissipating kinetic energy harmlessly through friction.",
+      "Kath-kuni literally translates to 'wood corner' (kath = wood, kuni = corner). It is the old way of building in Kullu, widely credited with helping the valley's temples and houses come through centuries of earthquakes.",
+      "Two parallel wooden beams are laid horizontally, followed by cross-beams that interlock at right angles using lap joints. The empty cavities are hand-packed with stone rubble. Because no rigid mortar is used, the joints can move a little when the ground shakes, and friction between the stones takes up some of the energy.",
     ],
     image: "/images/arrival-golden-hour.jpg",
     caption: "The corner joinery of House of Hulda at golden hour, showing alternating cedar and stone.",
@@ -120,7 +120,7 @@ const CHAPTERS: MaterialChapter[] = [
     ],
     prose: [
       "Mountain beds require real weight. Every blanket at House of Hulda is an authentic Himachali pattu, sheared from local high-altitude sheep that graze above the treeline in summer.",
-      "Woven on ancestral wooden looms by women in Rumsu and Naggar, the wool retains its natural lanolin. It blocks cold drafts completely while allowing the body to breathe, ensuring deep, uninterrupted sleep even when the temperature drops to -8°C.",
+      "Woven on ancestral wooden looms by women in Rumsu and Naggar, the wool retains its natural lanolin. It blocks cold drafts completely while allowing the body to breathe, which is what you want on a freezing night.",
     ],
     image: "/images/artisan/shawl.jpg",
     caption: "Hand-spun mountain pattu blanket with traditional valley geometric borders.",
@@ -136,8 +136,8 @@ const CHAPTERS: MaterialChapter[] = [
       { label: "Night Illumination", value: "Low-kelvin warm lanterns protecting night vision" },
     ],
     prose: [
-      "House of Hulda is oriented precisely along the sun's winter arc. The first morning light crests the eastern ridge and pours into the bedrooms by 07:10, warming the mud plaster and greeting early risers.",
-      "By evening, recessed windows frame the glowing violet silhouette of the Dhauladhar range. At night, we keep electric lighting discreet and amber-toned, ensuring that when you step onto the terrace, your eyes are already adjusted to the cosmic sweep of the Milky Way.",
+      "House of Hulda is oriented precisely along the sun's winter arc. The first morning light crests the eastern ridge and pours into the bedrooms, warming the mud plaster and greeting early risers.",
+      "By evening, recessed windows frame the violet outline of the peaks across the valley. At night, we keep electric lighting discreet and amber-toned, ensuring that when you step onto the terrace, your eyes are already adjusted to the cosmic sweep of the Milky Way.",
     ],
     image: "/images/orchard-golden.jpg",
     caption: "Morning light breaking through the apple orchard and illuminating the timber deck.",
@@ -208,8 +208,8 @@ export default function TheHousePage() {
             <div className="font-display text-lg font-medium text-bark mt-0.5">600mm Dry Stone</div>
           </div>
           <div>
-            <div className="text-[14px] text-deodar/80">Seismic Behavior</div>
-            <div className="font-display text-lg font-medium text-bark mt-0.5">Elastic Friction Joint</div>
+            <div className="text-[14px] text-deodar/80">In an earthquake</div>
+            <div className="font-display text-lg font-medium text-bark mt-0.5">Joints That Give</div>
           </div>
         </div>
       </section>

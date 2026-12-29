@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { Markdown } from "@/lib/markdown";
-import { getAllPosts, getPost } from "@/lib/blog";
+import { getAllPosts, getPost, getRelatedPosts } from "@/lib/blog";
 import { SITE, breadcrumbJsonLd, blogPostingJsonLd, faqJsonLd } from "@/lib/schema";
 
 interface Params {
@@ -32,13 +32,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: post.description,
       url: `${SITE.url}/blog/${post.slug}`,
       publishedTime: post.date,
-      modifiedTime: post.date,
-      authors: [post.author || SITE.name],
+      modifiedTime: post.updated,
+      authors: [SITE.name],
+      images: [{ url: post.image, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
+      images: [post.image],
     },
   };
 }
@@ -52,16 +54,15 @@ function formatDate(iso: string): string {
 }
 
 function extractFaqs(markdown: string): { q: string; a: string }[] {
-  const faqIndex = markdown.search(/## (?:Frequently Asked Questions|FAQs|FAQ)/i);
-  if (faqIndex === -1) return [];
-  const faqSection = markdown.slice(faqIndex);
+  const faqSection = markdown.split(/^## /m).find((s) => /^(?:Questions people ask|Frequently Asked Questions|FAQs?)\b/i.test(s));
+  if (!faqSection) return [];
   const questions: { q: string; a: string }[] = [];
   const regex = /###\s+([^\n]+)\n+([\s\S]*?)(?=(?:\n###\s+|\n##\s+|\n---\s*|$))/g;
   let match;
   while ((match = regex.exec(faqSection)) !== null) {
     const q = match[1].trim();
     const a = match[2]
-      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/\*{1,2}([^*]+)\*{1,2}/g, "$1")
       .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
       .replace(/\s*\n+\s*/g, " ")
       .trim();
@@ -83,8 +84,8 @@ export default async function BlogPostPage({ params }: Params) {
     title: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
-    author: post.author,
+    dateModified: post.updated,
+    image: `${SITE.url}${post.image}`,
     keywords: post.keywords,
     wordCount,
   });
@@ -97,6 +98,7 @@ export default async function BlogPostPage({ params }: Params) {
 
   const faqs = extractFaqs(post.body);
   const faqSchema = faqs.length > 0 ? faqJsonLd(faqs) : null;
+  const related = getRelatedPosts(post);
   const cleanBody = post.body.replace(/^#\s+[^\n]+\n+/, "");
 
   return (
@@ -111,7 +113,9 @@ export default async function BlogPostPage({ params }: Params) {
           ← The journal
         </Link>
         {post.date && (
-          <div className="mt-[24px] text-[14px] font-semibold text-clay">{formatDate(post.date)}</div>
+          <div className="mt-[24px] text-[14px] font-semibold text-clay">
+            {post.updated !== post.date ? `Updated ${formatDate(post.updated)}` : formatDate(post.date)}
+          </div>
         )}
         <h1 className="mt-[16px] mb-[20px] font-display text-[clamp(28px,4.2vw,46px)] font-medium leading-[1.14] text-bark">
           {post.title}
@@ -132,6 +136,19 @@ export default async function BlogPostPage({ params }: Params) {
             Reserve your stay
           </Link>
         </div>
+
+        <nav aria-label="Read next" className="mt-[56px] border-t border-bark/10 pt-[32px]">
+          <h2 className="font-display text-[26px] font-medium text-bark">Read next</h2>
+          <ul className="mt-[12px]">
+            {related.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/blog/${p.slug}`} className="block py-[10px] text-[16px] font-medium leading-snug text-clay underline-offset-4 hover:underline">
+                  {p.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </article>
     </PageShell>
   );

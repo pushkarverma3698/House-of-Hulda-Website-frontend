@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { SITE, lodgingBusinessJsonLd } from "@/lib/schema";
+import { SITE } from "@/lib/schema";
 import { CinematicExperience } from "@/components/film/CinematicExperience";
 
 export const metadata: Metadata = {
-  title: "House of Hulda — Heritage Homestay & Café in Naggar, Manali",
-  description:
-    "Stay in a century-old kathkuni stone-and-deodar home in Naggar, near Manali. Private rooms, an attic café, Himachali home-cooked meals & valley views at 2,000m. Book direct.",
+  title: { absolute: "House of Hulda Manali | Heritage Homestay & Café in Naggar" },
+  description: SITE.description,
   keywords: [
     "House of Hulda",
     "homestay in Naggar",
@@ -25,28 +24,17 @@ export const metadata: Metadata = {
     url: SITE.url,
     siteName: SITE.name,
     title: "House of Hulda Manali — Somewhere above the noise, a light is on.",
-    description:
-      "Stay in a century-old kathkuni stone-and-deodar home in Naggar, near Manali. Private rooms, an attic café, Himachali home-cooked meals & valley views at 2,000m.",
+    description: SITE.description,
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "House of Hulda at golden hour, Naggar, Manali" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "House of Hulda Manali — Heritage Homestay & Café in Naggar",
-    description:
-      "Stay in a century-old kathkuni stone-and-deodar home in Naggar, near Manali. Private rooms, an attic café, Himachali home-cooked meals & valley views at 2,000m.",
+    description: SITE.description,
     images: ["/og.jpg"],
   },
 };
 
 export default function Home() {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingBusinessJsonLd()) }}
-      />
-              <CinematicExperience />
-
-          </>
-  );
+  return <CinematicExperience />;
 }

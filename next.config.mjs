@@ -10,6 +10,16 @@ const nextConfig = {
       }
     ]
   },
+  async redirects() {
+    return [
+      {
+        // The post was renamed when its unmeasured sky rating was taken out.
+        source: '/blog/stargazing-bortle-class-1-naggar-ridge',
+        destination: '/blog/stargazing-naggar',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       {

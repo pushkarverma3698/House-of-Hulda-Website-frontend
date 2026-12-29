@@ -136,7 +136,7 @@ export const EIGHTEEN_GODS: readonly CelestialGod[] = [
     magnitude: 5.72,
     distanceLightYears: '2,730,000 ly',
     riseTimeLocal: '19:00',
-    observationNote: 'Faint sprawling face-on spiral visible through our 200mm refractor.',
+    observationNote: 'Faint face-on spiral. It needs a telescope and a very dark night.',
     lore: 'The ascetic who rested beside subterranean thermal waters as glaciers retreated.',
   },
   {
