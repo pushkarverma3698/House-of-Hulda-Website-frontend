@@ -1,6 +1,5 @@
 'use client'
 
-import { Suspense } from 'react'
 import { useRouter } from 'next/navigation'
 import { BookStay } from '@/components/booking/BookStay'
 import { CloseButton, Dialog } from '@/components/ui/Dialog'
@@ -17,9 +16,7 @@ export default function BookOverlay() {
             <span className="font-display text-[1.375rem]">House of Hulda</span>
             <CloseButton onClick={close} />
           </div>
-          <Suspense fallback={null}>
-            <BookStay />
-          </Suspense>
+          <BookStay />
         </div>
       )}
     </Dialog>

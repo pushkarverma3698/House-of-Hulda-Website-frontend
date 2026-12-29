@@ -1,85 +1,86 @@
 ---
-title: "Where to Stay in Naggar, Manali: A Kathkuni Heritage Homestay Above the Noise"
-description: "Discover House of Hulda, a stone-and-deodar Kathkuni heritage homestay in Naggar. Escape tourist crowds, find authentic Himachali hospitality, and slow down 2,000m above the valley."
+title: "Where to Stay in Naggar: Village, Castle Road or Rumsu?"
+description: "Which part of Naggar to stay in, who each area suits, and what a kathkuni homestay in Rumsu is like, with our room rates and who should stay somewhere else."
 slug: where-to-stay-naggar
 date: 2026-06-21
-keywords: "homestay in Naggar, Naggar Manali stay, heritage homestay Himachal, Kathkuni homestay, accommodation Naggar"
+updated: 2026-12-29
+image: /images/room-lantern.jpg
+topic: naggar
+keywords: "where to stay in Naggar, homestay in Naggar, Naggar homestay, Rumsu homestay, kathkuni homestay Himachal"
 author: "House of Hulda"
 ---
 
-# Where to Stay in Naggar, Manali: A Kathkuni Heritage Homestay Above the Noise
+**In short:** Stay near the castle if you want sights and cafés on foot. Stay in Rumsu, the village about 3 km above, if you want quiet, forest and old houses. House of Hulda is a kathkuni homestay in Rumsu with private rooms at ₹2,800 a night for two, breakfast included.
 
-Manali's main bazaar hums with tour buses, thaali restaurants, and souvenir shops. Twenty minutes up the mountain, in the village of Naggar, the air tastes different. Quieter. You hear birds. You see the valley drop away in folds of shadow and pine. This is where a real **homestay in Naggar** feels less like accommodation and more like a refuge.
+## Which part of Naggar?
 
-House of Hulda sits on a slope above Naggar village, built in the traditional Kathkuni style — stone and deodar wood, no cement, designed to breathe with the Himalayas' seismic moods. It's not a resort. It's someone's home that opens to thoughtful travelers: couples seeking silence, writers hunting focus, remote workers done with laptop-in-coffee-shop clichés, friend groups that want to cook together, slow travelers with time.
+| Area | Good for | Less good for |
+| :--- | :--- | :--- |
+| **Around Naggar Castle** | First visits, short stays, walking to the sights | Quiet at midday, when day trips arrive |
+| **Roerich road** | The gallery, tall trees, valley views | Anyone who dislikes steep roads |
+| **Rumsu** | Silence, forest walks, kathkuni houses, the Chandrakhani trail | Going out in the evening |
+| **Patlikuhl, by the river** | Early buses, a late arrival | The view and the village feel |
 
-## Why Naggar Over Manali Town
+## Naggar or Manali?
 
-The main town is loud. Packed. Tour operators, shawl vendors, the smell of diesel and grilled meat stacked into the narrow mall. Real Himachali life — orchards, temple bells, the hiss of wind through deodars — happens outside town.
+Stay in Manali for nightlife, shops and quick access to Solang and the Atal Tunnel. Stay in Naggar for quiet. They are about 22 km apart, 45 minutes to an hour, so you can sleep in one and visit the other.
 
-Naggar sits 2,000 meters up, 45 minutes (22 km) from Manali center but a world removed. The village itself hasn't been flattened by tourism. You'll find a few local cafés, the Roerich Art Gallery (quirk and history in a small stone house), Naggar Castle (walk through it, quick), and mostly: apple orchards, terraced fields, paths that lead to waterfalls nobody crowds. Houses cluster loosely. There's sky.
+## What it is like at House of Hulda
 
-If you book a **homestay in Naggar** instead of a Manali hotel room, you're choosing the slower version of the same mountains — same views, different quality of silence.
+The house is built the way this valley has always built, in stone and deodar without cement. Here is [how kathkuni works](/blog/kathkuni-architecture). It stands at about 2,180 m, with an apple orchard around it.
 
-## What Makes House of Hulda Different
+Upstairs is the attic café, with low seating, a stove and a view of the valley. Breakfast is included with every stay. The kitchen cooks Himachali food, vegetarian by default.
 
-It's a working example of Kathkuni architecture, the centuries-old stone-and-timber technique that makes buildings *move* with earthquakes instead of cracking. The walls are mud-plastered, the light comes from lanterns and the low Himalayan sun. Bedrooms have thick quilts, textiles from the region, a guitar in the corner of one. The attic café upstairs has ground seating, the kind of place you settle into at dawn with tea and stay for hours.
+There is fibre internet with power backup, and one room has a proper desk.
 
-There's no room-service breakfast. Instead, you eat communally: fresh bread from a tandoor, local honey, cheese, fruit from the orchard when it's in season. The kitchen serves Himachali food — rice and beans, potato rotli, pickles that have been made the same way for generations. Food doesn't arrive on a tray here. It's cooked while you watch.
+## Rooms and rates
 
-The space is built for quiet work. WiFi reaches the café and bedrooms. Solar panels power it. You can take a call in the attic with the valley below you, or sit in the apple orchard with a notebook. If you want community, there are other guests at breakfast. If you want solitude, the temple footpath starts behind the house.
+| Room | Sleeps | Rate a night |
+| :--- | :--- | :--- |
+| **Kathkuni Room** | 2 | ₹2,800 |
+| **Attic Loft** | up to 2 | ₹900 a guest |
+| **Creative Residency** | 1 or 2, five nights or more | ₹2,400, with breakfast and dinner |
+| **Whole House** | up to 6, two nights or more | ₹9,000 |
 
-## Private Rooms and Shared Spaces
+[See photos of each room](/stay).
 
-House of Hulda offers private bedrooms — **Kathkuni-built**, floor-mattress beds, mud walls, your own pace — and a larger attic space that sleeps groups or travelers who prefer company. A couple might book a private room for a week. A remote worker might rent the whole upstairs to use the café as an office. Four friends might take the attic and the kitchen and stay for ten days, cooking meals together, telling stories at night.
+## Who it suits
 
-Rates begin at **₹2,800 per night** for private rooms; groups and longer stays are negotiated. The vibe is honest: no hidden fees, no upsells, direct booking over WhatsApp to arrange your exact needs.
+- **Couples** who want a few quiet days
+- **Writers and remote workers** with something to finish
+- **Families and friends,** up to six, who take the whole house
+- **Walkers** heading for Chandrakhani
 
-## The Nearness of Everything That Matters
+## Who should stay somewhere else
 
-From your room, you're walking distance from:
+- You want room service, a gym or a television
+- Steep paths and stairs are a problem for you. Ask us first, and we will describe the way in
+- You want restaurants within a few steps at night
 
-- **Roerich Art Gallery**: A painter's collection of Himalayan art and Russian mysticism in a small stone building. An hour inside rewires your understanding of color and light.
-- **Naggar Castle**: 20-minute walk. Built in the 16th century, it's a tangle of stone rooms, views, and local history.
-- **Waterfall trails**: The hidden waterfalls that feed the village — found by asking locals or following the sound of water.
-- **Apple orchards**: Naggar grows apples that taste like apples. Walk through the orchards in early morning or sunset, talk to farmers, buy fruit warm from the tree.
-- **Solang Valley**: 35 km away, for paragliding or trekking if you want a day that's slightly less quiet.
-- **Manali town**: Close enough for a market run or a restaurant you missed, far enough that you don't have to.
+## What to ask any homestay before you book
 
-## Who Stays Here, and Why
+1. Is breakfast included, and what does dinner cost?
+2. Is the bathroom private?
+3. Can a car reach the door, and what happens in snow?
+4. How are the rooms heated?
+5. What is the internet speed this week?
 
-A writer from Delhi booked a private room in March and extended it three times. She'd lost focus in her city apartment; the attic café and the silence gave it back.
+Ask us the same five. [We answer on WhatsApp](https://wa.me/918284008838).
 
-A remote team from Bangalore rented the attic for a week, held their daily standup in the café with espresso, and worked half the day, explored half the day. One of them called it a "workation that actually works."
+## Questions people ask
 
-Couples come for their quiet anniversaries. Solo travelers come to learn cooking. Friend groups come because the kitchen is communal and the sleeping is flexible — some nights everyone's in the attic talking, some nights people slip to private rooms to sleep.
+### How many nights should I stay in Naggar?
 
-The pattern: people come to *stay*, not to *see*. They're not checking a box on a tourism list. They're resting, working, cooking, sitting with the Himalayas, talking to other humans without a schedule.
+Two for the sights. Three or four if you want to walk, trek or do nothing at all.
 
-## How to Book
+### Do I need a car?
 
-Rooms at House of Hulda fill up — especially spring and autumn — because there are very few like it. To reserve your stay in Naggar, reach out directly:
+No, but Rumsu is uphill from Naggar. Take a taxi up and walk down.
 
-**WhatsApp: +91 82840 08838**  
-**Email: houseofhuldamanali@gmail.com**  
-**Website: https://houseofhuldamanali.com**
+### When is Naggar busiest?
 
-Mention your dates, whether you want a private room or to join a group, and what you're seeking — rest, work, a creative project, time with friends. The House of Hulda family will tell you what's available and answer what matters: water temperature, WiFi strength, quiet hours, what's cooking that week.
+May and June, the October holidays, and the days around Christmas and New Year. Book early for those. For weather, see [the best time to visit](/blog/naggar-seasons-apple-harvest-winter-snow).
 
-For **workation packages** and group bookings, discuss those directly — custom arrangements are the norm here.
+## Book direct
 
-## A Last Word
-
-A **homestay in Naggar** isn't for everyone. If you want a gym, a 24-hour room-service menu, or entertainment staff, Manali's resorts exist for exactly that. But if you want to feel the Kathkuni walls around you while you sip tea, if you want a kitchen that smells like cardamom and turmeric, if silence and honest hospitality sound like luxury — come to House of Hulda.
-
-The mountains don't require much of you. Neither do we.
-
----
-
-## More Reading
-
-- [The House of Hulda Café: Himachali Home Cooking and Communal Breakfasts in the Orchard](/blog/hulda-cafe-himachali-food/)
-- [What Is Kathkuni Architecture? Staying in a Stone-and-Deodar Himalayan Home](/blog/kathkuni-architecture/)
-- [A Workation in the Himalayas: Slow Days, Fast WiFi, and an Attic Café in Naggar](/blog/workation-himalayas/)
-
-**Ready to book your escape?** [Reserve directly online](/book) or [WhatsApp House of Hulda](https://wa.me/918284008838) to check current availability.
+[Choose a room and dates](/book) and send the request on WhatsApp. The host replies to confirm, and you pay nothing at that point.

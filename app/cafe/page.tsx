@@ -4,12 +4,14 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { EditorialHero } from "@/components/editorial/EditorialHero";
 import { PhotoBand } from "@/components/editorial/PhotoBand";
+import { Faq } from "@/components/editorial/Faq";
+import { CAFE_FAQ } from "@/content/faqs";
 import { breadcrumbJsonLd, SITE } from "@/lib/schema";
 
 export const viewport = paperViewport;
 
 export const metadata: Metadata = {
-  title: "The Hulda Café & Table — Himachali Home Cooking in Naggar",
+  title: "Café in Naggar: Himachali Home Cooking",
   description:
     "A daytime attic café and a communal table at House of Hulda, Naggar. Himachali home-cooked thalis, mountain breakfasts, fresh coffee and slow afternoons with a valley view.",
   alternates: { canonical: "/cafe" },
@@ -82,9 +84,14 @@ export default function CafePage() {
           ))}
         </div>
         <p className="mt-[28px] max-w-[60ch] text-[13px] leading-[1.7] text-deodar/80">
-          Meals are home-cooked to the day&apos;s catch from the garden and market, so the table
+          Meals are cooked from what the garden and market have that day, so the table
           changes with the season. Tell us about dietary needs when you book — we cook around them.
         </p>
+      </section>
+
+      <section className="mx-auto mt-[clamp(60px,11vh,120px)] max-w-[860px] px-[clamp(20px,5vw,56px)]">
+        <h2 className="mb-[28px] font-display text-[clamp(26px,3.4vw,40px)] font-medium text-bark">Before you come up</h2>
+        <Faq items={CAFE_FAQ} />
       </section>
 
       {/* CTA */}

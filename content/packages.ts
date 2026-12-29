@@ -4,18 +4,19 @@
  * in Naggar — private rooms, a shared attic-loft, the whole home for groups,
  * and a longer creative/workation residency.
  *
- * ⚠️ Rates below are PLACEHOLDERS marked TODO[rate] — set the real tariff before
- * launch. This is the seed the booking flow + any future channel-manager reads.
+ * Rates and minimum nights come from content/rooms.ts; change them there.
  */
 
-export type MoodId = "room" | "loft" | "home" | "residency";
+import { roomById, type RoomId } from "@/content/rooms";
+
+export type MoodId = RoomId;
 
 export interface Package {
   id: MoodId;
   name: string;
   tag: string;
   blurb: string;
-  /** indicative per-night rate in INR — TODO[rate]: set real tariff */
+  /** per-night rate in INR, from content/rooms.ts */
   rate: number;
   /** unit the rate is charged in, shown to the guest */
   rateUnit: "room" | "bed" | "home";
@@ -35,9 +36,9 @@ export const PACKAGES: Record<MoodId, Package> = {
     tag: "Mud walls, lantern light",
     blurb:
       "Your own kathkuni room — hand-plastered walls, deodar beams, a warm lantern, and a bed dressed in Himachali wool. The valley wakes you; the café is one floor up.",
-    rate: 2800,
+    rate: roomById("room").rate,
     rateUnit: "room",
-    minNights: 1,
+    minNights: roomById("room").minNights,
     inclusions: ["Private room", "Himachali breakfast", "Café & orchard", "Hot water"],
     label: "Warm lantern light, mud & deodar, a guitar in the corner",
     accent: [217, 154, 78],
@@ -49,9 +50,9 @@ export const PACKAGES: Record<MoodId, Package> = {
     tag: "A bed in the café loft",
     blurb:
       "A single bed under the eaves in our top-floor café-loft — for the solo wanderer and the easy-going group. Hippie floor-seating by day, soft lamplight by night, the orchard through the window.",
-    rate: 900,
+    rate: roomById("loft").rate,
     rateUnit: "bed",
-    minNights: 1,
+    minNights: roomById("loft").minNights,
     inclusions: ["Loft bed", "Shared bath", "Communal breakfast", "Café & bonfire"],
     label: "The attic café — ground cushions, low tables, apple trees outside",
     accent: [111, 147, 160],
@@ -62,10 +63,10 @@ export const PACKAGES: Record<MoodId, Package> = {
     name: "The Whole Home",
     tag: "For your people",
     blurb:
-      "Take the entire kathkuni house — both rooms, the loft, the café, the orchard, the bonfire. Built for families, friends and trip groups who want the mountain to themselves.",
-    rate: 9000,
+      "Take the entire kathkuni house — every room, the loft, the café, the orchard, the bonfire. Built for families, friends and trip groups who want the mountain to themselves.",
+    rate: roomById("home").rate,
     rateUnit: "home",
-    minNights: 2,
+    minNights: roomById("home").minNights,
     inclusions: ["Whole house", "Group meals", "Café & orchard", "Bonfire & stargazing"],
     label: "The full house — firelight, a long table, the valley below",
     accent: [194, 96, 58],
@@ -77,9 +78,9 @@ export const PACKAGES: Record<MoodId, Package> = {
     tag: "Work soft, stay long",
     blurb:
       "A slower, longer stay for makers, writers and remote workers. A quiet corner to work, fibre wifi, the café for breaks, and days that empty out so the page can fill.",
-    rate: 2400,
+    rate: roomById("residency").rate,
     rateUnit: "room",
-    minNights: 5,
+    minNights: roomById("residency").minNights,
     inclusions: ["Private room", "Work corner + wifi", "Half board", "Café & orchard"],
     label: "A desk by the window, books, the orchard beyond",
     accent: [156, 111, 158],
