@@ -76,7 +76,7 @@ export function CinematicExperience() {
                   <br />
                   at Rumsu.
                 </h1>
-                <p className="lede">A century-old house of stone and deodar, 2,180 metres up.</p>
+                <p className="lede">A kathkuni house of stone and deodar, 2,180 metres up.</p>
                 <div className="beat-actions">
                   <Link href="/book" scroll={false} className="btn btn-lamp">
                     Reserve your stay

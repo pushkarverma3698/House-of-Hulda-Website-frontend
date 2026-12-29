@@ -68,9 +68,6 @@ export function PageShell({ children }: { children: React.ReactNode }) {
               <a href={BUSINESS.social.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center transition-colors hover:text-amber">
                 Instagram
               </a>
-              <a href={BUSINESS.social.airbnb} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center transition-colors hover:text-amber">
-                Airbnb
-              </a>
             </div>
             <Link
               href="/book"

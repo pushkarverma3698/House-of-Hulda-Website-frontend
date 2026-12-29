@@ -1,91 +1,24 @@
 'use client'
 
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { Suspense, useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Image from 'next/image'
 import { track } from '@/lib/analytics'
 import { isDate, readableDate, todayAtHouse } from '@/lib/dates'
 import { whatsappLink } from '@/lib/site-config'
-
-interface Room {
-  id: string
-  name: string
-  meta: string
-  rate: number
-  unit: string
-  perGuest?: boolean
-  minNights: number
-  maxGuests: number
-  image: string
-  description: string
-  includes: string[]
-}
-
-const ROOMS: Room[] = [
-  {
-    id: 'home',
-    name: 'The Whole House',
-    meta: 'Up to 6 guests, 3 bedrooms, 2 baths',
-    rate: 9000,
-    unit: 'a night',
-    minNights: 2,
-    maxGuests: 6,
-    image: '/images/arrival-golden-hour.jpg',
-    description: 'The whole kathkuni house and its grounds, for a family or a group of friends. Nobody else is staying.',
-    includes: ['Himachali breakfast', 'Attic café and wood stove', 'Bonfire in the orchard', 'Help from the host and cook'],
-  },
-  {
-    id: 'room',
-    name: 'The Kathkuni Room',
-    meta: '2 guests, king bed, own bath',
-    rate: 2800,
-    unit: 'a night',
-    minNights: 1,
-    maxGuests: 2,
-    image: '/images/room-lantern.jpg',
-    description: 'Mud-plastered walls, deodar beams and hand-woven wool on the bed. The window looks over Rumsu.',
-    includes: ['Himachali breakfast', 'Hot water', 'Valley and pine forest view', 'Attic café and library by day'],
-  },
-  {
-    id: 'loft',
-    name: 'The Attic Loft',
-    meta: '1 or 2 guests, shared bath',
-    rate: 900,
-    unit: 'a guest, a night',
-    perGuest: true,
-    minNights: 1,
-    maxGuests: 2,
-    image: '/images/cafe-attic.jpg',
-    description: 'A bed under the deodar rafters, in the café at the top of the house. Good for a walker travelling alone.',
-    includes: ['Tea and a light breakfast', 'Skylight over the bed', 'Wifi', 'Shared bonfire'],
-  },
-  {
-    id: 'residency',
-    name: 'Creative Residency',
-    meta: '1 or 2 guests, desk, 5 nights or more',
-    rate: 2400,
-    unit: 'a night',
-    minNights: 5,
-    maxGuests: 2,
-    image: '/images/workation-desk.jpg',
-    description: 'A private room with a solid timber desk, for people who came to finish something.',
-    includes: ['Breakfast and dinner', 'Fibre internet with power backup', 'Tea and coffee all day', 'Quiet places to work in the orchard'],
-  },
-]
+import { ROOMS, rupees } from '@/content/rooms'
 
 const EXTRAS = [
-  { id: 'stargazing', name: 'Guided stargazing with a telescope', price: 500 },
+  { id: 'stargazing', name: 'Guided stargazing session', price: 500 },
   { id: 'walk', name: 'Two-hour kathkuni walk with a village elder', price: 600 },
   { id: 'siddu', name: 'Fresh siddu and walnut ghee tasting', price: 400 },
   { id: 'shuttle', name: 'Jeep transfer from Naggar Castle', price: 800 },
 ]
 
-const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
 export function BookStay() {
-  const params = useSearchParams()
-  const [roomId, setRoomId] = useState('home')
+  const [roomId, setRoomId] = useState<string>('home')
   const [arrival, setArrival] = useState('')
   const [today, setToday] = useState('')
   const [wantNights, setNights] = useState(2)
@@ -94,14 +27,12 @@ export function BookStay() {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
 
-  useEffect(() => {
-    const askedRoom = params.get('room')
+  const applyAsked = useCallback((askedRoom: string | null, askedDate: string | null) => {
     if (ROOMS.some((r) => r.id === askedRoom)) setRoomId(askedRoom as string)
-    const askedDate = params.get('date')
     const now = todayAtHouse()
     setToday(now)
     setArrival((was) => (isDate(askedDate) && askedDate >= now ? askedDate : was || now))
-  }, [params])
+  }, [])
 
   const room = ROOMS.find((r) => r.id === roomId) ?? ROOMS[0]
   // The room decides the limits, so switching rooms can never leave an impossible stay.
@@ -137,6 +68,9 @@ export function BookStay() {
 
   return (
     <form onSubmit={send} className="mx-auto max-w-6xl px-6 pt-8 md:px-10 md:pt-14 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-16">
+      <Suspense fallback={null}>
+        <AskedInUrl onAsked={applyAsked} />
+      </Suspense>
       <div>
         <h1 className="display-2">
           Reserve <em>your stay.</em>
@@ -272,6 +206,17 @@ export function BookStay() {
       </div>
     </form>
   )
+}
+
+/**
+ * Reads ?room= and ?date=. It sits alone behind Suspense because useSearchParams
+ * drops everything up to the nearest boundary from the static HTML; around the
+ * whole form, that left search engines an empty page.
+ */
+function AskedInUrl({ onAsked }: { onAsked: (room: string | null, date: string | null) => void }) {
+  const params = useSearchParams()
+  useEffect(() => onAsked(params.get('room'), params.get('date')), [params, onAsked])
+  return null
 }
 
 function Group({ title, children }: { title: string; children: ReactNode }) {

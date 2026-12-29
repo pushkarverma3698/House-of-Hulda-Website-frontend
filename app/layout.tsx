@@ -24,7 +24,7 @@ const mulish = Mulish({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "House of Hulda — Heritage Homestay & Café in Naggar, Manali",
+    default: "House of Hulda Manali | Heritage Homestay & Café in Naggar",
     template: "%s · House of Hulda Manali",
   },
   description: SITE.description,

@@ -6,15 +6,16 @@ import { PageShell } from "@/components/layout/PageShell";
 import { EditorialHero } from "@/components/editorial/EditorialHero";
 import { DayAtHulda } from "@/components/editorial/DayAtHulda";
 import { PACKAGES, MOOD_ORDER, formatINR } from "@/content/packages";
-import { breadcrumbJsonLd, faqJsonLd, SITE } from "@/lib/schema";
-import { COMMON_FAQ } from "@/lib/site-config";
+import { breadcrumbJsonLd, SITE } from "@/lib/schema";
+import { Faq } from "@/components/editorial/Faq";
+import { STAY_FAQ } from "@/content/faqs";
 
 export const viewport = paperViewport;
 
 export const metadata: Metadata = {
-  title: "Where to Stay — Private Rooms, Attic Loft & Whole-Home in Naggar",
+  title: "Homestay in Naggar: Rooms, Attic Loft & Whole House",
   description:
-    "Stay at House of Hulda, a kathkuni stone-and-deodar heritage homestay in Naggar, near Manali. Choose a private room, a bed in the attic café-loft, the whole home, or a long creative residency.",
+    "See rooms and rates at House of Hulda, a kathkuni heritage homestay in Naggar, 22 km from Manali. Private rooms, an attic loft or the whole house for 6, breakfast included.",
   alternates: { canonical: "/stay" },
   openGraph: {
     title: "Where to Stay — House of Hulda",
@@ -73,14 +74,13 @@ export default function StayPage() {
   return (
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(COMMON_FAQ)) }} />
 
       <EditorialHero
         src="/images/room-morning.jpg"
         alt="A quiet guest room at House of Hulda with hand-plastered walls and mountain light filtering in"
         eyebrow="Where to stay"
         title="What will you wake up to?"
-        intro="House of Hulda is a hand-built kathkuni sanctuary in Rumsu, Naggar. Stone and century-old deodar, no cement, the way the valley has built for five hundred years. Stay your way: a private room, a bed under the café eaves, the whole home for your circle, or a long creative residency."
+        intro="House of Hulda is a hand-built kathkuni sanctuary in Rumsu, Naggar. Stone and deodar, no cement, the way the valley has built for five hundred years. Stay your way: a private room, a bed under the café eaves, the whole home for your circle, or a long creative residency."
         meta="2,180m · Rumsu · Naggar, Himachal"
       />
 
@@ -213,10 +213,10 @@ export default function StayPage() {
               <h2 className="font-display text-[clamp(26px,3.8vw,42px)] font-medium text-bark tracking-tight leading-snug">
                 Built without nails.
                 <br />
-                <span className="italic font-normal opacity-80">Designed to dance with earthquakes.</span>
+                <span className="italic font-normal opacity-80">Held by weight, wood and stone.</span>
               </h2>
               <p className="mt-4 text-[14.5px] md:text-[15.5px] font-normal leading-relaxed text-deodar max-w-2xl">
-                Explore the architectural story of House of Hulda: century-old deodar beams, hand-chiseled slate
+                Explore the architectural story of House of Hulda: deodar beams, hand-chiseled slate
                 foundations, and the six elemental materials that make this building breathe.
               </p>
             </div>
@@ -268,15 +268,15 @@ export default function StayPage() {
           Days are for wandering. Nights are for the stars.
         </h2>
         <p className="mt-[18px] max-w-[48ch] text-[15px] font-normal leading-[1.6] text-deodar">
-          Things to do in Rumsu and Naggar — the Roerich art estate, apple orchards, hidden glacial waterfall trails, and Bortle Class 1 dark sky stargazing, all steps from the front door.
+          Things to do in Rumsu and Naggar — the Roerich art estate, apple orchards, waterfall trails and clear night skies, all a walk or a short drive from the front door.
         </p>
         <div className="mt-[40px] grid gap-[clamp(20px,3vw,30px)] sm:grid-cols-2 lg:grid-cols-3">
           {[
             { title: "Hidden Waterfalls", desc: "Ancient shepherd footpaths that terminate where clear glacial water cascades over mossy slate." },
             { title: "Apple Orchards", desc: "Pick crisp Golden Delicious apples directly from seventy-year-old orchard trees on the property." },
-            { title: "The Roerich Legacy", desc: "The estate of Russian painter Nicholas Roerich, who painted these exact Himalayan peaks, a short walk away." },
+            { title: "The Roerich Legacy", desc: "The estate of Russian painter Nicholas Roerich, who painted these Himalayan peaks, a short walk or drive down the hill." },
             { title: "Bonfire & Hearth Nights", desc: "Heavy wool blankets, aromatic cedar embers, mountain herbal tea, and no hurry." },
-            { title: "Bortle 1 Stargazing", desc: "Step onto the timber deck under pitch darkness to witness the Milky Way arching over Chandrakhani Pass." },
+            { title: "Stargazing", desc: "Step onto the timber deck on a clear, moonless night to see the Milky Way arching over Chandrakhani Pass." },
             { title: "Naggar Castle & Heritage", desc: "Medieval wooden castle built with interlocking kathkuni timber overlooking the entire Beas valley." }
           ].map((item, i) => (
             <div
@@ -304,28 +304,10 @@ export default function StayPage() {
             <p className="mt-[20px] text-[15px] font-normal leading-[1.7] text-deodar">
               We rebuilt this stone-and-deodar kathkuni home in Rumsu, Naggar at 2,180m altitude. Built entirely by hand, with no cement, exactly the way the valley has always built them. We opened it up: a café in the attic, a table for everyone, and the apple orchard for wandering. You arrive a guest and leave as family.
             </p>
-            <div className="mt-[24px] flex flex-wrap gap-[10px]">
-              <span className="rounded-full border border-bark/15 px-[14px] py-[6px] text-[13px] font-medium text-bark">
-                ★ 4.9 · Airbnb Superhost
-              </span>
-              <span className="rounded-full border border-bark/15 px-[14px] py-[6px] text-[13px] font-medium text-bark">
-                ★ 4.9 · Google Reviews
-              </span>
-            </div>
           </div>
           <div>
             <h2 className="font-display text-[22px] font-medium text-bark mb-[24px]">Common Questions</h2>
-            <div className="space-y-[16px]">
-              {COMMON_FAQ.map((faq, i) => (
-                <details key={i} className="group border-b border-bark/10 pb-[16px] [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex cursor-pointer list-none items-center justify-between font-medium text-bark/90 hover:text-bark">
-                    <span>{faq.q}</span>
-                    <span className="text-[20px] font-normal text-clay transition-transform duration-300 group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-[12px] text-[14.5px] font-normal leading-[1.65] text-deodar/90">{faq.a}</p>
-                </details>
-              ))}
-            </div>
+            <Faq items={STAY_FAQ} />
           </div>
         </div>
       </section>

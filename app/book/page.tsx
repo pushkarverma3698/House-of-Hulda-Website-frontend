@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Suspense } from 'react'
 import { BookStay } from '@/components/booking/BookStay'
 
 export const metadata: Metadata = {
@@ -8,6 +7,12 @@ export const metadata: Metadata = {
   description:
     'Reserve a room, the attic loft or the whole house at House of Hulda in Rumsu, above Naggar. Choose your dates and the host confirms on WhatsApp.',
   alternates: { canonical: '/book' },
+  openGraph: {
+    title: 'Reserve Your Stay in Naggar | House of Hulda Manali',
+    description: 'Rooms, the attic loft or the whole kathkuni house, booked direct with the host.',
+    url: '/book',
+    images: [{ url: '/images/arrival-golden-hour.jpg', alt: 'House of Hulda at golden hour' }],
+  },
 }
 
 export default function BookPage() {
@@ -21,9 +26,7 @@ export default function BookPage() {
           See the rooms
         </Link>
       </header>
-      <Suspense fallback={<div className="min-h-svh" />}>
-        <BookStay />
-      </Suspense>
+      <BookStay />
     </main>
   )
 }
